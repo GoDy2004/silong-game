@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4d46vy51fx3h"]
+
+[ext_resource type="Texture2D" uid="uid://5lwm6e4oncrg" path="res://assets_intro/13.png" id="1_drhme"]
+[ext_resource type="Script" uid="uid://dj85rdlmcm677" path="res://scenes_intro/Game_Dashboard.gd" id="1_guiot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_guiot"]
+texture = ExtResource("1_drhme")
+
+[node name="Game_Dashboard" type="Node2D" unique_id=1355474372]
+script = ExtResource("1_guiot")
+
+[node name="Panel" type="Panel" parent="." unique_id=331971683]
+offset_right = 1151.0
+offset_bottom = 644.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_guiot")

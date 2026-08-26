@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://4o644qvwjm6i"]
+
+[ext_resource type="Script" uid="uid://bgyx61mcve3ky" path="res://scripts_intro/intro_scene_1.gd" id="1_1i30k"]
+[ext_resource type="VideoStream" uid="uid://cukv6bdgr2omp" path="res://assets_intro/SILONG__1_.ogv" id="2_mo77t"]
+[ext_resource type="Texture2D" uid="uid://by0ekow4ay0vw" path="res://assets_intro/2-removebg-preview.png" id="3_oox3f"]
+[ext_resource type="Texture2D" uid="uid://s4jytejmra84" path="res://assets_intro/3-removebg-preview.png" id="4_o5qdl"]
+[ext_resource type="Texture2D" uid="uid://croj3il4one33" path="res://assets_intro/4-removebg-preview.png" id="5_hs0if"]
+[ext_resource type="Texture2D" uid="uid://ckht5f8mgnm0" path="res://assets_intro/5-removebg-preview.png" id="6_twefq"]
+[ext_resource type="Texture2D" uid="uid://b23tplshjbbtw" path="res://assets_intro/6-removebg-preview.png" id="7_hn0bv"]
+[ext_resource type="Texture2D" uid="uid://nrsjjdck68i5" path="res://assets_intro/7-removebg-preview.png" id="8_d48hk"]
+[ext_resource type="Texture2D" uid="uid://bixbkmq0anqa0" path="res://assets_intro/8-removebg-preview.png" id="9_mnckl"]
+[ext_resource type="Texture2D" uid="uid://dj6u548reavsr" path="res://assets_intro/9-removebg-preview.png" id="10_vq0bs"]
+[ext_resource type="Texture2D" uid="uid://cjuu5ucj6wutw" path="res://assets_intro/10-removebg-preview.png" id="11_3tcsj"]
+[ext_resource type="Texture2D" uid="uid://drkx0lrhs0r21" path="res://assets_intro/SILONG__1_-removebg-preview.png" id="12_n3hiv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ky7qf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_oox3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o5qdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hs0if")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_twefq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hn0bv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d48hk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mnckl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vq0bs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3tcsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_n3hiv")
+}],
+"loop": false,
+"name": &"fade",
+"speed": 2.5
+}]
+
+[sub_resource type="SystemFont" id="SystemFont_1i30k"]
+font_names = PackedStringArray("Book Antiqua")
+font_weight = 999
+font_stretch = 200
+hinting = 2
+subpixel_positioning = 3
+msdf_pixel_range = 25
+msdf_size = 49
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mo77t"]
+bg_color = Color(0.6, 0.6, 0.6, 0.02745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1i30k"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="StoryScene" type="Control" unique_id=981686345]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1i30k")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=841440557]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 646.0
+stream = ExtResource("2_mo77t")
+expand = true
+loop = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1197312141]
+texture_filter = 1
+position = Vector2(577.5, 320.25)
+scale = Vector2(1.8306962, 1.6443038)
+sprite_frames = SubResource("SpriteFrames_ky7qf")
+animation = &"fade"
+autoplay = "fade"
+
+[node name="Button" type="Button" parent="." unique_id=1214156054]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 490.0
+offset_right = 721.0
+offset_bottom = 546.0
+theme_override_colors/font_color = Color(0.42745098, 0.24705882, 0.1254902, 1)
+theme_override_fonts/font = SubResource("SystemFont_1i30k")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_mo77t")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1i30k")
+text = "START"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

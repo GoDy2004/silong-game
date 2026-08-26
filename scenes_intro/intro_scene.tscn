@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dkngxqdn44i4a"]
+
+[ext_resource type="Script" uid="uid://cif4u4d75tfvo" path="res://scripts_intro/IntroScene.gd" id="1_stdvg"]
+[ext_resource type="VideoStream" uid="uid://l5h6wqcjhqu" path="res://assets_intro/SILONG (2).ogv" id="2_sffwm"]
+[ext_resource type="Script" uid="uid://di1ievaimjxf8" path="res://scripts_intro/video_stream_player.gd" id="3_4ofrk"]
+
+[node name="IntroScene" type="Control" unique_id=744643580]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_stdvg")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2025067059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1148.0
+offset_bottom = 644.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_sffwm")
+expand = true
+script = ExtResource("3_4ofrk")

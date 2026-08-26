@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://dlr7umhaimbk7"]
+
+[ext_resource type="Script" uid="uid://8oilamod2b8g" path="res://scripts_intro/login_page.gd" id="1_krouy"]
+[ext_resource type="Texture2D" uid="uid://dfwxsmjkbmop0" path="res://assets_intro/LOGIN BACKGROUND.png" id="2_64ncf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8s6p3"]
+texture = ExtResource("2_64ncf")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2or4"]
+bg_color = Color(0.7647059, 0.9019608, 0.7137255, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xosr7"]
+bg_color = Color(0.92156863, 1, 0.89411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_krouy"]
+font_names = PackedStringArray("Monospace")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64ncf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_idtie"]
+font_names = PackedStringArray("Monospace")
+font_weight = 999
+font_stretch = 200
+hinting = 0
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krouy"]
+bg_color = Color(0.14509805, 0.25882354, 0.12941177, 0.77254903)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_brr6k"]
+font_names = PackedStringArray("Bahnschrift")
+font_weight = 999
+font_stretch = 200
+hinting = 2
+subpixel_positioning = 3
+multichannel_signed_distance_field = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2noh3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_oqjbs"]
+font_names = PackedStringArray("Monospace")
+font_weight = 999
+font_stretch = 200
+hinting = 2
+subpixel_positioning = 0
+msdf_pixel_range = 19
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1bof"]
+bg_color = Color(0.57254905, 0.7372549, 0.54901963, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqbt3"]
+bg_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jc1r3"]
+
+[node name="Login" type="Node2D" unique_id=250390813]
+script = ExtResource("1_krouy")
+
+[node name="Panel" type="Panel" parent="." unique_id=3626920]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8s6p3")
+metadata/_edit_use_anchors_ = true
+
+[node name="panel_signup" type="Panel" parent="Panel" unique_id=1090219012]
+layout_mode = 0
+offset_left = 641.0
+offset_top = 37.0
+offset_right = 1117.0
+offset_bottom = 601.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g2or4")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=1524023347]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 130.0
+offset_right = 1081.0
+offset_bottom = 186.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xosr7")
+metadata/_edit_use_anchors_ = true
+
+[node name="btn_register" type="Button" parent="Panel" unique_id=213700451]
+layout_mode = 0
+offset_left = 882.0
+offset_top = 137.0
+offset_right = 1076.0
+offset_bottom = 177.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_krouy")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_64ncf")
+text = "Register"
+
+[node name="SignIn_Label" type="Label" parent="Panel" unique_id=211427289]
+layout_mode = 0
+offset_left = 678.0
+offset_top = 139.0
+offset_right = 871.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.9346272, 0.9810565, 0.9997471, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_idtie")
+theme_override_font_sizes/font_size = 25
+text = "Sign In"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=1211421632]
+layout_mode = 0
+offset_left = 681.0
+offset_top = 138.0
+offset_right = 873.0
+offset_bottom = 178.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_krouy")
+
+[node name="lbl_SignIn" type="Label" parent="Panel" unique_id=69804684]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0069384216
+anchor_top = -0.12654321
+anchor_right = 0.07632264
+anchor_bottom = -0.12191358
+offset_left = 673.0
+offset_top = 220.0
+offset_right = 785.0
+offset_bottom = 257.0
+theme_override_colors/font_color = Color(0.9346272, 0.9810565, 0.9997471, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_idtie")
+theme_override_font_sizes/font_size = 23
+text = "Sign In"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="lbl_title" type="Label" parent="Panel" unique_id=420916]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 70.0
+offset_right = 1117.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_brr6k")
+theme_override_font_sizes/font_size = 30
+text = "S I L O N G"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="lbl_Username" type="Label" parent="Panel" unique_id=1657971628]
+layout_mode = 0
+offset_left = 673.0
+offset_top = 220.0
+offset_right = 785.0
+offset_bottom = 257.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_idtie")
+theme_override_font_sizes/font_size = 20
+text = "Username"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Username" type="LineEdit" parent="Panel" unique_id=1319239360]
+layout_mode = 0
+offset_left = 696.0
+offset_top = 262.0
+offset_right = 1065.0
+offset_bottom = 311.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_2noh3")
+
+[node name="lbl_Password" type="Label" parent="Panel" unique_id=277876156]
+layout_mode = 0
+offset_left = 673.0
+offset_top = 316.0
+offset_right = 785.0
+offset_bottom = 353.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_idtie")
+theme_override_font_sizes/font_size = 20
+text = "Password"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Password" type="LineEdit" parent="Panel" unique_id=1181026464]
+layout_mode = 0
+offset_left = 696.0
+offset_top = 360.0
+offset_right = 1065.0
+offset_bottom = 409.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_2noh3")
+secret = true
+
+[node name="btn_login" type="Button" parent="Panel" unique_id=456891819]
+layout_mode = 0
+offset_left = 806.0
+offset_top = 434.0
+offset_right = 952.0
+offset_bottom = 475.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_oqjbs")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_q1bof")
+text = "Login"
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusLabel" type="Label" parent="Panel" unique_id=1870723027]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 482.0
+offset_right = 1058.0
+offset_bottom = 512.0
+theme_override_colors/font_color = Color(0.85, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="or_continue_with" type="Label" parent="Panel" unique_id=946519108]
+layout_mode = 0
+offset_left = 807.0
+offset_top = 495.0
+offset_right = 951.0
+offset_bottom = 532.0
+theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+theme_override_fonts/font = SubResource("SystemFont_idtie")
+theme_override_font_sizes/font_size = 15
+text = "or continue with"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="line_continue_with1" type="Line2D" parent="Panel" unique_id=1776729953]
+position = Vector2(633, 36)
+points = PackedVector2Array(29, 478, 162, 478)
+width = 2.0
+default_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+
+[node name="line_continue_with2" type="Line2D" parent="Panel" unique_id=1532054818]
+position = Vector2(935, 36)
+points = PackedVector2Array(29, 478, 162, 478)
+width = 2.0
+default_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
+
+[node name="Panel3" type="Panel" parent="Panel" unique_id=615208178]
+layout_mode = 0
+offset_left = 859.0
+offset_top = 539.0
+offset_right = 898.0
+offset_bottom = 578.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tqbt3")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1490044533]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.033824805
+anchor_bottom = 0.060185187
+offset_left = 865.0
+offset_top = 545.0
+offset_right = 853.0
+offset_bottom = 533.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_jc1r3")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Panel/btn_register" to="." method="_on_btn_register_pressed"]
+[connection signal="pressed" from="Panel/btn_login" to="." method="_on_btn_login_pressed"]

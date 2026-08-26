@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bv6qr8y1g7ec8"]
+
+[ext_resource type="Script" uid="uid://cx02crhjxn7up" path="res://scripts/WeeklyTaskUI.gd" id="1_c6sxm"]
+
+[node name="WeeklyTaskUI" type="Control" unique_id=70278808]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 59.0
+offset_bottom = 56.0
+scale = Vector2(0.46404105, 0.6482459)
+script = ExtResource("1_c6sxm")
+
+[node name="WeeklyTaskBackdrop" type="ColorRect" parent="." unique_id=1762113208]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 59.0
+offset_bottom = 56.0
+color = Color(0.9244627, 0.9794881, 3.080368e-06, 1)
+
+[node name="CloseButton" type="Button" parent="." unique_id=1724466828]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 50.0
+offset_top = 47.0
+offset_right = 58.0
+offset_bottom = 55.0
+
+[node name="WeekLabel" type="Label" parent="." unique_id=1813968552]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 59.0
+offset_bottom = 43.0
+
+[node name="TaskLists" type="ScrollContainer" parent="." unique_id=1086479353]
+layout_mode = 0
+offset_right = 40.0
+scale = Vector2(1.4436517, 1.062519)
+
+[node name="TaskList" type="VBoxContainer" parent="TaskLists" unique_id=455533588]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1652953302]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 59.0
+offset_bottom = 46.0
+scale = Vector2(0.9916975, 0.44839945)

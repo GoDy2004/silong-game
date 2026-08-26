@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Build artifacts (don't version control build output — keep source only)
+/SAMPLE APK/
+
+# Godot temp/backup files
+*.tmp
+*~
+*.bak
+
+# OS junk
+.DS_Store
+Thumbs.db

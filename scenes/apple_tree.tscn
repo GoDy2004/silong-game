@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://btkiyf213sryw"]
+
+[ext_resource type="Texture2D" uid="uid://c3qpdbcnfstqk" path="res://assets/Tree/AppleTree.png" id="2_veaef"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_viusy"]
+atlas = ExtResource("2_veaef")
+region = Rect2(0, 0, 222, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd6xs"]
+atlas = ExtResource("2_veaef")
+region = Rect2(222, 0, 222, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ake3r"]
+atlas = ExtResource("2_veaef")
+region = Rect2(444, 0, 222, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18mvg"]
+atlas = ExtResource("2_veaef")
+region = Rect2(666, 0, 222, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmmp0"]
+atlas = ExtResource("2_veaef")
+region = Rect2(888, 0, 222, 224)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ake3r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_viusy")
+}],
+"loop": false,
+"name": &"stage_0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd6xs")
+}],
+"loop": false,
+"name": &"stage_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ake3r")
+}],
+"loop": false,
+"name": &"stage_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18mvg")
+}],
+"loop": false,
+"name": &"stage_3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmmp0")
+}],
+"loop": false,
+"name": &"stage_4",
+"speed": 5.0
+}]
+
+[node name="AppleTree" type="Node2D" unique_id=1758180152]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=487658327]
+position = Vector2(0, -17)
+scale = Vector2(0.19279341, 0.17118527)
+sprite_frames = SubResource("SpriteFrames_ake3r")
+animation = &"stage_4"
+
+[node name="LeafTimer" type="Timer" parent="." unique_id=1232854483]
+wait_time = 3.0

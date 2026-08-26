@@ -1,0 +1,463 @@
+extends CharacterBody2D
+
+signal seeds_updated
+
+const SPEED = 60.0
+const TreeScene = preload("res://scenes/tree.tscn")
+
+@onready var anim = $AnimatedSprite2D
+@onready var tilemap : TileMapLayer = $"../TileMap/Grass"
+
+# UI labels (add these nodes to your CanvasLayer in game.tscn)
+@onready var leaf_label  : Label = $"../CanvasLayer/LeafPanel/LeafLabel"
+@onready var coin_label  : Label = $"../CanvasLayer/CoinPanel/CoinLabel"
+@onready var seed_label  : Label = $"../CanvasLayer/InventoryPanel/SeedLabel"
+@onready var sell_panel = $"../CanvasLayer/SellPanel"
+@onready var sell_text = $"../CanvasLayer/SellPanel/SellText"
+@onready var yes_button = $"../CanvasLayer/SellPanel/YesButton"
+@onready var no_button = $"../CanvasLayer/SellPanel/NoButton"
+
+var joystick : TouchScreenJoystick
+var is_hoeing    : bool = false
+var is_planting  : bool = false
+var is_watering  : bool = false
+var last_direction : String = "down"
+
+var leaf_count : int = 0
+var coins      : int = 0
+
+# ----- Seed inventory -----
+# Add new seed types here once the Seed Shop exists — InventoryUI.gd reads
+# straight from this catalog, so nothing else needs to change.
+const SEED_CATALOG := {
+	"starter_seed": {
+		"name": "Starter Seed",
+		"icon": preload("res://assets/icons/starter leaf.png")
+	}
+}
+
+var seeds : Dictionary = {"starter_seed": 5}
+var selected_seed : String = "starter_seed"
+
+# Value per leaf per tree tier (expand as you add more seed types)
+const LEAF_VALUE : int = 5
+
+var planted_trees : Dictionary = {}
+
+# Whether the player is near the NPC
+var near_npc : bool = false
+
+# ----- Auto-save / cloud progress -----
+var total_leaves_collected : int = 0
+var autosave_timer : Timer
+const AUTOSAVE_INTERVAL : float = 20.0  # seconds between auto-saves
+var is_loading_progress : bool = false
+
+func _ready() -> void:
+	add_to_group("player")   # NEW — lets Shop.gd find this node to push balance updates
+	joystick = get_node("/root/Game/CanvasLayer/TouchScreenJoystick")
+
+	yes_button.pressed.connect(_on_yes_sell)
+	no_button.pressed.connect(_on_no_sell)
+
+	sell_panel.visible = false
+
+	_update_ui()
+
+	# Auto-save on a timer so progress is periodically synced to the database
+	autosave_timer = Timer.new()
+	autosave_timer.wait_time = AUTOSAVE_INTERVAL
+	autosave_timer.autostart = true
+	autosave_timer.one_shot = false
+	add_child(autosave_timer)
+	autosave_timer.timeout.connect(_autosave)
+
+	if Api.is_logged_in():
+		await _load_saved_progress()
+
+func _notification(what: int) -> void:
+	# Save one last time when the game window is closing
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+		_autosave()
+
+func _physics_process(_delta: float) -> void:
+	if is_hoeing or is_planting or is_watering:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
+	var dir : Vector2 = Vector2.ZERO
+	var is_moving : bool = false
+
+	var key_x := Input.get_axis("ui_left", "ui_right")
+	var key_y := Input.get_axis("ui_up", "ui_down")
+
+	if key_x != 0 or key_y != 0:
+		dir = Vector2(key_x, key_y).normalized()
+		is_moving = true
+	elif joystick != null and joystick.is_pressing and not joystick.is_in_deadzone():
+		dir = joystick.get_direction()
+		is_moving = true
+
+	velocity.x = dir.x * SPEED if is_moving else 0.0
+	velocity.y = dir.y * SPEED if is_moving else 0.0
+	move_and_slide()
+
+	if not is_moving:
+		anim.play("idle")
+	elif dir.x < -0.1:
+		anim.play("walk_left")
+		last_direction = "left"
+	elif dir.x > 0.1:
+		anim.play("walk_right")
+		last_direction = "right"
+	elif dir.y < -0.1:
+		anim.play("walk_up")
+		last_direction = "up"
+	elif dir.y > 0.1:
+		anim.play("walk_down")
+		last_direction = "down"
+
+	if Input.is_action_just_pressed("hoe"):
+		use_hoe()
+	if Input.is_action_just_pressed("plant"):
+		use_plant()
+	if Input.is_action_just_pressed("water"):
+		use_water()
+	#if Input.is_action_just_pressed("sell"):
+		#try_sell()
+
+# =====================================================
+# HOE
+# =====================================================
+
+func _on_hoe_button_pressed() -> void:
+	use_hoe()
+
+func use_hoe() -> void:
+	if is_hoeing:
+		return
+
+	is_hoeing = true
+	velocity = Vector2.ZERO
+
+	match last_direction:
+		"left":  anim.play("hoe_animleft")
+		"right": anim.play("hoe_animright")
+		"up":    anim.play("hoe_animup")
+		"down":  anim.play("hoe_animdown")
+
+	await anim.animation_finished
+	hoe_tile()
+	is_hoeing = false
+
+func hoe_tile() -> void:
+	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+	var current_source := tilemap.get_cell_source_id(player_tile)
+
+	if current_source == 0:
+		tilemap.set_cell(player_tile, 2, Vector2i(3, 3))
+		print("Changed to soil!")
+
+# =====================================================
+# PLANT
+# =====================================================
+
+func _on_plant_button_pressed() -> void:
+	use_plant()
+
+func use_plant() -> void:
+	if is_planting:
+		return
+
+	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+	var current_source := tilemap.get_cell_source_id(player_tile)
+
+	if current_source != 2:
+		print("Not a soil tile!")
+		return
+
+	if planted_trees.has(player_tile):
+		print("Already planted here!")
+		return
+
+	if int(seeds.get(selected_seed, 0)) <= 0:
+		print("No ", SEED_CATALOG.get(selected_seed, {}).get("name", selected_seed), " left!")
+		return
+
+	is_planting = true
+	velocity = Vector2.ZERO
+
+	match last_direction:
+		"left":  anim.play("plant_animleft")
+		"right": anim.play("plant_animright")
+		"up":    anim.play("plant_animup")
+		"down":  anim.play("plant_animdown")
+
+	await anim.animation_finished
+
+	var tree = TreeScene.instantiate()
+	get_parent().add_child(tree)
+
+	var tile_center = tilemap.to_global(tilemap.map_to_local(player_tile))
+	tree.global_position = tile_center
+
+	planted_trees[player_tile] = {
+		"node": tree,
+		"stage": 0,
+		"seed_type": selected_seed
+	}
+
+	seeds[selected_seed] = int(seeds.get(selected_seed, 0)) - 1
+	_update_ui()
+	seeds_updated.emit()
+
+	print("Planted '", selected_seed, "' at: ", player_tile, " (", seeds[selected_seed], " left)")
+	is_planting = false
+
+	if Api.is_logged_in():
+		Api.record_action()  # fire and forget — feeds the ad anti-cheat gate
+
+	_autosave()
+
+# =====================================================
+# WATER
+# =====================================================
+
+func _on_water_button_pressed() -> void:
+	use_water()
+
+func use_water() -> void:
+	if is_watering:
+		return
+
+	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+
+	if not planted_trees.has(player_tile):
+		print("Nothing planted here!")
+		return
+
+	var tree_data : Dictionary = planted_trees[player_tile]
+	var tree_node = tree_data["node"]
+
+	is_watering = true
+	velocity = Vector2.ZERO
+
+	match last_direction:
+		"left":  anim.play("watering_leftanim")
+		"right": anim.play("watering_rightanim")
+		"up":    anim.play("watering_upanim")
+		"down":  anim.play("watering_downanim")
+
+	await anim.animation_finished
+
+	tree_node.water_tree()
+	is_watering = false
+
+	if Api.is_logged_in():
+		Api.water_tree_event()  # fire and forget
+
+# =====================================================
+# REWARDED ADS
+# =====================================================
+
+## Called by an ad-trigger button (see AdButtonTrigger.gd). Finds the tree
+## the player is currently standing on and, if a rewarded ad is watched
+## successfully, instantly skips whatever that tree is waiting on.
+func watch_ad_for_current_tree() -> void:
+	if not Api.is_logged_in():
+		print("Log in to watch ads.")
+		return
+
+	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+	if not planted_trees.has(player_tile):
+		print("Stand on a planted tile to use an ad boost.")
+		return
+
+	var tree_node = planted_trees[player_tile]["node"]
+
+	var res = await Ads.request_ad()
+	if res.get("ok", false):
+		tree_node.apply_ad_boost()
+	else:
+		print("Ad not available: ", res.get("error", "unknown error"))
+
+# =====================================================
+# LEAF COLLECTION
+# =====================================================
+
+func collect_leaf() -> void:
+	leaf_count += 1
+	total_leaves_collected += 1
+	print("Leaves collected: ", leaf_count)
+	_update_ui()
+
+# =====================================================
+# SELL SYSTEM
+# =====================================================
+
+
+
+# Called by the NPC's Area2D when player enters/exits
+func set_near_npc(value: bool) -> void:
+	near_npc = value
+
+	if value:
+		show_sell_prompt()
+	else:
+		sell_panel.visible = false	
+		
+func show_sell_prompt() -> void:
+	if leaf_count <= 0:
+		return
+
+	var total = leaf_count * LEAF_VALUE
+
+	sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+
+	sell_panel.visible = true
+	
+func _on_yes_sell() -> void:
+	if leaf_count <= 0:
+		sell_panel.visible = false
+		return
+
+	var sold = leaf_count
+	sell_panel.visible = false
+
+	if Api.is_logged_in():
+		var res = await Api.sell_leaves(sold)
+		if res.get("ok", false):
+			leaf_count = 0
+			coins = res.get("coin_balance", coins)
+			print("Sold ", sold, " leaves for ", res.get("coins_earned", 0), " coins!")
+		else:
+			print("Sell failed: ", res.get("error", "unknown error"))
+	else:
+		# Not logged in: fall back to local-only coins (won't be saved)
+		coins += sold * LEAF_VALUE
+		leaf_count = 0
+		print("Sold leaves locally (not logged in, progress won't be saved)")
+
+	_update_ui()
+func _on_no_sell() -> void:
+	sell_panel.visible = false
+
+## Called by Shop (via the "player" group) whenever the wallet balance is
+## re-fetched from the backend, e.g. after opening the shop or an admin
+## approves a GCash purchase. Keeps the HUD coin count accurate without
+## requiring a full progress reload.
+func refresh_coin_balance(new_balance: int) -> void:
+	coins = new_balance
+	_update_ui()
+
+## Called by InventoryUI.gd when the player taps a seed slot in the popup.
+func select_seed(seed_type: String) -> void:
+	if not SEED_CATALOG.has(seed_type):
+		return
+	selected_seed = seed_type
+	_update_ui()
+	seeds_updated.emit()
+	_autosave()
+
+# =====================================================
+# UI
+# =====================================================
+
+func _update_ui() -> void:
+	if leaf_label:
+		leaf_label.text = "%d" % leaf_count
+
+	if coin_label:
+		coin_label.text = "Coins: %d" % coins
+
+	if seed_label:
+		var info : Dictionary = SEED_CATALOG.get(selected_seed, {})
+		var seed_name : String = info.get("name", selected_seed)
+		seed_label.text = "%s: %d" % [seed_name, int(seeds.get(selected_seed, 0))]
+
+	if sell_panel.visible and near_npc and leaf_count > 0:
+		var total = leaf_count * LEAF_VALUE
+		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+
+# =====================================================
+# CLOUD SAVE / LOAD
+# =====================================================
+
+## Turns the planted_trees Dictionary (Vector2i -> {node, stage}) into
+## JSON-safe data (String -> {stage, fully_grown, watered}) for the API.
+func _serialize_planted_trees() -> Dictionary:
+	var out := {}
+	for tile in planted_trees.keys():
+		var data : Dictionary = planted_trees[tile]
+		var node = data.get("node")
+		if node == null or not is_instance_valid(node):
+			continue
+		var key := "%d,%d" % [tile.x, tile.y]
+		out[key] = {
+	"stage": node.current_stage,
+	"fully_grown": node.is_fully_grown,
+	"watered": node.is_watered,
+	"watered_at": node.watered_at   # NEW
+}
+	return out
+
+## Recreates tree nodes on the map from previously saved data.
+func _restore_planted_trees(saved: Dictionary) -> void:
+	for key in saved.keys():
+		var parts = key.split(",")
+		if parts.size() != 2:
+			continue
+		var tile := Vector2i(int(parts[0]), int(parts[1]))
+		var info : Dictionary = saved[key]
+
+		var tree = TreeScene.instantiate()
+		get_parent().add_child(tree)
+		tree.global_position = tilemap.to_global(tilemap.map_to_local(tile))
+		tree.set_stage(
+		int(info.get("stage", 0)),
+		bool(info.get("fully_grown", false)),
+		bool(info.get("watered", false)),
+		float(info.get("watered_at", 0.0))   # NEW
+)
+
+		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}
+
+## Loads saved progress from the backend and applies it to the player/world.
+func _load_saved_progress() -> void:
+	is_loading_progress = true
+	var res = await Api.load_progress()
+	if res.get("ok", false):
+		leaf_count = res.get("leaf_count", 0)
+		coins = res.get("coin_balance", 0)
+		total_leaves_collected = res.get("total_leaves_collected", 0)
+
+		var loaded_seeds = res.get("seeds", {})
+		if typeof(loaded_seeds) == TYPE_DICTIONARY and not loaded_seeds.is_empty():
+			seeds = loaded_seeds
+		selected_seed = res.get("selected_seed", "starter_seed")
+		if not seeds.has(selected_seed):
+			selected_seed = seeds.keys()[0] if not seeds.is_empty() else "starter_seed"
+
+		var px = res.get("pos_x", 0.0)
+		var py = res.get("pos_y", 0.0)
+		if px != 0.0 or py != 0.0:
+			global_position = Vector2(px, py)
+
+		var trees = res.get("planted_trees", {})
+		if typeof(trees) == TYPE_DICTIONARY and not trees.is_empty():
+			_restore_planted_trees(trees)
+
+		_update_ui()
+		seeds_updated.emit()
+		print("Progress loaded from server.")
+	else:
+		print("Could not load progress: ", res.get("error", "unknown error"))
+	is_loading_progress = false
+
+## Periodically (and on key events) pushes current world state to the backend.
+func _autosave() -> void:
+	if is_loading_progress or not Api.is_logged_in():
+		return
+	var trees_data := _serialize_planted_trees()
+	Api.save_progress(leaf_count, seeds, selected_seed, global_position, trees_data, total_leaves_collected)  # fire and forget

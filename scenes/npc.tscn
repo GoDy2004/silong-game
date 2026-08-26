@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dk73aqa1lhrtv"]
+
+[ext_resource type="Script" uid="uid://df7tnynbssdhs" path="res://scripts/npc.gd" id="1_abqhh"]
+[ext_resource type="Texture2D" uid="uid://8mbuh2srqljo" path="res://assets/Character/scarecrow.png" id="2_rv78h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_abqhh"]
+height = 54.0
+
+[node name="Npc" type="Node2D" unique_id=1523110031]
+script = ExtResource("1_abqhh")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=62830566]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="DetectionZone" unique_id=318408461]
+texture = ExtResource("2_rv78h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=1013016024]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_abqhh")
