@@ -1,0 +1,631 @@
+[gd_scene format=3 uid="uid://cr7hon63kw6gp"]
+
+[ext_resource type="Texture2D" uid="uid://tr5n7na3hw14" path="res://SeedShop/Seed Shop assets/exit_text_button.png" id="1_7q3lw"]
+[ext_resource type="Texture2D" uid="uid://baptkvs4qshew" path="res://assets/icons/LeafCoin.png" id="2_58ndn"]
+[ext_resource type="Texture2D" uid="uid://vlfufvkc2db4" path="res://SeedShop/Seed Shop assets/shop header.png" id="3_au1c6"]
+[ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="4_qxkap"]
+[ext_resource type="FontFile" uid="uid://d3qx48hk1autf" path="res://assets/fonts/PixelifySans-Regular.ttf" id="5_xtmbd"]
+[ext_resource type="Texture2D" uid="uid://cwadjwvgjddqq" path="res://SeedShop/Seed Shop assets/narra seed.png" id="6_uqyd2"]
+[ext_resource type="Texture2D" uid="uid://ba2hfrx15wyw" path="res://SeedShop/Seed Shop assets/price_background.png" id="7_27vyb"]
+[ext_resource type="FontFile" uid="uid://dg8pr1718hiwn" path="res://assets/fonts/PixelifySans-Medium.ttf" id="8_rqnaf"]
+[ext_resource type="Texture2D" uid="uid://d3sb0klfsk2yu" path="res://SeedShop/Seed Shop assets/tropical_almond_seed.png" id="9_uqyd2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="SystemFont" id="SystemFont_sq8v1"]
+font_weight = 975
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jhom"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjibt"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="SystemFont" id="SystemFont_m2g58"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
+bg_color = Color(0.95686275, 0.63529414, 0.38039216, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.5921569, 0.40392157, 0.2509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhqr5"]
+bg_color = Color(0.84705883, 0.5294118, 0.24705882, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.47843137, 0.2901961, 0.15686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgiod"]
+bg_color = Color(0.84705883, 0.5294118, 0.24705882, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.47843137, 0.2901961, 0.15686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_au1c6"]
+bg_color = Color(0.95686275, 0.63529414, 0.38039216, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.5921569, 0.40392157, 0.2509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d53j"]
+bg_color = Color(0.84705883, 0.5294118, 0.24705882, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.47843137, 0.2901961, 0.15686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtmbd"]
+bg_color = Color(0.84705883, 0.5294118, 0.24705882, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.47843137, 0.2901961, 0.15686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kfp2"]
+bg_color = Color(0.35686275, 0.54901963, 0.52156866, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2dsd"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4ft1"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="SystemFont" id="SystemFont_8ykry"]
+font_names = PackedStringArray("Monospace")
+font_weight = 999
+font_stretch = 200
+msdf_pixel_range = 12
+
+[sub_resource type="SystemFont" id="SystemFont_8u74e"]
+font_names = PackedStringArray("Sans-Serif")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fvsf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6ri4"]
+bg_color = Color(0.54901963, 0.654902, 0.627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27vyb"]
+bg_color = Color(0.5493509, 0.6552858, 0.6263633, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hixup"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8u74e"]
+bg_color = Color(1, 0.9529412, 0.8392157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_sdrft"]
+font_names = PackedStringArray("Monospace")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_uqyd2"]
+font_names = PackedStringArray("Sans-Serif")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqnaf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04wvi"]
+bg_color = Color(0.54901963, 0.654902, 0.627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3q4yh"]
+bg_color = Color(0.54901963, 0.654902, 0.627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="SeedShop" type="Control" unique_id=120348774]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shop Background Panel" type="Panel" parent="." unique_id=1563858701]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.56
+anchor_top = 0.5
+anchor_right = 0.56
+anchor_bottom = 0.5
+offset_left = -449.62
+offset_top = -224.5
+offset_right = 311.38
+offset_bottom = 224.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m2g58")
+
+[node name="Exit Button" type="Button" parent="Shop Background Panel" unique_id=1541098274]
+layout_mode = 0
+offset_left = 697.5
+offset_top = -24.5
+offset_right = 779.5
+offset_bottom = 58.0
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ykry")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6jhom")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wjibt")
+
+[node name="TextureRect" type="TextureRect" parent="Shop Background Panel/Exit Button" unique_id=2046359431]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 20.0
+offset_right = 64.0
+offset_bottom = 62.0
+texture = ExtResource("1_7q3lw")
+expand_mode = 1
+
+[node name="PanelContainer" type="Panel" parent="Shop Background Panel" unique_id=579908188]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 30.0
+offset_right = 172.0
+offset_bottom = 63.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq8v1")
+
+[node name="Coin Icon" type="TextureRect" parent="Shop Background Panel/PanelContainer" unique_id=1425195974]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -4.0
+offset_right = 37.0
+offset_bottom = 42.0
+texture = ExtResource("2_58ndn")
+expand_mode = 1
+
+[node name="Coin Label" type="Label" parent="Shop Background Panel/PanelContainer" unique_id=1677490615]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 5.0
+offset_right = 76.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+text = "coin label"
+vertical_alignment = 1
+
+[node name="Shop Header" type="TextureRect" parent="Shop Background Panel" unique_id=196977406]
+custom_minimum_size = Vector2(400, 110)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.22800002
+anchor_right = 0.5
+anchor_bottom = 0.22800002
+offset_left = -200.0
+offset_top = -60.37201
+offset_right = 200.0
+offset_bottom = 56.62799
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_au1c6")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="Shop Background Panel" unique_id=654886145]
+layout_mode = 0
+offset_left = 43.5
+offset_top = 179.0
+offset_right = 187.0
+offset_bottom = 227.0
+theme_override_colors/font_color = Color(0.37105042, 0.24332231, 0.13872266, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_fonts/font = ExtResource("4_qxkap")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uhqr5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jgiod")
+text = "PLANTS"
+
+[node name="Button2" type="Button" parent="Shop Background Panel" unique_id=1755157400]
+layout_mode = 0
+offset_left = 45.5
+offset_top = 251.0
+offset_right = 188.0
+offset_bottom = 299.0
+theme_override_colors/font_color = Color(0.37254903, 0.24313726, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_fonts/font = ExtResource("5_xtmbd")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_au1c6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d53j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xtmbd")
+text = "FRUITS"
+
+[node name="Seeds Panel" type="Panel" parent="Shop Background Panel" unique_id=875056535]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 167.0
+offset_right = 699.0
+offset_bottom = 403.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4kfp2")
+
+[node name="Narra Seeds Panel" type="Panel" parent="Shop Background Panel/Seeds Panel" unique_id=1981820299]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.22000001
+anchor_right = 0.5
+anchor_bottom = 0.22000001
+offset_left = -226.5
+offset_top = -32.420002
+offset_right = 227.5
+offset_bottom = 32.579998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c2dsd")
+
+[node name="Narra Seeds Icon" type="Panel" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=280446306]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 7.0
+offset_right = 63.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w4ft1")
+
+[node name="TextureRect" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel/Narra Seeds Icon" unique_id=1475878801]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 47.0
+offset_bottom = 45.0
+texture = ExtResource("6_uqyd2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=394036615]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 7.0
+offset_right = 84.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+theme_override_fonts/font = SubResource("SystemFont_8ykry")
+theme_override_font_sizes/font_size = 16
+text = "Narra Seeds x5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Price" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=1204004895]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -3.0
+offset_right = 95.5
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_27vyb")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel/Price" unique_id=139523448]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -11.0
+offset_right = -25.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_58ndn")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel/Price" unique_id=1316965526]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -11.5
+offset_right = 33.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_fonts/font = ExtResource("8_rqnaf")
+text = "20 000"
+
+[node name="Button" type="Button" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=1023638986]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 19.0
+offset_right = 441.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+theme_override_fonts/font = SubResource("SystemFont_8u74e")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_4fvsf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d6ri4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_27vyb")
+text = "BUY"
+
+[node name="Tropical_Almond Panel" type="Panel" parent="Shop Background Panel/Seeds Panel" unique_id=206838991]
+layout_mode = 0
+offset_left = 21.5
+offset_top = 101.5
+offset_right = 474.5
+offset_bottom = 165.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_hixup")
+
+[node name="Tropical_Almond Icon" type="Panel" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=2135033186]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 8.0
+offset_right = 63.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8u74e")
+
+[node name="TextureRect" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel/Tropical_Almond Icon" unique_id=1047786267]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 49.0
+offset_bottom = 48.0
+texture = ExtResource("9_uqyd2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=993830104]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 20.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+theme_override_fonts/font = SubResource("SystemFont_sdrft")
+text = "Tropical Almond Seeds x5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Price" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=21419920]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -3.0
+offset_right = 95.5
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_27vyb")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel/Price" unique_id=942482625]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -11.0
+offset_right = -25.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_58ndn")
+expand_mode = 1
+
+[node name="price_label" type="Label" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel/Price" unique_id=543812824]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 9.0
+offset_right = 116.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_fonts/font = ExtResource("5_xtmbd")
+text = "20 000"
+
+[node name="buy_button" type="Button" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=1602792072]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 19.0
+offset_right = 441.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
+theme_override_fonts/font = SubResource("SystemFont_uqyd2")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_rqnaf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_04wvi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3q4yh")
+text = "BUY"

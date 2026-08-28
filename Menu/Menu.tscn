@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://claljvtnggqk6"]
+
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="1_1abgu"]
+[ext_resource type="Texture2D" uid="uid://d4gg211kijhnn" path="res://assets/icons/menu_background.png" id="2_yt8fu"]
+[ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="3_4umqm"]
+[ext_resource type="FontFile" uid="uid://d3qx48hk1autf" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_pp5m5"]
+[ext_resource type="Texture2D" uid="uid://q7hf3xlbgh1n" path="res://assets/icons/POG_icon.png" id="5_el213"]
+[ext_resource type="Texture2D" uid="uid://bfnpudnt83xce" path="res://assets/icons/leaderboard.png" id="6_thu7x"]
+[ext_resource type="Texture2D" uid="uid://blgbwigr8grev" path="res://assets/icons/settings icon.png" id="7_2af52"]
+[ext_resource type="Texture2D" uid="uid://cywa0h3vbnby1" path="res://assets/icons/logout.png" id="8_7ycwl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtd1e"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6c8sk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5p0sf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t7qg"]
+bg_color = Color(0.94509804, 0.7176471, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.76862746, 0.44313726, 0.09019608, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3wcu"]
+bg_color = Color(0.8901961, 0.6509804, 0.28235295, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.65882355, 0.45882353, 0.24705882, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i7htd"]
+bg_color = Color(0.8901961, 0.6509804, 0.28235295, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.65882355, 0.45882353, 0.24705882, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dek3k"]
+bg_color = Color(0.89168334, 0.6505978, 0.28388086, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.65873575, 0.46025234, 0.2455802, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[node name="Menu" type="Control" unique_id=1001446550]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CloseMenuButton" type="Button" parent="." unique_id=1870918640]
+visible = false
+modulate = Color(1, 1, 1, 0.4509804)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1079.0
+offset_top = 10.0
+offset_right = 1079.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="Button" parent="." unique_id=1847414996]
+layout_mode = 0
+offset_left = 1079.0
+offset_top = 10.0
+offset_right = 1140.0
+offset_bottom = 71.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_rtd1e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6c8sk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5p0sf")
+
+[node name="TextureRect" type="TextureRect" parent="MenuButton" unique_id=1967432953]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 52.0
+offset_bottom = 51.0
+mouse_filter = 2
+texture = ExtResource("1_1abgu")
+expand_mode = 1
+
+[node name="MenuPanel" type="Control" parent="." unique_id=575836563]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -324.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 388.0
+grow_horizontal = 0
+
+[node name="Background" type="TextureRect" parent="MenuPanel" unique_id=968655285]
+layout_mode = 0
+offset_right = 316.0
+offset_bottom = 374.0
+texture = ExtResource("2_yt8fu")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="MenuPanel" unique_id=1906238524]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 37.0
+offset_right = 190.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.6392157)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4umqm")
+theme_override_font_sizes/font_size = 25
+text = "MENU"
+
+[node name="pogButton" type="Button" parent="MenuPanel" unique_id=784958517]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 99.0
+offset_right = 240.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pp5m5")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_7t7qg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l3wcu")
+text = "              Proof of Gallery"
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel/pogButton" unique_id=64148155]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 31.0
+offset_bottom = 27.0
+texture = ExtResource("5_el213")
+expand_mode = 1
+
+[node name="leaderboardButton" type="Button" parent="MenuPanel" unique_id=1196315294]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 147.0
+offset_right = 239.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pp5m5")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_7t7qg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i7htd")
+text = "Leaderboard            "
+alignment = 2
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel/leaderboardButton" unique_id=13262252]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 31.0
+offset_bottom = 25.0
+texture = ExtResource("6_thu7x")
+expand_mode = 1
+
+[node name="settingButton" type="Button" parent="MenuPanel" unique_id=573228016]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 195.0
+offset_right = 239.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pp5m5")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_7t7qg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dek3k")
+text = "Settings   "
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel/settingButton" unique_id=392990584]
+layout_mode = 0
+offset_left = 6.0
+offset_right = 39.0
+offset_bottom = 31.0
+texture = ExtResource("7_2af52")
+expand_mode = 1
+
+[node name="logoutButton" type="Button" parent="MenuPanel" unique_id=1823631092]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 244.0
+offset_right = 239.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pp5m5")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_7t7qg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dek3k")
+text = "Logout      "
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel/logoutButton" unique_id=1850607816]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 35.0
+offset_bottom = 28.0
+texture = ExtResource("8_7ycwl")
+expand_mode = 1
