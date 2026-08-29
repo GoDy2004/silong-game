@@ -19,8 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://csvqt3dlpicly" path="res://assets/icons/sapling.png" id="16_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dk73aqa1lhrtv" path="res://scenes/npc.tscn" id="16_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/Inventory_Image.png" id="17_264po"]
+[ext_resource type="Texture2D" uid="uid://dht842k33vcfs" path="res://assets/sell_seed.png" id="17_gxtfn"]
 [ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/menu_image.png" id="18_1kice"]
 [ext_resource type="Texture2D" uid="uid://wg44cgqkbluw" path="res://assets/icons/starter leaf.png" id="18_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://cxutjcux6jgak" path="res://assets/sell-seed (button).png" id="18_twgab"]
 [ext_resource type="Texture2D" uid="uid://ib5r7x4rahtn" path="res://assets/icons/BuyCoins.png" id="20_pl11u"]
 [ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/weekly_task.png" id="21_bt5mj"]
 [ext_resource type="Script" uid="uid://bk38ausf7bhqn" path="res://scripts/NotificationUI.gd" id="22_notifui"]
@@ -573,7 +575,7 @@ corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhx41"]
-bg_color = Color(0.6, 0.6, 0.6, 0.40392157)
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="SystemFont" id="SystemFont_bt5mj"]
 font_names = PackedStringArray("Tahoma")
@@ -583,6 +585,30 @@ msdf_pixel_range = 67
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnb83"]
 bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js0lu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxtfn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
@@ -714,10 +740,20 @@ anchor_left = 0.65500003
 anchor_top = 0.49100003
 anchor_right = 0.65500003
 anchor_bottom = 0.49100003
-offset_left = -202.56006
-offset_top = -81.16803
-offset_right = 201.43994
-offset_bottom = 80.83197
+offset_left = -133.56006
+offset_top = -74.16803
+offset_right = 161.43994
+offset_bottom = 70.83197
+
+[node name="SellBackground" type="TextureRect" parent="CanvasLayer/SellPanel" unique_id=1728680897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_gxtfn")
+expand_mode = 1
 
 [node name="SellText" type="Label" parent="CanvasLayer/SellPanel" unique_id=1261564310]
 layout_mode = 1
@@ -726,27 +762,35 @@ anchor_left = 0.46800002
 anchor_top = 0.41500002
 anchor_right = 0.46800002
 anchor_bottom = 0.41500002
-offset_left = -189.072
-offset_top = -73.23
-offset_right = 188.928
-offset_bottom = 96.77
+offset_left = -109.06004
+offset_top = -29.17501
+offset_right = 126.93996
+offset_bottom = 17.82499
 
 [node name="YesButton" type="Button" parent="CanvasLayer/SellPanel" unique_id=1352103447]
 layout_mode = 0
-offset_left = 119.0
-offset_top = 101.0
-offset_right = 155.0
-offset_bottom = 132.0
+offset_left = 32.0
+offset_top = 80.0
+offset_right = 132.0
+offset_bottom = 130.0
 text = "YES"
+icon = ExtResource("18_twgab")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="NoButton" type="Button" parent="CanvasLayer/SellPanel" unique_id=878953428]
 layout_mode = 0
-offset_left = 233.0
-offset_top = 100.0
-offset_right = 269.0
-offset_bottom = 117.0
+offset_left = 164.0
+offset_top = 80.0
+offset_right = 264.0
+offset_bottom = 130.0
 text = "NO
 "
+icon = ExtResource("18_twgab")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="HoePanel" type="Panel" parent="CanvasLayer" unique_id=670432613]
 offset_left = 891.0
@@ -912,7 +956,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_bhx41")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/WeeklyTask_Panel" unique_id=286600207]
 layout_mode = 0
-offset_top = -2.0
+offset_top = -1.0
 offset_right = 455.0
 offset_bottom = 60.0
 texture = ExtResource("21_bt5mj")
@@ -920,10 +964,9 @@ expand_mode = 1
 
 [node name="Button" type="Button" parent="CanvasLayer/WeeklyTask_Panel" unique_id=754476139]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 8.0
-offset_right = 454.0
-offset_bottom = 47.0
+offset_top = 9.0
+offset_right = 455.0
+offset_bottom = 48.0
 theme_override_fonts/font = SubResource("SystemFont_bt5mj")
 text = "Weekly Task"
 script = ExtResource("23_bhx41")
@@ -934,15 +977,18 @@ offset_top = 11.0
 offset_right = 1136.0
 offset_bottom = 73.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnb83")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_js0lu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxtfn")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Menu_Button" unique_id=1376906522]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Menu_Button" unique_id=1454234989]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 13.0
-offset_right = 49.0
-offset_bottom = 48.0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 52.0
+offset_bottom = 51.0
+mouse_filter = 2
 texture = ExtResource("18_1kice")
-expand_mode = 2
+expand_mode = 1
 
 [node name="NotificationUI" type="Control" parent="CanvasLayer" unique_id=1460840689]
 layout_mode = 3
@@ -1116,4 +1162,6 @@ position = Vector2(1650, 360)
 [connection signal="pressed" from="CanvasLayer/HoePanel/HoeButton" to="Player" method="_on_hoe_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/WaterPanel/WaterButton" to="Player" method="_on_water_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PlantPanel/PlantButton" to="Player" method="_on_plant_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu_Button" to="CanvasLayer/TouchScreenJoystick" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/ImpactPanel/SponsorButton" to="CanvasLayer/ImpactPanel" method="_on_sponsor_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ImpactPanel/CloseButton" to="CanvasLayer/TouchScreenJoystick" method="_on_close_button_pressed"]

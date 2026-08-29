@@ -46,7 +46,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("12_n3hiv")
 }],
-"loop": false,
+"loop": 0,
 "name": &"fade",
 "speed": 2.5
 }]
@@ -64,6 +64,9 @@ msdf_size = 49
 bg_color = Color(0.6, 0.6, 0.6, 0.02745098)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1i30k"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="StoryScene" type="Control" unique_id=981686345]
@@ -98,6 +101,7 @@ theme_override_fonts/font = SubResource("SystemFont_1i30k")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_mo77t")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1i30k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m2g58")
 text = "START"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -310,10 +310,6 @@ func reset_knob() -> void:
 	queue_redraw()
 
 
-func _on_menu_button_pressed():
-	$"../MenuPanel".visible = !$"../MenuPanel".visible
-	$"../CloseMenuButton".visible = $"../MenuPanel".visible
-
 
 func _on_close_menu_button_pressed():
 	$"../MenuPanel".visible = false

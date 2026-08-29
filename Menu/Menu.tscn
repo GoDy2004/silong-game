@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://claljvtnggqk6"]
 
-[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="1_1abgu"]
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/menu_image.png" id="1_1abgu"]
 [ext_resource type="Texture2D" uid="uid://d4gg211kijhnn" path="res://assets/icons/menu_background.png" id="2_yt8fu"]
 [ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="3_4umqm"]
 [ext_resource type="FontFile" uid="uid://d3qx48hk1autf" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_pp5m5"]
@@ -93,25 +93,22 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CloseMenuButton" type="Button" parent="." unique_id=1870918640]
-visible = false
 modulate = Color(1, 1, 1, 0.4509804)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1079.0
-offset_top = 10.0
-offset_right = 1079.0
-offset_bottom = 10.0
+offset_left = -2.0
+offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuButton" type="Button" parent="." unique_id=1847414996]
 layout_mode = 0
-offset_left = 1079.0
-offset_top = 10.0
-offset_right = 1140.0
-offset_bottom = 71.0
+offset_left = 1075.0
+offset_top = 11.0
+offset_right = 1137.0
+offset_bottom = 73.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_rtd1e")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_6c8sk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5p0sf")
@@ -119,23 +116,22 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_5p0sf")
 [node name="TextureRect" type="TextureRect" parent="MenuButton" unique_id=1967432953]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 9.0
+offset_top = 8.0
 offset_right = 52.0
-offset_bottom = 51.0
+offset_bottom = 50.0
 mouse_filter = 2
 texture = ExtResource("1_1abgu")
 expand_mode = 1
 
 [node name="MenuPanel" type="Control" parent="." unique_id=575836563]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -324.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = 388.0
+offset_left = -330.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 392.0
 grow_horizontal = 0
 
 [node name="Background" type="TextureRect" parent="MenuPanel" unique_id=968655285]

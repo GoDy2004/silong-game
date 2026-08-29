@@ -12,10 +12,10 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
 bg_color = Color(1, 0.9529412, 0.8392157, 1)
-border_width_left = 15
-border_width_top = 15
-border_width_right = 15
-border_width_bottom = 15
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
 border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
 corner_radius_top_left = 30
 corner_radius_top_right = 30
@@ -25,13 +25,14 @@ corner_radius_bottom_left = 30
 [sub_resource type="SystemFont" id="SystemFont_sq8v1"]
 font_weight = 975
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
 bg_color = Color(1, 0.9529412, 0.8392157, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
 border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
 corner_radius_top_left = 50
 corner_radius_top_right = 50
@@ -40,10 +41,10 @@ corner_radius_bottom_left = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jhom"]
 bg_color = Color(1, 0.9529412, 0.8392157, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
 border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
 corner_radius_top_left = 50
 corner_radius_top_right = 50
@@ -52,10 +53,10 @@ corner_radius_bottom_left = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjibt"]
 bg_color = Color(1, 0.9529412, 0.8392157, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
 border_color = Color(0.4745098, 0.36862746, 0.25490198, 1)
 corner_radius_top_left = 50
 corner_radius_top_right = 50
@@ -76,6 +77,7 @@ corner_radius_bottom_left = 20
 
 [sub_resource type="SystemFont" id="SystemFont_m2g58"]
 font_names = PackedStringArray("Bahnschrift")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
 bg_color = Color(0.95686275, 0.63529414, 0.38039216, 1)
@@ -185,12 +187,14 @@ corner_detail = 1
 font_names = PackedStringArray("Monospace")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 msdf_pixel_range = 12
 
 [sub_resource type="SystemFont" id="SystemFont_8u74e"]
 font_names = PackedStringArray("Sans-Serif")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fvsf"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -251,11 +255,13 @@ corner_radius_bottom_left = 5
 font_names = PackedStringArray("Monospace")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_uqyd2"]
 font_names = PackedStringArray("Sans-Serif")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqnaf"]
 bg_color = Color(0.6, 0.6, 0.6, 0)

@@ -313,8 +313,22 @@ func show_sell_prompt() -> void:
 
 	var total = leaf_count * LEAF_VALUE
 
+	# Bahnschrift Bold
+	var font = load("res://assets/fonts/Bahnschrift-Bold.ttf")
+	sell_text.add_theme_font_override("font", font)
+	sell_text.add_theme_font_size_override("font_size", 18)
+
+	# Text color
+	sell_text.add_theme_color_override("font_color", Color("#5A3825"))
+
+	# Text outline
+	sell_text.add_theme_constant_override("outline_size", 2)
+	sell_text.add_theme_color_override("font_outline_color", Color("#5A3825"))
+
+	# Set the message
 	sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
 
+	# Show the panel
 	sell_panel.visible = true
 	
 func _on_yes_sell() -> void:

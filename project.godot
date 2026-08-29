@@ -12,7 +12,7 @@ config_version=5
 
 config/name="SILONG"
 run/main_scene="res://scenes_intro/intro_scene_1.tscn"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://dnlq5e40vdkju"
 
 [autoload]
