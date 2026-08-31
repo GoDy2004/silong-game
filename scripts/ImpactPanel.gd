@@ -8,7 +8,7 @@ func _ready() -> void:
 	$SponsorButton.pressed.connect(_on_sponsor_pressed)   # NEW
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 

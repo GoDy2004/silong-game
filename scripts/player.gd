@@ -33,13 +33,29 @@ const SEED_CATALOG := {
 	"starter_seed": {
 		"name": "Starter Seed",
 		"icon": preload("res://assets/icons/starter leaf.png")
+	},
+	"narra_seed": {
+		"name": "Narra Seed",
+		"icon": preload("res://SeedShop/Seed Shop assets/narra seed.png")
+	},
+	"tropical_almond_seed": {
+		"name": "Tropical Almond Seed",
+		"icon": preload("res://SeedShop/Seed Shop assets/tropical_almond_seed.png")
+	},
+	"apple_seed": {
+		"name": "Apple Seed",
+		"icon": preload("res://SeedShop/Seed Shop assets/apple seed.png")
 	}
 }
+
+var seed_prices : Dictionary = {}
 
 var seeds : Dictionary = {"starter_seed": 5}
 var selected_seed : String = "starter_seed"
 
-# Value per leaf per tree tier (expand as you add more seed types)
+var leaves_collected_by_type : Dictionary = {}
+
+# Fallback only — real value always comes from seed_prices once loaded.
 const LEAF_VALUE : int = 5
 
 var planted_trees : Dictionary = {}
@@ -74,6 +90,18 @@ func _ready() -> void:
 
 	if Api.is_logged_in():
 		await _load_saved_progress()
+
+	await _load_seed_types()
+
+func _load_seed_types() -> void:
+	if not Api.is_logged_in():
+		return
+	var res = await Api.get_seed_types()
+	if res.get("ok", false):
+		for entry in res.get("seed_types", []):
+			seed_prices[entry.get("seed_type_key")] = entry
+	else:
+		print("Could not load seed prices: ", res.get("error", "unknown error"))
 
 func _notification(what: int) -> void:
 	# Save one last time when the game window is closing
@@ -202,6 +230,10 @@ func use_plant() -> void:
 	var tile_center = tilemap.to_global(tilemap.map_to_local(player_tile))
 	tree.global_position = tile_center
 
+	var price_info : Dictionary = seed_prices.get(selected_seed, {})
+	tree.seed_type = selected_seed
+	tree.leaf_value = int(price_info.get("leaf_value", LEAF_VALUE))
+
 	planted_trees[player_tile] = {
 		"node": tree,
 		"stage": 0,
@@ -286,9 +318,10 @@ func watch_ad_for_current_tree() -> void:
 # LEAF COLLECTION
 # =====================================================
 
-func collect_leaf() -> void:
+func collect_leaf(_value: int = 5, leaf_seed_type: String = "starter_seed") -> void:
 	leaf_count += 1
 	total_leaves_collected += 1
+	leaves_collected_by_type[leaf_seed_type] = int(leaves_collected_by_type.get(leaf_seed_type, 0)) + 1
 	print("Leaves collected: ", leaf_count)
 	_update_ui()
 
@@ -296,7 +329,14 @@ func collect_leaf() -> void:
 # SELL SYSTEM
 # =====================================================
 
-
+func _compute_sell_total() -> int:
+	var total := 0
+	for t in leaves_collected_by_type.keys():
+		var count = int(leaves_collected_by_type[t])
+		var price_info : Dictionary = seed_prices.get(t, {})
+		var value = int(price_info.get("leaf_value", LEAF_VALUE))
+		total += count * value
+	return total
 
 # Called by the NPC's Area2D when player enters/exits
 func set_near_npc(value: bool) -> void:
@@ -311,7 +351,7 @@ func show_sell_prompt() -> void:
 	if leaf_count <= 0:
 		return
 
-	var total = leaf_count * LEAF_VALUE
+	var total = _compute_sell_total()
 
 	# Bahnschrift Bold
 	var font = load("res://assets/fonts/Bahnschrift-Bold.ttf")
@@ -332,25 +372,24 @@ func show_sell_prompt() -> void:
 	sell_panel.visible = true
 	
 func _on_yes_sell() -> void:
-	if leaf_count <= 0:
-		sell_panel.visible = false
-		return
-
 	var sold = leaf_count
+	var sold_by_type = leaves_collected_by_type.duplicate()
 	sell_panel.visible = false
 
 	if Api.is_logged_in():
-		var res = await Api.sell_leaves(sold)
+		var res = await Api.sell_leaves(sold_by_type)
 		if res.get("ok", false):
 			leaf_count = 0
+			leaves_collected_by_type = {}
 			coins = res.get("coin_balance", coins)
 			print("Sold ", sold, " leaves for ", res.get("coins_earned", 0), " coins!")
 		else:
 			print("Sell failed: ", res.get("error", "unknown error"))
 	else:
 		# Not logged in: fall back to local-only coins (won't be saved)
-		coins += sold * LEAF_VALUE
+		coins += _compute_sell_total()
 		leaf_count = 0
+		leaves_collected_by_type = {}
 		print("Sold leaves locally (not logged in, progress won't be saved)")
 
 	_update_ui()
@@ -391,7 +430,7 @@ func _update_ui() -> void:
 		seed_label.text = "%s: %d" % [seed_name, int(seeds.get(selected_seed, 0))]
 
 	if sell_panel.visible and near_npc and leaf_count > 0:
-		var total = leaf_count * LEAF_VALUE
+		var total = _compute_sell_total()
 		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
 
 # =====================================================
@@ -412,8 +451,11 @@ func _serialize_planted_trees() -> Dictionary:
 	"stage": node.current_stage,
 	"fully_grown": node.is_fully_grown,
 	"watered": node.is_watered,
-	"watered_at": node.watered_at   # NEW
+	"watered_at": node.watered_at,
+	"seed_type": node.seed_type,
+	"leaf_value": node.leaf_value
 }
+
 	return out
 
 ## Recreates tree nodes on the map from previously saved data.
@@ -432,7 +474,9 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 		int(info.get("stage", 0)),
 		bool(info.get("fully_grown", false)),
 		bool(info.get("watered", false)),
-		float(info.get("watered_at", 0.0))   # NEW
+		float(info.get("watered_at", 0.0)),
+		String(info.get("seed_type", "starter_seed")),
+		int(info.get("leaf_value", 5))
 )
 
 		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}

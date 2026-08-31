@@ -131,7 +131,7 @@ func _on_claim_pressed(task_id, button: Button) -> void:
 	_status_label.text = "Claiming..."
 	WeeklyTasks.claim_reward(task_id)
 
-func _on_claim_result(success: bool, message: String, _task_id) -> void:
+func _on_claim_result(_success: bool, message: String, _task_id) -> void:
 	_status_label.text = message
 	# tasks_updated (triggered by WeeklyTasks.fetch_tasks() inside claim_reward)
 	# will rebuild the rows and correctly re-lock/disable the claimed one.

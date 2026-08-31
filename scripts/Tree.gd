@@ -15,6 +15,9 @@ var watered_at : float = 0.0  # Unix timestamp — when growth-phase watering ha
 var water_decay_timer : Timer
 var growth_timer : Timer
 
+var seed_type : String = "starter_seed"
+var leaf_value : int = 5
+
 func _ready() -> void:
 	sprite.play("stage_0")
 
@@ -38,12 +41,14 @@ func _ready() -> void:
 	water_decay_timer.timeout.connect(_on_water_decay_timeout)
 
 ## Restores a tree to a saved stage instantly (used when loading progress).
-func set_stage(stage: int, fully_grown: bool, watered: bool, watered_at_value: float = 0.0) -> void:
+func set_stage(stage: int, fully_grown: bool, watered: bool, watered_at_value: float = 0.0, seed_type_value: String = "starter_seed", leaf_value_value: int = 5) -> void:
 	current_stage = clampi(stage, 0, MAX_STAGE - 1)
 	is_fully_grown = fully_grown
 	is_watered = watered
 	watered_at = watered_at_value
-	sprite.play("stage_" + str(current_stage))
+	seed_type = seed_type_value
+	leaf_value = leaf_value_value
+	sprite.play("stage_" + str(current_stage))	
 
 	if is_fully_grown and watered:
 		start_dropping_leaves()
@@ -139,3 +144,5 @@ func drop_leaf() -> void:
 		randf_range(-20.0, 20.0),
 		-30.0
 	)
+	leaf.leaf_value = leaf_value
+	leaf.seed_type = seed_type

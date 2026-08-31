@@ -24,6 +24,7 @@ corner_radius_bottom_left = 30
 [sub_resource type="SystemFont" id="SystemFont_q7bdy"]
 font_weight = 975
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ja4ki"]
 bg_color = Color(1, 0.9529412, 0.8392157, 1)
@@ -75,6 +76,7 @@ corner_radius_bottom_left = 20
 
 [sub_resource type="SystemFont" id="SystemFont_gkcce"]
 font_names = PackedStringArray("Bahnschrift")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t87lm"]
 bg_color = Color(0.95686275, 0.63529414, 0.38039216, 1)
@@ -184,12 +186,14 @@ corner_detail = 1
 font_names = PackedStringArray("Monospace")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 msdf_pixel_range = 12
 
 [sub_resource type="SystemFont" id="SystemFont_5m8sp"]
 font_names = PackedStringArray("Sans-Serif")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0lku"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -452,7 +456,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
 theme_override_fonts/font = ExtResource("8_8lc5x")
-text = "20 000"
+text = "1,200"
 
 [node name="Button" type="Button" parent="Shop Background Panel/Seeds Panel/Apple Seeds Panel" unique_id=1460062708]
 layout_mode = 0

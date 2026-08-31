@@ -140,8 +140,14 @@ func save_progress(leaf_count: int, seeds: Dictionary, selected_seed: String, po
 		"total_leaves_collected": total_leaves_collected
 	})
 
-func sell_leaves(leaf_count: int) -> Dictionary:
-	return await _request("/sell-leaves", HTTPClient.METHOD_POST, {"leaf_count": leaf_count})
+func sell_leaves(leaves_by_type: Dictionary) -> Dictionary:
+	return await _request("/sell-leaves", HTTPClient.METHOD_POST, {"leaves_by_type": leaves_by_type})
+
+func get_seed_types() -> Dictionary:
+	return await _request("/seed-types", HTTPClient.METHOD_GET)
+
+func buy_seed(seed_type_key: String) -> Dictionary:
+	return await _request("/buy-seed", HTTPClient.METHOD_POST, {"seed_type_key": seed_type_key})
 
 func water_tree_event() -> Dictionary:
 	return await _request("/water-tree", HTTPClient.METHOD_POST)

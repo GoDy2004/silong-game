@@ -4,6 +4,8 @@ var float_speed : float = 25.0
 var drift_x : float = 0.0
 var lifetime : float = 0.0
 var max_lifetime : float = 10.0
+var leaf_value : int = 5
+var seed_type : String = "starter_seed"
 
 func _ready() -> void:
 	drift_x = randf_range(-20.0, 20.0)
@@ -22,5 +24,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		body.collect_leaf()
+		body.collect_leaf(leaf_value, seed_type)
 		queue_free()

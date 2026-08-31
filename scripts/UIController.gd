@@ -38,6 +38,13 @@ func _ready() -> void:
 	seed_shop_plants.get_node("Shop Background Panel/Exit Button").pressed.connect(close_seed_shop)
 	seed_shop_fruits.get_node("Shop Background Panel/Exit Button").pressed.connect(close_seed_shop)
 
+	# ---- Seed Shop buy buttons ----
+	seed_shop_plants.get_node("Shop Background Panel/Seeds Panel/Narra Seeds Panel/Button") \
+		.pressed.connect(_on_buy_pressed.bind("narra_seed"))
+	seed_shop_plants.get_node("Shop Background Panel/Seeds Panel/Tropical_Almond Panel/buy_button") \
+		.pressed.connect(_on_buy_pressed.bind("tropical_almond_seed"))
+	seed_shop_fruits.get_node("Shop Background Panel/Seeds Panel/Apple Seeds Panel/Button") \
+		.pressed.connect(_on_buy_pressed.bind("apple_seed"))
 # ---------------- Menu ----------------
 
 func _toggle_menu() -> void:
@@ -70,3 +77,25 @@ func _show_fruits_tab() -> void:
 func _show_plants_tab() -> void:
 	seed_shop_fruits.visible = false
 	seed_shop_plants.visible = true
+	
+func _on_buy_pressed(seed_type_key: String) -> void:
+	if not Api.is_logged_in():
+		print("Log in to buy seeds.")
+		return
+
+	var res = await Api.buy_seed(seed_type_key)
+	if not res.get("ok", false):
+		print("Purchase failed: ", res.get("error", "unknown error"))
+		return
+
+	var players = get_tree().get_nodes_in_group("player")
+	if players.is_empty():
+		return
+	var player = players[0]
+
+	var granted = int(res.get("granted", 0))
+	player.seeds[seed_type_key] = int(player.seeds.get(seed_type_key, 0)) + granted
+	player.refresh_coin_balance(int(res.get("new_balance", player.coins)))
+	player.seeds_updated.emit()
+	player._autosave()
+	print("Bought ", granted, "x ", seed_type_key, "! New balance: ", res.get("new_balance", 0))
