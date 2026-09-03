@@ -12,6 +12,8 @@ extends CanvasLayer
 @onready var seed_shop_plants = $SeedShopPlantsInstance
 @onready var seed_shop_fruits = $SeedShopFruitsInstance
 @onready var menu_button = $Menu_Button
+@onready var shop_coin_label_plants = seed_shop_plants.get_node("Shop Background Panel/PanelContainer/Coin Label")
+@onready var shop_coin_label_fruits = seed_shop_fruits.get_node("Shop Background Panel/PanelContainer/Coin Label")
 
 func _ready() -> void:
 	menu_button.pressed.connect(_toggle_menu)
@@ -65,6 +67,7 @@ func _stub(label: String) -> void:
 func open_seed_shop() -> void:
 	seed_shop_plants.visible = true
 	seed_shop_fruits.visible = false
+	_update_shop_coin_labels()
 
 func close_seed_shop() -> void:
 	seed_shop_plants.visible = false
@@ -98,4 +101,14 @@ func _on_buy_pressed(seed_type_key: String) -> void:
 	player.refresh_coin_balance(int(res.get("new_balance", player.coins)))
 	player.seeds_updated.emit()
 	player._autosave()
+	_update_shop_coin_labels()
 	print("Bought ", granted, "x ", seed_type_key, "! New balance: ", res.get("new_balance", 0))
+	
+	
+func _update_shop_coin_labels() -> void:
+	var players = get_tree().get_nodes_in_group("player")
+	if players.is_empty():
+		return
+	var coin_text = str(players[0].coins)
+	shop_coin_label_plants.text = coin_text
+	shop_coin_label_fruits.text = coin_text
