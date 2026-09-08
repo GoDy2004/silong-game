@@ -28,7 +28,7 @@ func _ready() -> void:
 
 	# Growth timer (5 seconds per stage as you had it)
 	growth_timer = Timer.new()
-	growth_timer.wait_time = 60.0
+	growth_timer.wait_time = 8.0
 	growth_timer.one_shot = true
 	add_child(growth_timer)
 	growth_timer.timeout.connect(_on_growth_timer_timeout)

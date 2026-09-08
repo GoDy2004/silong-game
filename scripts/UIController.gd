@@ -14,9 +14,12 @@ extends CanvasLayer
 @onready var menu_button = $Menu_Button
 @onready var shop_coin_label_plants = seed_shop_plants.get_node("Shop Background Panel/PanelContainer/Coin Label")
 @onready var shop_coin_label_fruits = seed_shop_fruits.get_node("Shop Background Panel/PanelContainer/Coin Label")
+@onready var inventory_selector = $InventoryInstance
+@onready var inventory_click_area = $InventoryPanel/ClickArea
 
 func _ready() -> void:
 	menu_button.pressed.connect(_toggle_menu)
+	inventory_click_area.pressed.connect(inventory_selector.open_inventory)
 
 	# ---- Menu internal buttons ----
 	menu.get_node("CloseMenuButton").pressed.connect(_close_menu)

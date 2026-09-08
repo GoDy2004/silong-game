@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://d2i24bqculs15"]
+
+[ext_resource type="Script" uid="uid://j66bs4ukl1mw" path="res://scripts/InventoryPanel.gd" id="1_7uqmy"]
+[ext_resource type="Texture2D" uid="uid://b83pj335n8fqs" path="res://assets/Inventory/Inventory_background.png" id="1_kh8if"]
+[ext_resource type="Texture2D" uid="uid://cwadjwvgjddqq" path="res://SeedShop/Seed Shop assets/narra seed.png" id="3_brmsw"]
+[ext_resource type="Texture2D" uid="uid://d3sb0klfsk2yu" path="res://SeedShop/Seed Shop assets/tropical_almond_seed.png" id="4_njucy"]
+[ext_resource type="Texture2D" uid="uid://b7kdes1lg6ymp" path="res://SeedShop/Seed Shop assets/apple seed.png" id="5_7uqmy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.9529412, 0.8392157, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brmsw"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_m2g58"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_8ykry"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kfp2"]
+bg_color = Color(0.5372549, 0.4, 0.2784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.9529412, 0.8392157, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njucy"]
+bg_color = Color(0.5372549, 0.4, 0.2784314, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_sq8v1"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_sdrft"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vhg5"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhqr5"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.9529412, 0.8392157, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2dsd"]
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_4kfp2"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_4vhg5"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_uhqr5"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[node name="Inventory" type="Control" unique_id=1509026192]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7uqmy")
+
+[node name="Inventory__frame" type="TextureRect" parent="." unique_id=147367762]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 148.0
+offset_right = 979.0
+offset_bottom = 551.0
+texture = ExtResource("1_kh8if")
+expand_mode = 1
+
+[node name="exit-button" type="Button" parent="Inventory__frame" unique_id=1599425206]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 17.0
+offset_right = 329.0
+offset_bottom = 73.0
+
+[node name="narra-button" type="Button" parent="Inventory__frame" unique_id=1737641238]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 83.0
+offset_right = 145.0
+offset_bottom = 182.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_m2g58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ykry")
+theme_override_styles/hover = SubResource("StyleBoxFlat_brmsw")
+
+[node name="narra-image" type="TextureRect" parent="Inventory__frame/narra-button" unique_id=1650867676]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 65.0
+texture = ExtResource("3_brmsw")
+expand_mode = 1
+
+[node name="narra-quantity" type="Label" parent="Inventory__frame/narra-button" unique_id=1139655877]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 46.0
+offset_right = 84.0
+offset_bottom = 69.0
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 16
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="narra-label" type="Label" parent="Inventory__frame/narra-button" unique_id=1763004726]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 72.0
+offset_right = 76.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_8ykry")
+theme_override_font_sizes/font_size = 10
+text = "NARRA SEED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tropicalAlmond-button" type="Button" parent="Inventory__frame" unique_id=1205592042]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 83.0
+offset_right = 262.0
+offset_bottom = 182.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4kfp2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_njucy")
+
+[node name="tropicalAlmond-image" type="TextureRect" parent="Inventory__frame/tropicalAlmond-button" unique_id=2104856794]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 1.0
+offset_right = 77.0
+offset_bottom = 65.0
+texture = ExtResource("4_njucy")
+expand_mode = 1
+
+[node name="tropicalAlmond-quantity" type="Label" parent="Inventory__frame/tropicalAlmond-button" unique_id=141329911]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 46.0
+offset_right = 88.0
+offset_bottom = 69.0
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tropicalAlmond-label" type="Label" parent="Inventory__frame/tropicalAlmond-button" unique_id=483194193]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 67.0
+offset_right = 84.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = SubResource("SystemFont_sdrft")
+theme_override_font_sizes/font_size = 8
+text = "TROPICAL ALMOND
+SEED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Apple-button" type="Button" parent="Inventory__frame" unique_id=87831610]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 203.0
+offset_right = 145.0
+offset_bottom = 302.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4vhg5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uhqr5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c2dsd")
+
+[node name="apple-image" type="TextureRect" parent="Inventory__frame/Apple-button" unique_id=1403384395]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 78.0
+offset_bottom = 71.0
+texture = ExtResource("5_7uqmy")
+expand_mode = 1
+
+[node name="apple-quantity" type="Label" parent="Inventory__frame/Apple-button" unique_id=16413315]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 47.0
+offset_right = 86.0
+offset_bottom = 70.0
+theme_override_fonts/font = SubResource("SystemFont_4kfp2")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="apple-label" type="Label" parent="Inventory__frame/Apple-button" unique_id=1885156168]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 72.0
+offset_right = 76.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_4vhg5")
+theme_override_font_sizes/font_size = 10
+text = "APPLE SEED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="label" type="Label" parent="Inventory__frame" unique_id=1661491658]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 339.0
+offset_right = 272.0
+offset_bottom = 362.0
+theme_override_colors/font_color = Color(0.36394668, 0.24969551, 0.15295577, 1)
+theme_override_colors/font_shadow_color = Color(0.7856047, 0.59351546, 0.43246612, 1)
+theme_override_fonts/font = SubResource("SystemFont_uhqr5")
+theme_override_font_sizes/font_size = 15
+text = "SELECT A SEED TO PLANT"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -9,13 +9,13 @@ const TreeScene = preload("res://scenes/tree.tscn")
 @onready var tilemap : TileMapLayer = $"../TileMap/Grass"
 
 # UI labels (add these nodes to your CanvasLayer in game.tscn)
-@onready var leaf_label  : Label = $"../CanvasLayer/LeafPanel/LeafLabel"
 @onready var coin_label  : Label = $"../CanvasLayer/CoinPanel/CoinLabel"
 @onready var seed_label  : Label = $"../CanvasLayer/InventoryPanel/SeedLabel"
 @onready var sell_panel = $"../CanvasLayer/SellPanel"
 @onready var sell_text = $"../CanvasLayer/SellPanel/SellText"
 @onready var yes_button = $"../CanvasLayer/SellPanel/YesButton"
 @onready var no_button = $"../CanvasLayer/SellPanel/NoButton"
+@onready var leaf_entries_container = $"../CanvasLayer/LeafPanel/LeafEntries"
 
 var joystick : TouchScreenJoystick
 var is_hoeing    : bool = false
@@ -418,8 +418,6 @@ func select_seed(seed_type: String) -> void:
 # =====================================================
 
 func _update_ui() -> void:
-	if leaf_label:
-		leaf_label.text = "%d" % leaf_count
 
 	if coin_label:
 		coin_label.text = "Coins: %d" % coins
@@ -432,6 +430,34 @@ func _update_ui() -> void:
 	if sell_panel.visible and near_npc and leaf_count > 0:
 		var total = _compute_sell_total()
 		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+		
+	
+	_update_leaf_panel()
+
+func _update_leaf_panel() -> void:
+	if not leaf_entries_container:
+		return
+	for c in leaf_entries_container.get_children():
+		c.queue_free()
+
+	for seed_key in leaves_collected_by_type.keys():
+		var count = int(leaves_collected_by_type[seed_key])
+		if count <= 0:
+			continue
+		var info : Dictionary = SEED_CATALOG.get(seed_key, {})
+
+		var row := HBoxContainer.new()
+		var icon := TextureRect.new()
+		icon.texture = info.get("icon")
+		icon.custom_minimum_size = Vector2(24, 24)
+		icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		row.add_child(icon)
+
+		var count_label := Label.new()
+		count_label.text = str(count)
+		row.add_child(count_label)
+
+		leaf_entries_container.add_child(row)
 
 # =====================================================
 # CLOUD SAVE / LOAD

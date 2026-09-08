@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://b5a21kuot7kln" path="res://SeedShop/SeedShop(fruit).tscn" id="32_seedshop_fruits"]
 [ext_resource type="PackedScene" uid="uid://bg8iaw0d4r1e8" path="res://scenes/SeedShopNpc.tscn" id="33_seedshopnpc"]
 [ext_resource type="Script" uid="uid://dppvxp7snx38y" path="res://scripts/UIController.gd" id="34_uicontroller"]
+[ext_resource type="PackedScene" uid="uid://d2i24bqculs15" path="res://scenes/Inventory.tscn" id="36_inventory"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")
@@ -906,21 +907,13 @@ offset_right = 772.0
 offset_bottom = 623.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/LeafPanel" unique_id=240382430]
+[node name="LeafEntries" type="HBoxContainer" parent="CanvasLayer/LeafPanel"]
 layout_mode = 0
-offset_left = 9.0
-offset_top = 8.0
-offset_right = 42.0
-offset_bottom = 43.0
-texture = ExtResource("18_e1j6l")
-expand_mode = 1
-
-[node name="LeafLabel" type="Label" parent="CanvasLayer/LeafPanel" unique_id=193959382]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 12.0
-offset_right = 68.0
-offset_bottom = 35.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 309.0
+offset_bottom = 45.0
+theme_override_constants/separation = 8
 
 [node name="ShopPanel" type="Panel" parent="CanvasLayer" unique_id=1884694199]
 offset_left = 11.0
@@ -1072,6 +1065,9 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="MenuInstance" parent="CanvasLayer" unique_id=96370944 instance=ExtResource("30_menu")]
+visible = false
+
+[node name="InventoryInstance" parent="CanvasLayer" unique_id=1333149805 instance=ExtResource("36_inventory")]
 visible = false
 
 [node name="SeedShopPlantsInstance" parent="CanvasLayer" unique_id=2082576472 instance=ExtResource("31_seedshop_plants")]

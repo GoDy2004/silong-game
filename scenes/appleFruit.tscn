@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bhhhoehb51a6w"]
+
+[ext_resource type="Script" uid="uid://cfnlmp5fa511" path="res://scripts/Leaf.gd" id="1_uhpf1"]
+[ext_resource type="Texture2D" uid="uid://b7kdes1lg6ymp" path="res://SeedShop/Seed Shop assets/apple seed.png" id="2_tc3kh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4r3pj"]
+radius = 3.0
+
+[node name="Leaf" type="Node2D" unique_id=1815804754]
+
+[node name="Leaf" type="Area2D" parent="." unique_id=869549886]
+script = ExtResource("1_uhpf1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Leaf" unique_id=1944613798]
+scale = Vector2(0.015249998, 0.0175)
+texture = ExtResource("2_tc3kh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Leaf" unique_id=1729509792]
+shape = SubResource("CircleShape2D_4r3pj")
+
+[connection signal="body_entered" from="Leaf" to="Leaf" method="_on_body_entered"]
