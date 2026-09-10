@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://oytrf2s2yy8v"]
 
-[ext_resource type="Texture2D" uid="uid://b3ajrmpna3epk" path="res://assets/Leaderboard/leaderboard_background.png" id="1_0tlxa"]
-[ext_resource type="Texture2D" uid="uid://cgahcoan7w5kf" path="res://assets/Leaderboard/user-ranking_label.png" id="2_bnibd"]
-[ext_resource type="Texture2D" uid="uid://kfe3hq441naf" path="res://assets/Leaderboard/button_pressed.png" id="3_cnd66"]
+[ext_resource type="Texture2D" uid="uid://ccy0837p2dbww" path="res://assets/Leaderboard/leaderboard_background.png" id="1_0tlxa"]
+[ext_resource type="Texture2D" uid="uid://dtm347srfbxwf" path="res://assets/Leaderboard/user-ranking_label.png" id="2_bnibd"]
+[ext_resource type="Texture2D" uid="uid://bqvj4xajnbyo7" path="res://assets/Leaderboard/button_pressed.png" id="3_cnd66"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
 bg_color = Color(0.7176471, 0.49411765, 0.3019608, 1)

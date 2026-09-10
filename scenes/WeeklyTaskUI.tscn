@@ -1,49 +1,339 @@
 [gd_scene format=3 uid="uid://bv6qr8y1g7ec8"]
 
 [ext_resource type="Script" uid="uid://cx02crhjxn7up" path="res://scripts/WeeklyTaskUI.gd" id="1_c6sxm"]
+[ext_resource type="Texture2D" uid="uid://cs2h7y6e8rrh8" path="res://assets/Weekly-Task/weekly-task_background.png" id="2_txc57"]
+[ext_resource type="Texture2D" uid="uid://cxsc0cjpl7gla" path="res://assets/Weekly-Task/weekly-achievement.png" id="3_tovm5"]
+[ext_resource type="Texture2D" uid="uid://b1548jf2nw6jv" path="res://assets/Weekly-Task/task-icon.png" id="4_tovm5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
+bg_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
+bg_color = Color(1, 0.87058824, 0.58431375, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
+bg_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="SystemFont" id="SystemFont_m2g58"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 600
+font_stretch = 150
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fp4yq"]
+bg_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5294118, 0.27450982, 0.18039216, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="SystemFont" id="SystemFont_sq8v1"]
+font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [node name="WeeklyTaskUI" type="Control" unique_id=70278808]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 59.0
-offset_bottom = 56.0
+offset_left = 23.999998
+offset_top = 7.0
+offset_right = 2502.2288
+offset_bottom = 1005.0781
 scale = Vector2(0.46404105, 0.6482459)
 script = ExtResource("1_c6sxm")
 
-[node name="WeeklyTaskBackdrop" type="ColorRect" parent="." unique_id=1762113208]
-unique_name_in_owner = true
-layout_mode = 0
-offset_right = 59.0
-offset_bottom = 56.0
-color = Color(0.9244627, 0.9794881, 3.080368e-06, 1)
+[node name="Background" type="TextureRect" parent="." unique_id=233657326]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.522
+anchor_right = 0.485
+anchor_bottom = 0.522
+offset_left = -486.48706
+offset_top = -426.89673
+offset_right = 485.67896
+offset_bottom = 427.7174
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_txc57")
 
-[node name="CloseButton" type="Button" parent="." unique_id=1724466828]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 50.0
-offset_top = 47.0
-offset_right = 58.0
-offset_bottom = 55.0
+[node name="Weekly-Progress" type="TextureRect" parent="Background" unique_id=470441603]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -361.82123
+offset_top = -283.20972
+offset_right = 361.8216
+offset_bottom = -148.86331
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tovm5")
+expand_mode = 1
 
-[node name="WeekLabel" type="Label" parent="." unique_id=1813968552]
-unique_name_in_owner = true
+[node name="achievement-record_1" type="Panel" parent="Background/Weekly-Progress" unique_id=274422575]
 layout_mode = 0
-offset_right = 59.0
-offset_bottom = 43.0
+offset_left = 231.31006
+offset_top = 68.78487
+offset_right = 647.4911
+offset_bottom = 82.66853
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ykry")
 
-[node name="TaskLists" type="ScrollContainer" parent="." unique_id=1086479353]
+[node name="achievement-record_2" type="Panel" parent="Background/Weekly-Progress" unique_id=1891530722]
 layout_mode = 0
-offset_right = 40.0
-scale = Vector2(1.4436517, 1.062519)
+offset_left = 235.62009
+offset_top = 68.78482
+offset_right = 306.73447
+offset_bottom = 82.66846
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq8v1")
 
-[node name="TaskList" type="VBoxContainer" parent="TaskLists" unique_id=455533588]
-unique_name_in_owner = true
+[node name="Label" type="Label" parent="Background/Weekly-Progress" unique_id=155778018]
+layout_mode = 0
+offset_left = 580.6864
+offset_top = 39.47502
+offset_right = 653.9557
+offset_bottom = 67.47502
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "1 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaskScroll" type="ScrollContainer" parent="Background" unique_id=663792663]
+layout_mode = 0
+offset_left = 144.38376
+offset_top = 302.354
+offset_right = 844.3838
+offset_bottom = 702.354
+
+[node name="TaskList" type="VBoxContainer" parent="Background/TaskScroll" unique_id=1415269994]
 layout_mode = 2
-alignment = 1
+size_flags_horizontal = 3
 
-[node name="StatusLabel" type="Label" parent="." unique_id=1652953302]
-unique_name_in_owner = true
+[node name="Task1" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=670491488]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/TaskScroll/TaskList/Task1" unique_id=551348488]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/TaskScroll/TaskList/Task1/MarginContainer" unique_id=620558998]
+layout_mode = 2
+
+[node name="TaskIcon" type="TextureRect" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer" unique_id=1812711957]
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_tovm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskName" type="Label" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer" unique_id=1496706764]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 20
+text = "water your tree"
+
+[node name="Spacer" type="Control" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer" unique_id=1388460950]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Reward" type="Button" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer" unique_id=1062991370]
+custom_minimum_size = Vector2(170, 60)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.21
+offset_transform_position = Vector2(-14, 9)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fp4yq")
+
+[node name="awardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer/Reward" unique_id=1903653729]
 layout_mode = 0
-offset_right = 59.0
-offset_bottom = 46.0
-scale = Vector2(0.9916975, 0.44839945)
+offset_left = 23.350588
+offset_top = 6.6823683
+offset_right = 152.35059
+offset_bottom = 29.68237
+theme_override_font_sizes/font_size = 12
+text = "ari butang ang reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task1/MarginContainer/HBoxContainer/Reward" unique_id=853234979]
+layout_mode = 0
+offset_left = -0.35425568
+offset_top = 32.906998
+offset_right = 169.88928
+offset_bottom = 55.906998
+theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 15
+text = "REWARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Task2" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=298371758]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/TaskScroll/TaskList/Task2" unique_id=1496231025]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/TaskScroll/TaskList/Task2/MarginContainer" unique_id=337350873]
+layout_mode = 2
+
+[node name="TaskIcon" type="TextureRect" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=1195090879]
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_tovm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskName" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2090906335]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 20
+text = "collect 500 leaves"
+
+[node name="Spacer" type="Control" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=230861887]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Reward" type="Button" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2136718129]
+custom_minimum_size = Vector2(170, 60)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.21
+offset_transform_position = Vector2(-14, 9)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fp4yq")
+
+[node name="awardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=250027436]
+layout_mode = 0
+offset_left = 23.350588
+offset_top = 6.6823683
+offset_right = 152.35059
+offset_bottom = 29.68237
+theme_override_font_sizes/font_size = 12
+text = "ari butang ang reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=1197151393]
+layout_mode = 0
+offset_left = -0.35425568
+offset_top = 32.906998
+offset_right = 169.88928
+offset_bottom = 55.906998
+theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 15
+text = "REWARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Task3" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=796778730]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/TaskScroll/TaskList/Task3" unique_id=1146646701]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/TaskScroll/TaskList/Task3/MarginContainer" unique_id=2107972905]
+layout_mode = 2
+
+[node name="TaskIcon" type="TextureRect" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer" unique_id=1930705381]
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_tovm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskName" type="Label" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer" unique_id=2063908958]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 20
+text = "sell 200 leaves"
+
+[node name="Spacer" type="Control" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer" unique_id=557539760]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Reward" type="Button" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer" unique_id=937967980]
+custom_minimum_size = Vector2(170, 60)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.21
+offset_transform_position = Vector2(-14, 9)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fp4yq")
+
+[node name="awardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer/Reward" unique_id=1673736083]
+layout_mode = 0
+offset_left = 23.350588
+offset_top = 6.6823683
+offset_right = 152.35059
+offset_bottom = 29.68237
+theme_override_font_sizes/font_size = 12
+text = "ari butang ang reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer/Reward" unique_id=401760611]
+layout_mode = 0
+offset_left = -0.35425568
+offset_top = 32.906998
+offset_right = 169.88928
+offset_bottom = 55.906998
+theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 15
+text = "REWARD"
+horizontal_alignment = 1
+vertical_alignment = 1
