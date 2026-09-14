@@ -29,7 +29,7 @@ func _ready() -> void:
 	# exist yet (see Phase 2 roadmap — 2.2 leaderboard screen is still
 	# pending). Wired to a stub for now so tapping them doesn't silently
 	# do nothing with no feedback.
-	menu.get_node("MenuPanel/leaderboardButton").pressed.connect(_stub.bind("Leaderboard"))
+	menu.get_node("MenuPanel/leaderboardButton").pressed.connect(_on_leaderboard_button_pressed)
 	menu.get_node("MenuPanel/settingButton").pressed.connect(_stub.bind("Settings"))
 	menu.get_node("MenuPanel/pogButton").pressed.connect(_stub.bind("POG"))
 
@@ -59,12 +59,40 @@ func _close_menu() -> void:
 	menu.visible = false
 
 func _on_logout_pressed() -> void:
+	var players := get_tree().get_nodes_in_group("player")
+	if not players.is_empty():
+		await players[0].save_now()
 	Api.logout()
 	get_tree().change_scene_to_file("res://scenes_intro/LoginPage.tscn")
 
 func _stub(label: String) -> void:
 	print(label, " screen isn't built yet.")
 
+const LEADERBOARD_SCENE := "res://scenes/Leaderboard.tscn"
+var _leaderboard: Control = null
+
+func _on_leaderboard_button_pressed() -> void:
+	if _leaderboard == null or not is_instance_valid(_leaderboard):
+		# Look for an instance already placed in the scene.
+		_leaderboard = find_child("Leaderboard", true, false) as Control
+		if _leaderboard == null:
+			_leaderboard = get_tree().current_scene.find_child("Leaderboard", true, false) as Control
+
+	if _leaderboard == null:
+		var scene := load(LEADERBOARD_SCENE)
+		if scene == null:
+			push_error("Could not load %s" % LEADERBOARD_SCENE)
+			return
+		_leaderboard = scene.instantiate()
+		# Must be added to a CanvasLayer. Under the Node2D scene root a
+		# Control renders in WORLD space and ends up off-screen.
+		add_child(_leaderboard)
+
+	_close_menu()
+	_leaderboard.toggle_panel()
+	print("Leaderboard visible: ", _leaderboard.visible, " parent: ", _leaderboard.get_parent().name)
+	
+	
 # ---------------- Seed Shop ----------------
 
 func open_seed_shop() -> void:

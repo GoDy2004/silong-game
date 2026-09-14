@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://btkiyf213sryw"]
 
+[ext_resource type="Script" uid="uid://u16w8xhlxf6m" path="res://scripts/AppleTree.gd" id="1_66v30"]
 [ext_resource type="Texture2D" uid="uid://c3qpdbcnfstqk" path="res://assets/Tree/AppleTree.png" id="2_veaef"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_viusy"]
@@ -28,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_viusy")
 }],
-"loop": false,
+"loop": 0,
 "name": &"stage_0",
 "speed": 5.0
 }, {
@@ -36,7 +37,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qd6xs")
 }],
-"loop": false,
+"loop": 0,
 "name": &"stage_1",
 "speed": 5.0
 }, {
@@ -44,7 +45,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ake3r")
 }],
-"loop": false,
+"loop": 0,
 "name": &"stage_2",
 "speed": 5.0
 }, {
@@ -52,7 +53,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_18mvg")
 }],
-"loop": false,
+"loop": 0,
 "name": &"stage_3",
 "speed": 5.0
 }, {
@@ -60,18 +61,19 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dmmp0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"stage_4",
 "speed": 5.0
 }]
 
 [node name="AppleTree" type="Node2D" unique_id=1758180152]
+script = ExtResource("1_66v30")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=487658327]
-position = Vector2(0, -17)
-scale = Vector2(0.19279341, 0.17118527)
+position = Vector2(2.3841858e-07, -19.000002)
+scale = Vector2(0.25157666, 0.21894278)
 sprite_frames = SubResource("SpriteFrames_ake3r")
-animation = &"stage_4"
+animation = &"stage_3"
 
 [node name="LeafTimer" type="Timer" parent="." unique_id=1232854483]
 wait_time = 3.0

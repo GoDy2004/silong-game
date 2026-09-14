@@ -5,6 +5,18 @@ signal seeds_updated
 const SPEED = 60.0
 const TreeScene = preload("res://scenes/tree.tscn")
 
+# Which scene each seed grows into. Anything not listed falls back to
+# the default tree.tscn, so new seeds keep working before they get art.
+const TREE_SCENES := {
+	"starter_seed":         preload("res://scenes/tree.tscn"),
+	"narra_seed":           preload("res://scenes/tree.tscn"),
+	"tropical_almond_seed": preload("res://scenes/tropicalAlmondTree.tscn"),
+	"apple_seed":           preload("res://scenes/apple_tree.tscn"),
+}
+
+func _tree_scene_for(seed_key: String) -> PackedScene:
+	return TREE_SCENES.get(seed_key, TreeScene)
+
 @onready var anim = $AnimatedSprite2D
 @onready var tilemap : TileMapLayer = $"../TileMap/Grass"
 
@@ -44,8 +56,16 @@ const SEED_CATALOG := {
 	},
 	"apple_seed": {
 		"name": "Apple Seed",
-		"icon": preload("res://SeedShop/Seed Shop assets/apple seed.png")
+		"icon": preload("res://SeedShop/Seed Shop assets/apple seed.png"),
+		"harvest_icon": preload("res://assets/Tree/appleFruit.png")
 	}
+}
+
+# Icons shown in the LeafPanel for harvested items. Anything not listed
+# here falls back to that seed's normal icon.
+const HARVEST_ICONS := {
+	"apple_seed": preload("res://assets/Tree/appleFruit.png"),
+	"tropical_almond_seed": preload("res://assets/Tree/tropicalAlmondLeaf.png"),
 }
 
 var seed_prices : Dictionary = {}
@@ -66,8 +86,19 @@ var near_npc : bool = false
 # ----- Auto-save / cloud progress -----
 var total_leaves_collected : int = 0
 var autosave_timer : Timer
-const AUTOSAVE_INTERVAL : float = 20.0  # seconds between auto-saves
+const AUTOSAVE_INTERVAL : float = 5.0  # seconds between auto-saves
 var is_loading_progress : bool = false
+
+# Keeps the HUD coin count in step with the server. Needed because an
+# admin can approve a GCash purchase at any time, with no action from
+# the player to trigger a refresh.
+var coin_sync_timer : Timer
+const COIN_SYNC_INTERVAL : float = 5.0
+
+
+## Only true once a load has actually SUCCEEDED this session. Until then
+## we must never autosave, or we'd overwrite good data with an empty world.
+var progress_loaded : bool = false
 
 func _ready() -> void:
 	add_to_group("player")   # NEW — lets Shop.gd find this node to push balance updates
@@ -87,6 +118,12 @@ func _ready() -> void:
 	autosave_timer.one_shot = false
 	add_child(autosave_timer)
 	autosave_timer.timeout.connect(_autosave)
+	coin_sync_timer = Timer.new()
+	coin_sync_timer.wait_time = COIN_SYNC_INTERVAL
+	coin_sync_timer.autostart = true
+	coin_sync_timer.one_shot = false
+	add_child(coin_sync_timer)
+	coin_sync_timer.timeout.connect(_sync_coins)
 
 	if Api.is_logged_in():
 		await _load_saved_progress()
@@ -224,7 +261,7 @@ func use_plant() -> void:
 
 	await anim.animation_finished
 
-	var tree = TreeScene.instantiate()
+	var tree = _tree_scene_for(selected_seed).instantiate()
 	get_parent().add_child(tree)
 
 	var tile_center = tilemap.to_global(tilemap.map_to_local(player_tile))
@@ -448,7 +485,7 @@ func _update_leaf_panel() -> void:
 
 		var row := HBoxContainer.new()
 		var icon := TextureRect.new()
-		icon.texture = info.get("icon")
+		icon.texture = HARVEST_ICONS.get(seed_key, info.get("icon"))
 		icon.custom_minimum_size = Vector2(24, 24)
 		icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		row.add_child(icon)
@@ -472,17 +509,22 @@ func _serialize_planted_trees() -> Dictionary:
 		var node = data.get("node")
 		if node == null or not is_instance_valid(node):
 			continue
+
 		var key := "%d,%d" % [tile.x, tile.y]
-		out[key] = {
-	"stage": node.current_stage,
-	"fully_grown": node.is_fully_grown,
-	"watered": node.is_watered,
-	"watered_at": node.watered_at,
-	"seed_type": node.seed_type,
-	"leaf_value": node.leaf_value
-}
+		var entry := {
+			"stage": node.current_stage,
+			"fully_grown": node.is_fully_grown,
+			"watered": node.is_watered,
+			"watered_at": node.watered_at,
+			"seed_type": node.seed_type,
+			"leaf_value": node.leaf_value
+		}
+		if "fruits_remaining" in node:
+			entry["fruits_remaining"] = node.fruits_remaining
+		out[key] = entry
 
 	return out
+
 
 ## Recreates tree nodes on the map from previously saved data.
 func _restore_planted_trees(saved: Dictionary) -> void:
@@ -493,17 +535,43 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 		var tile := Vector2i(int(parts[0]), int(parts[1]))
 		var info : Dictionary = saved[key]
 
-		var tree = TreeScene.instantiate()
+		var seed_key := String(info.get("seed_type", "starter_seed"))
+		var scene : PackedScene = _tree_scene_for(seed_key)
+		if scene == null:
+			push_warning("SILONG: no scene for seed '%s' — skipping tree at %s." % [seed_key, str(tile)])
+			continue
+
+		var tree = scene.instantiate()
+		if not tree.has_method("set_stage"):
+			# Almost always means the scene has no tree script attached.
+			push_error("SILONG: %s has no set_stage() — attach the tree script to its root node." % scene.resource_path)
+			tree.queue_free()
+			continue
+
 		get_parent().add_child(tree)
 		tree.global_position = tilemap.to_global(tilemap.map_to_local(tile))
-		tree.set_stage(
-		int(info.get("stage", 0)),
-		bool(info.get("fully_grown", false)),
-		bool(info.get("watered", false)),
-		float(info.get("watered_at", 0.0)),
-		String(info.get("seed_type", "starter_seed")),
-		int(info.get("leaf_value", 5))
-)
+
+		if "fruits_remaining" in tree:
+			tree.set_stage(
+				int(info.get("stage", 0)),
+				bool(info.get("fully_grown", false)),
+				bool(info.get("watered", false)),
+				float(info.get("watered_at", 0.0)),
+				seed_key,
+				int(info.get("leaf_value", 5)),
+				int(info.get("fruits_remaining", -1))
+			)
+		else:
+			tree.set_stage(
+				int(info.get("stage", 0)),
+				bool(info.get("fully_grown", false)),
+				bool(info.get("watered", false)),
+				float(info.get("watered_at", 0.0)),
+				seed_key,
+				int(info.get("leaf_value", 5))
+			)
+
+		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}
 
 		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}
 
@@ -515,6 +583,24 @@ func _load_saved_progress() -> void:
 		leaf_count = res.get("leaf_count", 0)
 		coins = res.get("coin_balance", 0)
 		total_leaves_collected = res.get("total_leaves_collected", 0)
+
+		# Per-type breakdown — without this the NPC quotes 0 coins.
+		var loaded_leaves = res.get("leaves_by_type", {})
+		if typeof(loaded_leaves) == TYPE_DICTIONARY:
+			leaves_collected_by_type = loaded_leaves
+		else:
+			leaves_collected_by_type = {}
+
+		# Saves made before this fix have a leaf_count but no breakdown.
+		# Credit those as starter leaves so nothing is silently lost.
+		if leaves_collected_by_type.is_empty() and leaf_count > 0:
+			leaves_collected_by_type = {"starter_seed": leaf_count}
+
+		# Keep the header count consistent with the breakdown.
+		var counted := 0
+		for k in leaves_collected_by_type.keys():
+			counted += int(leaves_collected_by_type[k])
+		leaf_count = counted
 
 		var loaded_seeds = res.get("seeds", {})
 		if typeof(loaded_seeds) == TYPE_DICTIONARY and not loaded_seeds.is_empty():
@@ -534,14 +620,53 @@ func _load_saved_progress() -> void:
 
 		_update_ui()
 		seeds_updated.emit()
-		print("Progress loaded from server.")
+		progress_loaded = true
+		print("Progress loaded from server. Trees restored: ", planted_trees.size())
 	else:
-		print("Could not load progress: ", res.get("error", "unknown error"))
+		push_error("SILONG: could not load progress (%s). Autosave is DISABLED for this session to protect your saved trees. Restart the game once the server is reachable." % res.get("error", "unknown error"))
 	is_loading_progress = false
 
 ## Periodically (and on key events) pushes current world state to the backend.
 func _autosave() -> void:
 	if is_loading_progress or not Api.is_logged_in():
 		return
+
+	# Hard stop: if the load never succeeded, saving now would wipe the
+	# player's real progress with this session's empty world.
+	if not progress_loaded:
+		push_warning("SILONG: autosave skipped — saved progress was never loaded.")
+		return
+
 	var trees_data := _serialize_planted_trees()
-	Api.save_progress(leaf_count, seeds, selected_seed, global_position, trees_data, total_leaves_collected)  # fire and forget
+	Api.save_progress(leaf_count, leaves_collected_by_type, seeds, selected_seed, global_position, trees_data, total_leaves_collected)
+
+
+## Blocking save — waits for the server to confirm before returning.
+## Used on logout so nothing is lost between the last autosave and quitting.
+func save_now() -> void:
+	if is_loading_progress or not progress_loaded or not Api.is_logged_in():
+		return
+	var trees_data := _serialize_planted_trees()
+	await Api.save_progress(leaf_count, leaves_collected_by_type, seeds, selected_seed, global_position, trees_data, total_leaves_collected)
+
+
+## Pulls the authoritative coin balance and updates the HUD. Runs on a
+## timer so admin-approved GCash purchases appear without the player
+## having to open the shop.
+func _sync_coins() -> void:
+	if not Api.is_logged_in() or is_loading_progress:
+		return
+	if not Api.has_method("get_coin_balance"):
+		return
+
+	var res = await Api.get_coin_balance()
+	if not res.get("ok", false):
+		return
+
+	var server_balance := int(res.get("coin_balance", coins))
+	if server_balance != coins:
+		var gained := server_balance - coins
+		coins = server_balance
+		_update_ui()
+		if gained > 0:
+			print("Coins updated: +", gained, " (now ", coins, ")")

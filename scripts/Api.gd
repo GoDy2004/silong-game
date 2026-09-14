@@ -129,9 +129,10 @@ func login(p_username: String, password: String) -> Dictionary:
 func load_progress() -> Dictionary:
 	return await _request("/progress", HTTPClient.METHOD_GET)
 
-func save_progress(leaf_count: int, seeds: Dictionary, selected_seed: String, pos: Vector2, planted_trees: Dictionary, total_leaves_collected: int) -> Dictionary:
+func save_progress(leaf_count: int, leaves_by_type: Dictionary, seeds: Dictionary, selected_seed: String, pos: Vector2, planted_trees: Dictionary, total_leaves_collected: int) -> Dictionary:
 	return await _request("/progress", HTTPClient.METHOD_POST, {
 		"leaf_count": leaf_count,
+		"leaves_by_type": leaves_by_type,
 		"seeds": seeds,
 		"selected_seed": selected_seed,
 		"pos_x": pos.x,
@@ -224,3 +225,16 @@ func convert_coins_to_saplings(sapling_count: int) -> Dictionary:
 
 func get_sponsorships() -> Dictionary:
 	return await _request("/sponsorships", HTTPClient.METHOD_GET)
+
+## Lightweight balance check — used by the HUD's periodic coin sync.
+func get_coin_balance() -> Dictionary:
+	return await _request("/coin-balance", HTTPClient.METHOD_GET)
+
+# ---------------- Leaderboard ----------------
+
+## type: "global" (all time), "weekly", or "monthly"
+func get_leaderboard(type: String = "global", limit: int = 50) -> Dictionary:
+	return await _request("/leaderboard?type=%s&limit=%d" % [type, limit], HTTPClient.METHOD_GET)
+
+func get_my_leaderboard_position() -> Dictionary:
+	return await _request("/leaderboard/my-position", HTTPClient.METHOD_GET)

@@ -56,26 +56,27 @@ subpixel_positioning = 0
 [node name="WeeklyTaskUI" type="Control" unique_id=70278808]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 23.999998
-offset_top = 7.0
-offset_right = 2502.2288
-offset_bottom = 1005.0781
-scale = Vector2(0.46404105, 0.6482459)
+offset_left = -5.000061
+offset_top = -4.0000305
+offset_right = 2473.2288
+offset_bottom = 994.0781
+scale = Vector2(0.46583018, 0.6479159)
 script = ExtResource("1_c6sxm")
 
 [node name="Background" type="TextureRect" parent="." unique_id=233657326]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.485
-anchor_top = 0.522
-anchor_right = 0.485
-anchor_bottom = 0.522
-offset_left = -486.48706
-offset_top = -426.89673
-offset_right = 485.67896
-offset_bottom = 427.7174
+anchor_left = 0.45000002
+anchor_top = 0.48200002
+anchor_right = 0.45000002
+anchor_bottom = 0.48200002
+offset_left = -82.63782
+offset_top = -78.24359
+offset_right = 889.5282
+offset_bottom = 776.37067
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.3135546, 0.269892)
 texture = ExtResource("2_txc57")
 
 [node name="Weekly-Progress" type="TextureRect" parent="Background" unique_id=470441603]

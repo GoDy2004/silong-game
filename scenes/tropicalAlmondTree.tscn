@@ -2,25 +2,26 @@
 
 [ext_resource type="Script" uid="uid://bctqm6ae2becs" path="res://scripts/Tree.gd" id="1_ui0wx"]
 [ext_resource type="Texture2D" uid="uid://cphtuuqwqtsqt" path="res://assets/Tree/NarraTree.png" id="2_6nssj"]
+[ext_resource type="Texture2D" uid="uid://b7a4oecfy188m" path="res://assets/Tree/tropicalAlmondTree.png" id="3_6nssj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_viusy"]
 atlas = ExtResource("2_6nssj")
 region = Rect2(0, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qd6xs"]
-atlas = ExtResource("2_6nssj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ic3t"]
+atlas = ExtResource("3_6nssj")
 region = Rect2(222, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ake3r"]
-atlas = ExtResource("2_6nssj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc50m"]
+atlas = ExtResource("3_6nssj")
 region = Rect2(444, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_18mvg"]
-atlas = ExtResource("2_6nssj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wqgk"]
+atlas = ExtResource("3_6nssj")
 region = Rect2(666, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dmmp0"]
-atlas = ExtResource("2_6nssj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uqqj"]
+atlas = ExtResource("3_6nssj")
 region = Rect2(888, 0, 222, 224)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ake3r"]
@@ -35,7 +36,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qd6xs")
+"texture": SubResource("AtlasTexture_4ic3t")
 }],
 "loop": 0,
 "name": &"stage_1",
@@ -43,7 +44,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ake3r")
+"texture": SubResource("AtlasTexture_vc50m")
 }],
 "loop": 0,
 "name": &"stage_2",
@@ -51,7 +52,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_18mvg")
+"texture": SubResource("AtlasTexture_6wqgk")
 }],
 "loop": 0,
 "name": &"stage_3",
@@ -59,7 +60,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dmmp0")
+"texture": SubResource("AtlasTexture_3uqqj")
 }],
 "loop": 0,
 "name": &"stage_4",
@@ -70,7 +71,7 @@ animations = [{
 script = ExtResource("1_ui0wx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=487658327]
-position = Vector2(0, -12.000001)
+position = Vector2(0, -14)
 scale = Vector2(0.19279341, 0.17118527)
 sprite_frames = SubResource("SpriteFrames_ake3r")
 animation = &"stage_0"

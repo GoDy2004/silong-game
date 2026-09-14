@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://oytrf2s2yy8v"]
 
 [ext_resource type="Texture2D" uid="uid://ccy0837p2dbww" path="res://assets/Leaderboard/leaderboard_background.png" id="1_0tlxa"]
+[ext_resource type="Script" uid="uid://bcw8ypchxj1si" path="res://scripts/leaderboard.gd" id="1_xa581"]
 [ext_resource type="Texture2D" uid="uid://dtm347srfbxwf" path="res://assets/Leaderboard/user-ranking_label.png" id="2_bnibd"]
 [ext_resource type="Texture2D" uid="uid://bqvj4xajnbyo7" path="res://assets/Leaderboard/button_pressed.png" id="3_cnd66"]
 
@@ -76,6 +77,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_xa581")
 
 [node name="leaderboard_background" type="TextureRect" parent="." unique_id=1182995136]
 texture_filter = 1
@@ -157,7 +159,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_4kfp2")
 text = "All Time"
 
 [node name="TextureRect" type="TextureRect" parent="Button" unique_id=297784294]
-visible = false
 layout_mode = 0
 offset_left = 75.0
 offset_top = 7.0

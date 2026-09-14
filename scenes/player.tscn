@@ -334,7 +334,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gl8cc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hoe_animdown",
 "speed": 5.0
 }, {
@@ -351,7 +351,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cs1tg")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hoe_animleft",
 "speed": 5.0
 }, {
@@ -368,7 +368,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jc3p3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hoe_animright",
 "speed": 5.0
 }, {
@@ -385,7 +385,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hhpqf")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hoe_animup",
 "speed": 5.0
 }, {
@@ -399,7 +399,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }, {
@@ -419,7 +419,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ha2mi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"plant_animdown",
 "speed": 5.0
 }, {
@@ -439,7 +439,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u2ulf")
 }],
-"loop": false,
+"loop": 0,
 "name": &"plant_animleft",
 "speed": 5.0
 }, {
@@ -459,7 +459,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_42b1b")
 }],
-"loop": false,
+"loop": 0,
 "name": &"plant_animright",
 "speed": 5.0
 }, {
@@ -479,7 +479,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_51ujp")
 }],
-"loop": false,
+"loop": 0,
 "name": &"plant_animup",
 "speed": 5.0
 }, {
@@ -502,7 +502,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2wvv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 6.0
 }, {
@@ -525,7 +525,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qfm1y")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_left",
 "speed": 6.0
 }, {
@@ -548,7 +548,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_right",
 "speed": 6.0
 }, {
@@ -571,7 +571,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dt7fs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_up",
 "speed": 5.0
 }, {
@@ -588,7 +588,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2w11d")
 }],
-"loop": false,
+"loop": 0,
 "name": &"watering_downanim",
 "speed": 5.0
 }, {
@@ -605,7 +605,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vau08")
 }],
-"loop": false,
+"loop": 0,
 "name": &"watering_leftanim",
 "speed": 5.0
 }, {
@@ -622,7 +622,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0yhus")
 }],
-"loop": false,
+"loop": 0,
 "name": &"watering_rightanim",
 "speed": 5.0
 }, {
@@ -639,13 +639,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1da1t")
 }],
-"loop": false,
+"loop": 0,
 "name": &"watering_upanim",
 "speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
-radius = 4.0
+radius = 3.0
 
 [node name="Player" type="CharacterBody2D" unique_id=743468842 groups=["player"]]
 collision_layer = 3

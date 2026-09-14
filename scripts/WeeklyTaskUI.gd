@@ -1,137 +1,285 @@
 extends Control
 
 # ============================================================
-# SILONG WEEKLY TASKS UI (scene-based, design-your-own-layout)
+# SILONG WEEKLY TASKS UI
 #
-# Attach this script to the root Control of WeeklyTaskUI.tscn.
-# It only needs these unique-named nodes to exist SOMEWHERE in your
-# scene (any layout/theme/position — use the editor's "Access as Unique
-# Name" (%) toggle on each node, right-click > Access as Unique Name):
+# Attach to the root Control of WeeklyTaskUI.tscn.
 #
-#   %WeeklyTaskBackdrop  (Control)  - dims/blocks the screen behind the panel
-#   %CloseButton         (Button)
-#   %WeekLabel           (Label)    - e.g. "Week of 2026-08-10"
-#   %TaskList            (VBoxContainer, usually inside a ScrollContainer)
-#   %StatusLabel         (Label)    - feedback after claiming a reward
+# Reads these by path (no "%" unique names needed):
+#   Background/TaskScroll/TaskList                      (VBoxContainer)
+#   Background/TaskScroll/TaskList/Task1                (row template)
+#   Background/Weekly-Progress/Label                    ("1 / 10")
+#   Background/Weekly-Progress/achievement-record_1     (bar background)
+#   Background/Weekly-Progress/achievement-record_2     (bar fill)
 #
-# HOW TO OPEN THIS SCENE FROM ELSEWHERE (e.g. from a trigger button):
-#   var panel = preload("res://scenes/WeeklyTaskUI.tscn").instantiate()
-#   get_tree().current_scene.add_child(panel)
-#   panel.open_panel()
+# Task1 is the TEMPLATE for every row, so your styling is reused for
+# real server data. Task2 and Task3 are mock-ups and get removed.
 #
-# (See WeeklyTaskPanelTrigger.gd for a ready-made trigger you can attach
-# to the existing "Button" under CanvasLayer/WeeklyTask_Panel in game.tscn.)
+# OPTIONAL nodes, found automatically by name anywhere in the scene:
+#   CloseButton (Button), StatusLabel (Label), WeekLabel (Label)
+#
+# ROWS SHOW THE OBJECTIVE, NOT THE NAME.
+#   The player sees "Collect 100 leaves", not "Leaf Collector".
+#   It uses the task's description from the database; if that's blank it
+#   builds a sentence from task_type + target_amount, so a task is never
+#   shown as a bare name.
 # ============================================================
 
-@onready var _backdrop: Control = %WeeklyTaskBackdrop
-@onready var _close_button: Button = %CloseButton
-@onready var _week_label: Label = %WeekLabel
-@onready var _task_list: VBoxContainer = %TaskList
-@onready var _status_label: Label = %StatusLabel
+@onready var _task_list: VBoxContainer = get_node_or_null("Background/TaskScroll/TaskList")
+@onready var _summary_label: Label = get_node_or_null("Background/Weekly-Progress/Label")
+@onready var _bar_bg: Panel = get_node_or_null("Background/Weekly-Progress/achievement-record_1")
+@onready var _bar_fill: Panel = get_node_or_null("Background/Weekly-Progress/achievement-record_2")
+
+var _close_button: Button
+var _status_label: Label
+var _week_label: Label
+var _row_template: PanelContainer
+
 
 func _ready() -> void:
-	_backdrop.visible = false
-	_close_button.pressed.connect(close_panel)
+	if _task_list == null:
+		push_error("WeeklyTaskUI: could not find Background/TaskScroll/TaskList — check the scene layout.")
+		return
+
+	_close_button = find_child("CloseButton", true, false) as Button
+	_status_label = find_child("StatusLabel", true, false) as Label
+	_week_label = find_child("WeekLabel", true, false) as Label
+
+	_row_template = _task_list.get_node_or_null("Task1") as PanelContainer
+	if _row_template != null:
+		_task_list.remove_child(_row_template)
+	for c in _task_list.get_children():
+		c.queue_free()
+
+	if _close_button != null:
+		_close_button.pressed.connect(close_panel)
+
+	hide()
 
 	WeeklyTasks.tasks_updated.connect(_on_tasks_updated)
 	WeeklyTasks.claim_result.connect(_on_claim_result)
+
+
+func _exit_tree() -> void:
+	if _row_template != null and not _row_template.is_inside_tree():
+		_row_template.queue_free()
+		_row_template = null
+
 
 # ---------------- Open / close ----------------
 
 func open_panel() -> void:
 	if not Api.is_logged_in():
 		return
-	_backdrop.visible = true
-	_status_label.text = ""
+	if _status_label != null:
+		_status_label.text = ""
+	show()
+	move_to_front()
 	WeeklyTasks.fetch_tasks()
 
+
 func close_panel() -> void:
-	_backdrop.visible = false
+	hide()
+
+
+func toggle_panel() -> void:
+	if visible:
+		close_panel()
+	else:
+		open_panel()
+
+
+# ---------------- Objective text ----------------
+
+## What the player actually reads on the row.
+func _objective_text(task: Dictionary) -> String:
+	var desc := String(task.get("description", "")).strip_edges()
+	if desc != "":
+		return desc
+	return _auto_objective(task)
+
+
+## Fallback when a task has no description saved, so the player never
+## sees a bare name like "Leaf Collector" with no idea what to do.
+func _auto_objective(task: Dictionary) -> String:
+	var target: int = maxi(1, int(task.get("target_amount", 1)))
+	var t := String(task.get("task_type", ""))
+
+	match t:
+		"collect_leaves":
+			return "Collect %d leaves from your trees" % target
+		"sell_leaves":
+			return "Sell %d leaves to the merchant" % target
+		"water_trees":
+			return "Water your trees %d times" % target
+		"plant_trees":
+			return "Plant %d trees" % target
+		"watch_ads":
+			return "Watch %d rewarded ads" % target
+		"sponsor_sapling":
+			return "Sponsor %d real sapling%s" % [target, "" if target == 1 else "s"]
+		"earn_coins":
+			return "Earn %d coins" % target
+		"complete_tasks":
+			return "Complete %d weekly tasks" % target
+		_:
+			# Unknown type — fall back to the name rather than showing nothing.
+			return String(task.get("title", "Weekly task"))
+
 
 # ---------------- Rendering ----------------
 
 func _on_tasks_updated(tasks: Array, week_start: String) -> void:
-	_week_label.text = "Week of %s" % week_start
+	if _task_list == null:
+		return
+
+	if _week_label != null:
+		_week_label.text = "Week of %s" % week_start
 
 	for c in _task_list.get_children():
 		c.queue_free()
 
 	if tasks.is_empty():
-		var lbl := Label.new()
-		lbl.text = "No weekly tasks available right now."
-		_task_list.add_child(lbl)
+		var empty := Label.new()
+		empty.text = "No weekly tasks available right now."
+		_task_list.add_child(empty)
+		_update_summary(tasks)
 		return
 
 	for task in tasks:
-		_task_list.add_child(_build_task_row(task))
+		var row := _build_task_row(task)
+		if row != null:
+			_task_list.add_child(row)
+
+	_update_summary(tasks)
+
 
 func _build_task_row(task: Dictionary) -> Control:
-	var row := PanelContainer.new()
+	if _row_template == null:
+		return _build_fallback_row(task)
 
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 4)
-	row.add_child(vbox)
+	var row := _row_template.duplicate() as PanelContainer
+	row.visible = true
 
-	var title := Label.new()
-	title.text = task.get("title", "")
-	title.add_theme_font_size_override("font_size", 16)
-	vbox.add_child(title)
+	var name_label := row.find_child("TaskName", true, false) as Label
+	var reward_btn := row.find_child("Reward", true, false) as Button
+	var award_label := row.find_child("awardlabel", true, false) as Label
+	var state_label := row.find_child("rewardlabel", true, false) as Label
 
-	var desc := Label.new()
-	desc.text = task.get("description", "")
-	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
-	vbox.add_child(desc)
+	var progress := _task_progress(task)
+	var target: int = maxi(1, int(task.get("target_amount", 1)))
+	var is_completed := bool(task.get("is_completed", false))
+	var is_claimed := bool(task.get("is_reward_claimed", false))
 
-	var progress: int = int(task.get("progress", 0)) if task.get("progress") != null else 0
-	var target: int = int(task.get("target_amount", 1))
-	var is_completed: bool = bool(task.get("is_completed", false))
-	var is_claimed: bool = bool(task.get("is_reward_claimed", false))
+	if name_label != null:
+		# The objective, not the task's name.
+		name_label.text = _objective_text(task)
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	var progress_bar := ProgressBar.new()
-	progress_bar.min_value = 0
-	progress_bar.max_value = target
-	progress_bar.value = progress
-	progress_bar.show_percentage = false
-	vbox.add_child(progress_bar)
+	if award_label != null:
+		award_label.text = _reward_text(task)
 
-	var progress_label := Label.new()
-	progress_label.text = "%d / %d" % [progress, target]
-	vbox.add_child(progress_label)
+	if state_label != null:
+		if is_claimed:
+			state_label.text = "CLAIMED"
+		elif is_completed:
+			state_label.text = "CLAIM"
+		else:
+			state_label.text = "%d / %d" % [progress, target]
 
-	var reward_row := HBoxContainer.new()
-	vbox.add_child(reward_row)
-
-	var reward_label := Label.new()
-	var reward_bits: Array = []
-	if int(task.get("reward_coins", 0)) > 0:
-		reward_bits.append("%d coins" % int(task.get("reward_coins", 0)))
-	if int(task.get("reward_points", 0)) > 0:
-		reward_bits.append("%d points" % int(task.get("reward_points", 0)))
-	reward_label.text = "Reward: " + ", ".join(reward_bits) if not reward_bits.is_empty() else "No reward"
-	reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reward_row.add_child(reward_label)
-
-	var claim_button := Button.new()
-	if is_claimed:
-		claim_button.text = "Claimed"
-		claim_button.disabled = true
-	elif is_completed:
-		claim_button.text = "Claim"
-		claim_button.disabled = false
-		claim_button.pressed.connect(_on_claim_pressed.bind(task.get("task_id"), claim_button))
-	else:
-		claim_button.text = "In Progress"
-		claim_button.disabled = true
-	reward_row.add_child(claim_button)
+	if reward_btn != null:
+		if is_claimed:
+			reward_btn.disabled = true
+			reward_btn.modulate = Color(1, 1, 1, 0.45)
+		elif is_completed:
+			reward_btn.disabled = false
+			reward_btn.modulate = Color(1, 1, 1, 1)
+			reward_btn.pressed.connect(
+				_on_claim_pressed.bind(task.get("task_id"), reward_btn, state_label)
+			)
+		else:
+			reward_btn.disabled = true
+			reward_btn.modulate = Color(1, 1, 1, 0.7)
 
 	return row
 
-func _on_claim_pressed(task_id, button: Button) -> void:
+
+func _build_fallback_row(task: Dictionary) -> Control:
+	var row := PanelContainer.new()
+	var box := VBoxContainer.new()
+	row.add_child(box)
+
+	var title := Label.new()
+	title.text = "%s  —  %d / %d" % [
+		_objective_text(task),
+		_task_progress(task),
+		maxi(1, int(task.get("target_amount", 1)))
+	]
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(title)
+
+	var reward := Label.new()
+	reward.text = _reward_text(task)
+	box.add_child(reward)
+
+	if bool(task.get("is_completed", false)) and not bool(task.get("is_reward_claimed", false)):
+		var btn := Button.new()
+		btn.text = "Claim"
+		btn.pressed.connect(_on_claim_pressed.bind(task.get("task_id"), btn, null))
+		box.add_child(btn)
+
+	return row
+
+
+func _task_progress(task: Dictionary) -> int:
+	var raw = task.get("progress")
+	return 0 if raw == null else int(raw)
+
+
+func _reward_text(task: Dictionary) -> String:
+	var bits: Array[String] = []
+	if int(task.get("reward_coins", 0)) > 0:
+		bits.append("+%d coins" % int(task.get("reward_coins", 0)))
+	if int(task.get("reward_points", 0)) > 0:
+		bits.append("+%d pts" % int(task.get("reward_points", 0)))
+	if bits.is_empty():
+		return "No reward"
+	return " ".join(bits)
+
+
+func _update_summary(tasks: Array) -> void:
+	var total := tasks.size()
+	var done := 0
+	for t in tasks:
+		if bool(t.get("is_completed", false)):
+			done += 1
+
+	if _summary_label != null:
+		_summary_label.text = "%d / %d" % [done, total]
+
+	if _bar_bg == null or _bar_fill == null:
+		return
+
+	var inset: float = _bar_fill.position.x - _bar_bg.position.x
+	var full_width: float = _bar_bg.size.x - inset * 2.0
+	var ratio: float = 0.0 if total == 0 else float(done) / float(total)
+	var width: float = maxf(full_width * ratio, _bar_fill.size.y)
+	_bar_fill.size = Vector2(width, _bar_fill.size.y)
+
+
+# ---------------- Claiming ----------------
+
+func _on_claim_pressed(task_id, button: Button, state_label: Label) -> void:
 	button.disabled = true
-	_status_label.text = "Claiming..."
+	if state_label != null:
+		state_label.text = "..."
+	if _status_label != null:
+		_status_label.text = "Claiming..."
 	WeeklyTasks.claim_reward(task_id)
 
+
 func _on_claim_result(_success: bool, message: String, _task_id) -> void:
-	_status_label.text = message
-	# tasks_updated (triggered by WeeklyTasks.fetch_tasks() inside claim_reward)
-	# will rebuild the rows and correctly re-lock/disable the claimed one.
+	if _status_label != null:
+		_status_label.text = message
+	else:
+		print("Weekly task: ", message)
