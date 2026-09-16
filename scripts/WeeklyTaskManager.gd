@@ -33,6 +33,10 @@ func fetch_tasks() -> void:
 		emit_signal("tasks_updated", tasks, week_start)
 	else:
 		push_warning("WeeklyTasks: failed to fetch tasks (%s)" % res.get("error", "unknown error"))
+	
+	
+	
+	
 
 
 func claim_reward(task_id) -> void:
@@ -45,3 +49,6 @@ func claim_reward(task_id) -> void:
 		fetch_tasks()  # refresh so is_reward_claimed updates in the UI
 	else:
 		emit_signal("claim_result", false, res.get("error", "Failed to claim reward."), task_id)
+	
+	
+	

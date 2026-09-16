@@ -7,7 +7,6 @@
 [ext_resource type="FontFile" uid="uid://d3qx48hk1autf" path="res://assets/fonts/PixelifySans-Regular.ttf" id="5_xtmbd"]
 [ext_resource type="Texture2D" uid="uid://cwadjwvgjddqq" path="res://SeedShop/Seed Shop assets/narra seed.png" id="6_uqyd2"]
 [ext_resource type="Texture2D" uid="uid://ba2hfrx15wyw" path="res://SeedShop/Seed Shop assets/price_background.png" id="7_27vyb"]
-[ext_resource type="FontFile" uid="uid://dg8pr1718hiwn" path="res://assets/fonts/PixelifySans-Medium.ttf" id="8_rqnaf"]
 [ext_resource type="Texture2D" uid="uid://d3sb0klfsk2yu" path="res://SeedShop/Seed Shop assets/tropical_almond_seed.png" id="9_uqyd2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
@@ -190,6 +189,9 @@ font_stretch = 200
 subpixel_positioning = 0
 msdf_pixel_range = 12
 
+[sub_resource type="SystemFont" id="SystemFont_twgab"]
+font_names = PackedStringArray("Arial Rounded MT")
+
 [sub_resource type="SystemFont" id="SystemFont_8u74e"]
 font_names = PackedStringArray("Sans-Serif")
 font_weight = 999
@@ -256,6 +258,9 @@ font_names = PackedStringArray("Monospace")
 font_weight = 999
 font_stretch = 200
 subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_02fa5"]
+font_names = PackedStringArray("Arial Rounded MT")
 
 [sub_resource type="SystemFont" id="SystemFont_uqyd2"]
 font_names = PackedStringArray("Sans-Serif")
@@ -523,7 +528,8 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
-theme_override_fonts/font = ExtResource("8_rqnaf")
+theme_override_fonts/font = SubResource("SystemFont_twgab")
+theme_override_font_sizes/font_size = 15
 text = "500"
 
 [node name="Button" type="Button" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=1023638986]
@@ -619,7 +625,8 @@ offset_top = 9.0
 offset_right = 116.0
 offset_bottom = 32.0
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
-theme_override_fonts/font = ExtResource("5_xtmbd")
+theme_override_fonts/font = SubResource("SystemFont_02fa5")
+theme_override_font_sizes/font_size = 15
 text = "1,000"
 
 [node name="buy_button" type="Button" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=1602792072]
