@@ -238,3 +238,9 @@ func get_leaderboard(type: String = "global", limit: int = 50) -> Dictionary:
 
 func get_my_leaderboard_position() -> Dictionary:
 	return await _request("/leaderboard/my-position", HTTPClient.METHOD_GET)
+
+## Saves how far the player has got through the tutorial.
+func set_tutorial_step(step: int) -> Dictionary:
+	return await _request("/tutorial-step", HTTPClient.METHOD_POST, {
+		"step": step
+	})

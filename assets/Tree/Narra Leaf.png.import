@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvc8mn6bevhay"
-path="res://.godot/imported/LEaf.png-23708f81b8fdff59895d3002c30dd9d4.ctex"
+uid="uid://clqlrk4hmquso"
+path="res://.godot/imported/Narra Leaf.png-6e1d069aaa24ed408b61a3c3e56d4622.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/LEaf.png"
-dest_files=["res://.godot/imported/LEaf.png-23708f81b8fdff59895d3002c30dd9d4.ctex"]
+source_file="res://assets/Tree/Narra Leaf.png"
+dest_files=["res://.godot/imported/Narra Leaf.png-6e1d069aaa24ed408b61a3c3e56d4622.ctex"]
 
 [params]
 

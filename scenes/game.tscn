@@ -1181,6 +1181,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="MenuInstance" parent="CanvasLayer" unique_id=96370944 instance=ExtResource("30_menu")]
+visible = false
 offset_left = -1.0
 offset_top = 1.0
 offset_right = -1.0

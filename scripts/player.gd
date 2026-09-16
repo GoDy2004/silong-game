@@ -66,17 +66,39 @@ const SEED_CATALOG := {
 const HARVEST_ICONS := {
 	"apple_seed": preload("res://assets/Tree/appleFruit.png"),
 	"tropical_almond_seed": preload("res://assets/Tree/tropicalAlmondLeaf.png"),
+	"narra_seed": preload("res://assets/Tree/Narra Leaf.png"),
 }
 
 var seed_prices : Dictionary = {}
 
-var seeds : Dictionary = {"starter_seed": 5}
+# New players start with Narra seeds. "starter_seed" was the old name
+# for the same tree, but it has no slot in the inventory UI, so nothing
+# could ever select it.
+var seeds : Dictionary = {"narra_seed": 5}
 var selected_seed : String = "starter_seed"
 
 var leaves_collected_by_type : Dictionary = {}
 
 # Fallback only — real value always comes from seed_prices once loaded.
 const LEAF_VALUE : int = 5
+
+# ----- Farm plots -----
+# The ONLY tiles where a player may till and plant. A fixed farm keeps the
+# map tidy, makes the tutorial teachable, and stops players covering the
+# whole world in trees.
+const PLANTABLE_TILES : Array[Vector2i] = [
+	Vector2i(5, -7), Vector2i(5, -5), Vector2i(5, -3),
+	Vector2i(7, -7), Vector2i(7, -5), Vector2i(7, -3),
+	Vector2i(9, -7), Vector2i(9, -5), Vector2i(9, -3),
+]
+
+func is_plantable_tile(tile: Vector2i) -> bool:
+	return PLANTABLE_TILES.has(tile)
+
+## Read by TutorialManager to draw the glowing plot markers, so the
+## coordinates live in exactly one place.
+func get_plantable_tiles() -> Array[Vector2i]:
+	return PLANTABLE_TILES
 
 var planted_trees : Dictionary = {}
 
@@ -168,6 +190,9 @@ func _physics_process(_delta: float) -> void:
 	velocity.y = dir.y * SPEED if is_moving else 0.0
 	move_and_slide()
 
+	if is_moving:
+		Tutorial.notify_action("move")
+
 	if not is_moving:
 		anim.play("idle")
 	elif dir.x < -0.1:
@@ -218,11 +243,17 @@ func use_hoe() -> void:
 
 func hoe_tile() -> void:
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+
+	if not is_plantable_tile(player_tile):
+		print("You can only prepare soil on the farm plots.")
+		return
+
 	var current_source := tilemap.get_cell_source_id(player_tile)
 
 	if current_source == 0:
 		tilemap.set_cell(player_tile, 2, Vector2i(3, 3))
 		print("Changed to soil!")
+		Tutorial.notify_action("hoe")
 
 # =====================================================
 # PLANT
@@ -236,6 +267,11 @@ func use_plant() -> void:
 		return
 
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
+
+	if not is_plantable_tile(player_tile):
+		print("You can only plant on the farm plots.")
+		return
+
 	var current_source := tilemap.get_cell_source_id(player_tile)
 
 	if current_source != 2:
@@ -283,6 +319,7 @@ func use_plant() -> void:
 
 	print("Planted '", selected_seed, "' at: ", player_tile, " (", seeds[selected_seed], " left)")
 	is_planting = false
+	Tutorial.notify_action("plant")
 
 	if Api.is_logged_in():
 		Api.record_action()  # fire and forget — feeds the ad anti-cheat gate
@@ -322,6 +359,7 @@ func use_water() -> void:
 
 	tree_node.water_tree()
 	is_watering = false
+	Tutorial.notify_action("water")
 
 	if Api.is_logged_in():
 		Api.water_tree_event()  # fire and forget
@@ -361,6 +399,7 @@ func collect_leaf(_value: int = 5, leaf_seed_type: String = "starter_seed") -> v
 	leaves_collected_by_type[leaf_seed_type] = int(leaves_collected_by_type.get(leaf_seed_type, 0)) + 1
 	print("Leaves collected: ", leaf_count)
 	_update_ui()
+	Tutorial.notify_action("collect_leaf")
 
 # =====================================================
 # SELL SYSTEM
@@ -420,6 +459,7 @@ func _on_yes_sell() -> void:
 			leaves_collected_by_type = {}
 			coins = res.get("coin_balance", coins)
 			print("Sold ", sold, " leaves for ", res.get("coins_earned", 0), " coins!")
+			Tutorial.notify_action("sell")
 		else:
 			print("Sell failed: ", res.get("error", "unknown error"))
 	else:
@@ -428,8 +468,10 @@ func _on_yes_sell() -> void:
 		leaf_count = 0
 		leaves_collected_by_type = {}
 		print("Sold leaves locally (not logged in, progress won't be saved)")
+		Tutorial.notify_action("sell")
 
 	_update_ui()
+
 func _on_no_sell() -> void:
 	sell_panel.visible = false
 
@@ -448,6 +490,7 @@ func select_seed(seed_type: String) -> void:
 	selected_seed = seed_type
 	_update_ui()
 	seeds_updated.emit()
+	Tutorial.notify_action("select_seed")
 	_autosave()
 
 # =====================================================
@@ -573,8 +616,6 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 
 		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}
 
-		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}
-
 ## Loads saved progress from the backend and applies it to the player/world.
 func _load_saved_progress() -> void:
 	is_loading_progress = true
@@ -594,7 +635,7 @@ func _load_saved_progress() -> void:
 		# Saves made before this fix have a leaf_count but no breakdown.
 		# Credit those as starter leaves so nothing is silently lost.
 		if leaves_collected_by_type.is_empty() and leaf_count > 0:
-			leaves_collected_by_type = {"starter_seed": leaf_count}
+			leaves_collected_by_type = {"narra_seed": leaf_count}
 
 		# Keep the header count consistent with the breakdown.
 		var counted := 0
@@ -605,7 +646,19 @@ func _load_saved_progress() -> void:
 		var loaded_seeds = res.get("seeds", {})
 		if typeof(loaded_seeds) == TYPE_DICTIONARY and not loaded_seeds.is_empty():
 			seeds = loaded_seeds
-		selected_seed = res.get("selected_seed", "starter_seed")
+
+		# Fold the legacy "starter_seed" into narra_seed — same tree, and
+		# the inventory has no starter slot, so those seeds were unusable.
+		if seeds.has("starter_seed"):
+			seeds["narra_seed"] = int(seeds.get("narra_seed", 0)) + int(seeds["starter_seed"])
+			seeds.erase("starter_seed")
+		if leaves_collected_by_type.has("starter_seed"):
+			leaves_collected_by_type["narra_seed"] = int(leaves_collected_by_type.get("narra_seed", 0)) + int(leaves_collected_by_type["starter_seed"])
+			leaves_collected_by_type.erase("starter_seed")
+
+		selected_seed = res.get("selected_seed", "narra_seed")
+		if selected_seed == "starter_seed":
+			selected_seed = "narra_seed"
 		if not seeds.has(selected_seed):
 			selected_seed = seeds.keys()[0] if not seeds.is_empty() else "starter_seed"
 
@@ -622,6 +675,7 @@ func _load_saved_progress() -> void:
 		seeds_updated.emit()
 		progress_loaded = true
 		print("Progress loaded from server. Trees restored: ", planted_trees.size())
+		Tutorial.begin(int(res.get("tutorial_step", 0)))
 	else:
 		push_error("SILONG: could not load progress (%s). Autosave is DISABLED for this session to protect your saved trees. Restart the game once the server is reachable." % res.get("error", "unknown error"))
 	is_loading_progress = false
