@@ -75,7 +75,7 @@ var seed_prices : Dictionary = {}
 # for the same tree, but it has no slot in the inventory UI, so nothing
 # could ever select it.
 var seeds : Dictionary = {"narra_seed": 5}
-var selected_seed : String = "starter_seed"
+var selected_seed : String = "narra_seed"
 
 var leaves_collected_by_type : Dictionary = {}
 
@@ -116,7 +116,6 @@ var is_loading_progress : bool = false
 # the player to trigger a refresh.
 var coin_sync_timer : Timer
 const COIN_SYNC_INTERVAL : float = 5.0
-
 
 ## Only true once a load has actually SUCCEEDED this session. Until then
 ## we must never autosave, or we'd overwrite good data with an empty world.
@@ -160,6 +159,9 @@ func _load_seed_types() -> void:
 		for entry in res.get("seed_types", []):
 			seed_prices[entry.get("seed_type_key")] = entry
 	else:
+		# Prices fall back to LEAF_VALUE, so the player would silently be
+		# paid the wrong amount. Worth telling them.
+		Toast.warn("Could not load seed prices. Leaf values may be wrong until you reconnect.")
 		print("Could not load seed prices: ", res.get("error", "unknown error"))
 
 func _notification(what: int) -> void:
@@ -228,6 +230,17 @@ func use_hoe() -> void:
 	if is_hoeing:
 		return
 
+	# Check BEFORE playing the animation, so the player isn't locked in
+	# place for a second only to be told it didn't work.
+	var tile := tilemap.local_to_map(tilemap.to_local(global_position))
+	if not is_plantable_tile(tile):
+		Toast.warn("You can only prepare soil on the glowing farm plots.")
+		return
+
+	if tilemap.get_cell_source_id(tile) == 2:
+		Toast.show_message("This plot is already soil — plant a seed here.")
+		return
+
 	is_hoeing = true
 	velocity = Vector2.ZERO
 
@@ -245,14 +258,14 @@ func hoe_tile() -> void:
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
 
 	if not is_plantable_tile(player_tile):
-		print("You can only prepare soil on the farm plots.")
+		Toast.warn("You can only prepare soil on the glowing farm plots.")
 		return
 
 	var current_source := tilemap.get_cell_source_id(player_tile)
 
 	if current_source == 0:
 		tilemap.set_cell(player_tile, 2, Vector2i(3, 3))
-		print("Changed to soil!")
+		Toast.success("Soil ready! Now plant a seed here.")
 		Tutorial.notify_action("hoe")
 
 # =====================================================
@@ -269,21 +282,22 @@ func use_plant() -> void:
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
 
 	if not is_plantable_tile(player_tile):
-		print("You can only plant on the farm plots.")
+		Toast.warn("You can only plant on the glowing farm plots.")
 		return
 
 	var current_source := tilemap.get_cell_source_id(player_tile)
 
 	if current_source != 2:
-		print("Not a soil tile!")
+		Toast.warn("Use the hoe here first to turn the grass into soil.")
 		return
 
 	if planted_trees.has(player_tile):
-		print("Already planted here!")
+		Toast.warn("There's already a tree growing on this plot.")
 		return
 
 	if int(seeds.get(selected_seed, 0)) <= 0:
-		print("No ", SEED_CATALOG.get(selected_seed, {}).get("name", selected_seed), " left!")
+		var seed_name : String = SEED_CATALOG.get(selected_seed, {}).get("name", selected_seed)
+		Toast.warn("No %s left. Buy more from the seed merchant." % seed_name)
 		return
 
 	is_planting = true
@@ -317,7 +331,8 @@ func use_plant() -> void:
 	_update_ui()
 	seeds_updated.emit()
 
-	print("Planted '", selected_seed, "' at: ", player_tile, " (", seeds[selected_seed], " left)")
+	var planted_name : String = SEED_CATALOG.get(selected_seed, {}).get("name", selected_seed)
+	Toast.success("%s planted! Water it to help it grow." % planted_name)
 	is_planting = false
 	Tutorial.notify_action("plant")
 
@@ -340,7 +355,7 @@ func use_water() -> void:
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
 
 	if not planted_trees.has(player_tile):
-		print("Nothing planted here!")
+		Toast.warn("Nothing planted here. Stand on one of your trees to water it.")
 		return
 
 	var tree_data : Dictionary = planted_trees[player_tile]
@@ -373,12 +388,12 @@ func use_water() -> void:
 ## successfully, instantly skips whatever that tree is waiting on.
 func watch_ad_for_current_tree() -> void:
 	if not Api.is_logged_in():
-		print("Log in to watch ads.")
+		Toast.warn("Log in to watch ads.")
 		return
 
 	var player_tile := tilemap.local_to_map(tilemap.to_local(global_position))
 	if not planted_trees.has(player_tile):
-		print("Stand on a planted tile to use an ad boost.")
+		Toast.warn("Stand on one of your trees to use an ad boost.")
 		return
 
 	var tree_node = planted_trees[player_tile]["node"]
@@ -386,18 +401,22 @@ func watch_ad_for_current_tree() -> void:
 	var res = await Ads.request_ad()
 	if res.get("ok", false):
 		tree_node.apply_ad_boost()
+		Toast.success("Ad boost applied!")
 	else:
-		print("Ad not available: ", res.get("error", "unknown error"))
+		# The server's limit messages are already player-friendly
+		# ("Hourly ad limit reached", "Play a bit first…").
+		Toast.warn(String(res.get("error", "Ads aren't available right now.")))
 
 # =====================================================
 # LEAF COLLECTION
 # =====================================================
 
-func collect_leaf(_value: int = 5, leaf_seed_type: String = "starter_seed") -> void:
+func collect_leaf(_value: int = 5, leaf_seed_type: String = "narra_seed") -> void:
 	leaf_count += 1
 	total_leaves_collected += 1
 	leaves_collected_by_type[leaf_seed_type] = int(leaves_collected_by_type.get(leaf_seed_type, 0)) + 1
-	print("Leaves collected: ", leaf_count)
+	# No toast here on purpose — leaves drop every few seconds and it would
+	# spam the screen. The LeafPanel already shows the running count.
 	_update_ui()
 	Tutorial.notify_action("collect_leaf")
 
@@ -421,17 +440,19 @@ func set_near_npc(value: bool) -> void:
 	if value:
 		show_sell_prompt()
 	else:
-		sell_panel.visible = false	
-		
+		sell_panel.visible = false
+
 func show_sell_prompt() -> void:
 	if leaf_count <= 0:
+		Toast.show_message("You have no leaves to sell. Collect some from your trees first.")
 		return
 
 	var total = _compute_sell_total()
 
 	# Bahnschrift Bold
 	var font = load("res://assets/fonts/Bahnschrift-Bold.ttf")
-	sell_text.add_theme_font_override("font", font)
+	if font != null:
+		sell_text.add_theme_font_override("font", font)
 	sell_text.add_theme_font_size_override("font_size", 18)
 
 	# Text color
@@ -446,11 +467,15 @@ func show_sell_prompt() -> void:
 
 	# Show the panel
 	sell_panel.visible = true
-	
+
 func _on_yes_sell() -> void:
 	var sold = leaf_count
 	var sold_by_type = leaves_collected_by_type.duplicate()
 	sell_panel.visible = false
+
+	if sold <= 0:
+		Toast.show_message("You have no leaves to sell.")
+		return
 
 	if Api.is_logged_in():
 		var res = await Api.sell_leaves(sold_by_type)
@@ -458,16 +483,18 @@ func _on_yes_sell() -> void:
 			leaf_count = 0
 			leaves_collected_by_type = {}
 			coins = res.get("coin_balance", coins)
-			print("Sold ", sold, " leaves for ", res.get("coins_earned", 0), " coins!")
+			Toast.success("Sold %d leaves for %d coins!" % [sold, int(res.get("coins_earned", 0))])
 			Tutorial.notify_action("sell")
 		else:
-			print("Sell failed: ", res.get("error", "unknown error"))
+			# Leaves are NOT cleared on failure, so the player can retry.
+			Toast.error(String(res.get("error", "Sale failed. Check your connection and try again.")))
 	else:
 		# Not logged in: fall back to local-only coins (won't be saved)
-		coins += _compute_sell_total()
+		var earned := _compute_sell_total()
+		coins += earned
 		leaf_count = 0
 		leaves_collected_by_type = {}
-		print("Sold leaves locally (not logged in, progress won't be saved)")
+		Toast.warn("Sold for %d coins locally — log in to save your progress." % earned)
 		Tutorial.notify_action("sell")
 
 	_update_ui()
@@ -510,8 +537,7 @@ func _update_ui() -> void:
 	if sell_panel.visible and near_npc and leaf_count > 0:
 		var total = _compute_sell_total()
 		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
-		
-	
+
 	_update_leaf_panel()
 
 func _update_leaf_panel() -> void:
@@ -578,7 +604,7 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 		var tile := Vector2i(int(parts[0]), int(parts[1]))
 		var info : Dictionary = saved[key]
 
-		var seed_key := String(info.get("seed_type", "starter_seed"))
+		var seed_key := String(info.get("seed_type", "narra_seed"))
 		var scene : PackedScene = _tree_scene_for(seed_key)
 		if scene == null:
 			push_warning("SILONG: no scene for seed '%s' — skipping tree at %s." % [seed_key, str(tile)])
@@ -633,7 +659,7 @@ func _load_saved_progress() -> void:
 			leaves_collected_by_type = {}
 
 		# Saves made before this fix have a leaf_count but no breakdown.
-		# Credit those as starter leaves so nothing is silently lost.
+		# Credit those as narra leaves so nothing is silently lost.
 		if leaves_collected_by_type.is_empty() and leaf_count > 0:
 			leaves_collected_by_type = {"narra_seed": leaf_count}
 
@@ -660,7 +686,7 @@ func _load_saved_progress() -> void:
 		if selected_seed == "starter_seed":
 			selected_seed = "narra_seed"
 		if not seeds.has(selected_seed):
-			selected_seed = seeds.keys()[0] if not seeds.is_empty() else "starter_seed"
+			selected_seed = seeds.keys()[0] if not seeds.is_empty() else "narra_seed"
 
 		var px = res.get("pos_x", 0.0)
 		var py = res.get("pos_y", 0.0)
@@ -677,6 +703,9 @@ func _load_saved_progress() -> void:
 		print("Progress loaded from server. Trees restored: ", planted_trees.size())
 		Tutorial.begin(int(res.get("tutorial_step", 0)))
 	else:
+		# CRITICAL for the player to see: autosave is now disabled, so
+		# anything they do this session will be lost when they close.
+		Toast.error("Could not load your saved progress. Your play won't be saved — check your connection and restart the game.")
 		push_error("SILONG: could not load progress (%s). Autosave is DISABLED for this session to protect your saved trees. Restart the game once the server is reachable." % res.get("error", "unknown error"))
 	is_loading_progress = false
 
@@ -722,5 +751,7 @@ func _sync_coins() -> void:
 		var gained := server_balance - coins
 		coins = server_balance
 		_update_ui()
+		# An admin just approved a GCash purchase — tell the player, since
+		# nothing they did caused this and they'd otherwise miss it.
 		if gained > 0:
-			print("Coins updated: +", gained, " (now ", coins, ")")
+			Toast.success("+%d coins added to your wallet!" % gained)

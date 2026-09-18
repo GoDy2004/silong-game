@@ -9,10 +9,22 @@ extends Node
 #   name it "Api" (must match this name, other scripts call Api.xxx)
 # ============================================================
 
-# Your backend's local address while developing.
-# Change to your Railway URL when you deploy, e.g.:
-#   "https://your-app.up.railway.app"
-const SERVER_ROOT := "http://127.0.0.1:5000"
+# ------------------------------------------------------------
+# WHERE THE BACKEND LIVES — change this ONE line per environment.
+#
+#   Editor, backend on the same PC ... "http://127.0.0.1:5000"
+#   Phone via Wi-Fi / hotspot ........ "http://192.168.137.1:5000"   <-- in use
+#   Deployed ......................... "https://your-app.up.railway.app"
+#
+# An exported APK CANNOT use 127.0.0.1 — on a phone that address means
+# "this phone", not your PC. Use your laptop's LAN IP (ipconfig) while
+# testing, and the real HTTPS URL once the backend is deployed.
+#
+# NOTE: while this points at the hotspot IP, running from the editor also
+# goes through the hotspot. If you turn the hotspot off and test on the
+# desktop, switch this back to 127.0.0.1.
+# ------------------------------------------------------------
+const SERVER_ROOT := "http://192.168.137.1:5000"
 const BASE_URL := SERVER_ROOT + "/api/game"
 const PACKAGES_URL := SERVER_ROOT + "/api/packages"
 
@@ -195,7 +207,7 @@ func claim_task_reward(task_id) -> Dictionary:
 ## max_per_hour, max_per_day, cooldown_seconds_remaining }
 func check_ad_eligibility() -> Dictionary:
 	return await _request("/ad-status", HTTPClient.METHOD_GET)
-	
+
 ## Tells the server the player finished watching a rewarded ad. The server
 ## re-checks eligibility itself (never trusts the client) before granting it.
 func watch_ad() -> Dictionary:
@@ -216,6 +228,8 @@ func mark_notification_read(notification_id) -> Dictionary:
 
 func mark_all_notifications_read() -> Dictionary:
 	return await _request("/notifications/all/read", HTTPClient.METHOD_PATCH)
+
+# ---------------- Coin-to-sapling conversion ----------------
 
 func get_conversion_progress() -> Dictionary:
 	return await _request("/conversion-progress", HTTPClient.METHOD_GET)
@@ -238,6 +252,8 @@ func get_leaderboard(type: String = "global", limit: int = 50) -> Dictionary:
 
 func get_my_leaderboard_position() -> Dictionary:
 	return await _request("/leaderboard/my-position", HTTPClient.METHOD_GET)
+
+# ---------------- Tutorial ----------------
 
 ## Saves how far the player has got through the tutorial.
 func set_tutorial_step(step: int) -> Dictionary:

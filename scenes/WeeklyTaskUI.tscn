@@ -56,10 +56,10 @@ subpixel_positioning = 0
 [node name="WeeklyTaskUI" type="Control" unique_id=70278808]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -5.000061
-offset_top = -4.0000305
-offset_right = 2473.2288
-offset_bottom = 994.0781
+offset_left = 28.999996
+offset_top = -23.999998
+offset_right = 2507.2288
+offset_bottom = 974.0781
 scale = Vector2(0.46583018, 0.6479159)
 script = ExtResource("1_c6sxm")
 
@@ -70,9 +70,9 @@ anchor_left = 0.45000002
 anchor_top = 0.48200002
 anchor_right = 0.45000002
 anchor_bottom = 0.48200002
-offset_left = -82.63782
+offset_left = -95.517944
 offset_top = -78.24359
-offset_right = 889.5282
+offset_right = 876.6481
 offset_bottom = 776.37067
 grow_horizontal = 2
 grow_vertical = 2
@@ -203,74 +203,6 @@ text = "REWARD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Task2" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=298371758]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
-
-[node name="MarginContainer" type="MarginContainer" parent="Background/TaskScroll/TaskList/Task2" unique_id=1496231025]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/TaskScroll/TaskList/Task2/MarginContainer" unique_id=337350873]
-layout_mode = 2
-
-[node name="TaskIcon" type="TextureRect" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=1195090879]
-custom_minimum_size = Vector2(100, 80)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("4_tovm5")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="TaskName" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2090906335]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
-theme_override_fonts/font = SubResource("SystemFont_m2g58")
-theme_override_font_sizes/font_size = 20
-text = "collect 500 leaves"
-
-[node name="Spacer" type="Control" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=230861887]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Reward" type="Button" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2136718129]
-custom_minimum_size = Vector2(170, 60)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-size_flags_stretch_ratio = 1.21
-offset_transform_position = Vector2(-14, 9)
-theme_override_styles/normal = SubResource("StyleBoxFlat_fp4yq")
-
-[node name="awardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=250027436]
-layout_mode = 0
-offset_left = 23.350588
-offset_top = 6.6823683
-offset_right = 152.35059
-offset_bottom = 29.68237
-theme_override_font_sizes/font_size = 12
-text = "ari butang ang reward"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=1197151393]
-layout_mode = 0
-offset_left = -0.35425568
-offset_top = 32.906998
-offset_right = 169.88928
-offset_bottom = 55.906998
-theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
-theme_override_fonts/font = SubResource("SystemFont_sq8v1")
-theme_override_font_sizes/font_size = 15
-text = "REWARD"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Task3" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=796778730]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
@@ -327,6 +259,74 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task3/MarginContainer/HBoxContainer/Reward" unique_id=401760611]
+layout_mode = 0
+offset_left = -0.35425568
+offset_top = 32.906998
+offset_right = 169.88928
+offset_bottom = 55.906998
+theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 15
+text = "REWARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Task2" type="PanelContainer" parent="Background/TaskScroll/TaskList" unique_id=298371758]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/TaskScroll/TaskList/Task2" unique_id=1496231025]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/TaskScroll/TaskList/Task2/MarginContainer" unique_id=337350873]
+layout_mode = 2
+
+[node name="TaskIcon" type="TextureRect" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=1195090879]
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_tovm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskName" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2090906335]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 20
+text = "collect 500 leaves"
+
+[node name="Spacer" type="Control" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=230861887]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Reward" type="Button" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer" unique_id=2136718129]
+custom_minimum_size = Vector2(170, 60)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.21
+offset_transform_position = Vector2(-14, 9)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fp4yq")
+
+[node name="awardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=250027436]
+layout_mode = 0
+offset_left = 23.350588
+offset_top = 6.6823683
+offset_right = 152.35059
+offset_bottom = 29.68237
+theme_override_font_sizes/font_size = 12
+text = "ari butang ang reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rewardlabel" type="Label" parent="Background/TaskScroll/TaskList/Task2/MarginContainer/HBoxContainer/Reward" unique_id=1197151393]
 layout_mode = 0
 offset_left = -0.35425568
 offset_top = 32.906998

@@ -6,15 +6,36 @@
 [ext_resource type="Texture2D" uid="uid://d3sb0klfsk2yu" path="res://SeedShop/Seed Shop assets/tropical_almond_seed.png" id="4_njucy"]
 [ext_resource type="Texture2D" uid="uid://b7kdes1lg6ymp" path="res://SeedShop/Seed Shop assets/apple seed.png" id="5_7uqmy"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c08s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vk4xx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d712"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.29803923, 0.29803923, 0.29803923, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7uqmy"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -26,27 +47,30 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brmsw"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 0)
+border_color = Color(1, 0.9529412, 0.8392157, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_m2g58"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_8ykry"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.627451, 0.34901962, 0.33333334, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kfp2"]
-bg_color = Color(0.5372549, 0.4, 0.2784314, 1)
+bg_color = Color(0.5372549, 0.4, 0.2784314, 0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -58,28 +82,30 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njucy"]
-bg_color = Color(0.5372549, 0.4, 0.2784314, 1)
+bg_color = Color(0.5372549, 0.4, 0.2784314, 0)
 border_color = Color(0.8, 0.8, 0.8, 0)
 
 [sub_resource type="SystemFont" id="SystemFont_sq8v1"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_sdrft"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vhg5"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhqr5"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -91,20 +117,23 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2dsd"]
-bg_color = Color(0.54509807, 0.40784314, 0.28235295, 1)
+bg_color = Color(0.54509807, 0.40784314, 0.28235295, 0)
 
 [sub_resource type="SystemFont" id="SystemFont_4kfp2"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_4vhg5"]
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 600
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_uhqr5"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [node name="Inventory" type="Control" unique_id=1509026192]
 layout_mode = 3
@@ -126,10 +155,13 @@ expand_mode = 1
 
 [node name="exit-button" type="Button" parent="Inventory__frame" unique_id=1599425206]
 layout_mode = 0
-offset_left = 264.0
-offset_top = 17.0
-offset_right = 329.0
-offset_bottom = 73.0
+offset_left = 267.0
+offset_top = 18.0
+offset_right = 323.0
+offset_bottom = 71.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0c08s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vk4xx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5d712")
 
 [node name="narra-button" type="Button" parent="Inventory__frame" unique_id=1737641238]
 layout_mode = 0
@@ -138,7 +170,7 @@ offset_top = 83.0
 offset_right = 145.0
 offset_bottom = 182.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_m2g58")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ykry")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7uqmy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_brmsw")
 
 [node name="narra-image" type="TextureRect" parent="Inventory__frame/narra-button" unique_id=1650867676]

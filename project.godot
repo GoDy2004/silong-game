@@ -25,6 +25,12 @@ Ads="*uid://b7l8yukko724v"
 Shop="*uid://krc5j40dkpch"
 ImpactManager="*uid://dxdd7c7jgs81u"
 Tutorial="*uid://csboudvcfagqq"
+Toast="*uid://d2k7lw5hyqgri"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/handheld/orientation=0
 
 [global_group]
 

@@ -154,6 +154,7 @@ func _build_panel() -> void:
 
 func open_shop() -> void:
 	if not Api.is_logged_in():
+		Toast.warn("Log in to buy coins.")
 		return
 	_root_backdrop.visible = true
 	_status_label.text = ""
@@ -174,6 +175,7 @@ func _load_packages() -> void:
 	var res = await Api.get_packages()
 	if not res.get("ok", false):
 		_gcash_label.text = "Could not load packages: " + res.get("error", "unknown error")
+		Toast.error("Could not load coin packages. Check your connection.")
 		return
 
 	_packages = res.get("packages", [])
@@ -282,6 +284,7 @@ func _load_history() -> void:
 func _on_submit_pressed() -> void:
 	if _selected_package.is_empty():
 		_status_label.text = "Please select a coin package first."
+		Toast.warn("Choose a coin package first.")
 		return
 
 	var amount_text = _amount_input.text.strip_edges()
@@ -289,10 +292,13 @@ func _on_submit_pressed() -> void:
 
 	if amount_text == "" or not amount_text.is_valid_float():
 		_status_label.text = "Enter a valid amount paid."
+		Toast.warn("Enter the amount you paid.")
 		return
 	if reference_text == "":
 		_status_label.text = "Enter your GCash reference number."
+		Toast.warn("Enter your GCash reference number.")
 		return
+
 
 	_submit_button.disabled = true
 	_status_label.text = "Submitting..."
@@ -304,10 +310,13 @@ func _on_submit_pressed() -> void:
 	if res.get("ok", false):
 		_status_label.text = "Submitted! Awaiting admin verification."
 		_reference_input.text = ""
+		Toast.success("Purchase submitted! Your coins arrive once an admin verifies the payment.")
 		await _load_history()
 		await _refresh_player_balance()
 	else:
-		_status_label.text = "Failed: " + res.get("error", "unknown error")
+		var msg := String(res.get("error", "unknown error"))
+		_status_label.text = "Failed: " + msg
+		Toast.error(msg)
 		
 		
 func _refresh_player_balance() -> void:

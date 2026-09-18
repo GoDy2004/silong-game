@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://b5a21kuot7kln" path="res://SeedShop/SeedShop(fruit).tscn" id="32_seedshop_fruits"]
 [ext_resource type="PackedScene" uid="uid://bg8iaw0d4r1e8" path="res://scenes/SeedShopNpc.tscn" id="33_seedshopnpc"]
 [ext_resource type="Script" uid="uid://dppvxp7snx38y" path="res://scripts/UIController.gd" id="34_uicontroller"]
+[ext_resource type="Texture2D" uid="uid://b7c6df3xf6vqk" path="res://assets/sponsor-sapling_icon.png" id="36_02fa5"]
 [ext_resource type="PackedScene" uid="uid://d2i24bqculs15" path="res://scenes/Inventory.tscn" id="36_inventory"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
@@ -581,6 +582,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 font_names = PackedStringArray("Tahoma")
 font_weight = 675
 font_stretch = 50
+subpixel_positioning = 0
 msdf_pixel_range = 67
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnb83"]
@@ -678,9 +680,11 @@ corner_radius_bottom_left = 14
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_7025r"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nepv3"]
 bg_color = Color(0.5921569, 0.40392157, 0.2509804, 1)
@@ -722,6 +726,7 @@ corner_radius_bottom_left = 5
 font_names = PackedStringArray("Arial Rounded MT")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4url"]
 bg_color = Color(0.5921569, 0.40392157, 0.2509804, 1)
@@ -750,6 +755,72 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
+bg_color = Color(0.24760383, 0.62806904, 0.7333172, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.074841835, 0.25993088, 0.31046635, 1)
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="SystemFont" id="SystemFont_nepv3"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fedci"]
+bg_color = Color(0.14105165, 0.4145162, 0.49039608, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qswn"]
+bg_color = Color(0.051267304, 0.20304522, 0.24500257, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_pr1ej"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sl42"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_458eo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h3rex"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lnu2h"]
 distance = -53.0
@@ -1041,8 +1112,8 @@ texture = ExtResource("20_pl11u")
 expand_mode = 2
 
 [node name="WeeklyTask_Panel" type="Panel" parent="CanvasLayer" unique_id=2077632316]
-offset_left = 454.0
-offset_right = 909.0
+offset_left = 347.0
+offset_right = 802.0
 offset_bottom = 50.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhx41")
 
@@ -1214,56 +1285,88 @@ text = "📺Watch ads"
 script = ExtResource("27_sww3w")
 
 [node name="ImpactPanel" type="Panel" parent="CanvasLayer" unique_id=234106835]
-offset_left = 203.0
-offset_top = 9.0
-offset_right = 362.0
-offset_bottom = 103.0
+offset_left = 810.0
+offset_top = 10.0
+offset_right = 986.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tovm5")
 script = ExtResource("28_suyxu")
 
 [node name="TitleLabel" type="Label" parent="CanvasLayer/ImpactPanel" unique_id=825571846]
 layout_mode = 0
-offset_left = 39.0
-offset_top = 1.0
-offset_right = 121.0
-offset_bottom = 24.0
+offset_left = 1.0
+offset_right = 190.0
+offset_bottom = 23.0
+theme_override_fonts/font = SubResource("SystemFont_nepv3")
+theme_override_font_sizes/font_size = 12
 text = "My Impact"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/ImpactPanel" unique_id=1860206136]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 26.0
-offset_right = 67.0
-offset_bottom = 53.0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 53.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_fedci")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8qswn")
 
 [node name="ProgressLabel" type="Label" parent="CanvasLayer/ImpactPanel" unique_id=982675928]
 layout_mode = 0
-offset_left = 67.0
-offset_top = 29.0
-offset_right = 159.0
-offset_bottom = 52.0
+offset_left = 58.0
+offset_top = 22.0
+offset_right = 169.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="StatsLabel" type="Label" parent="CanvasLayer/ImpactPanel" unique_id=1371518750]
 layout_mode = 0
-offset_left = -10.0
-offset_top = 65.0
-offset_right = 187.0
-offset_bottom = 88.0
+offset_left = 3.0
+offset_top = 44.0
+offset_right = 171.0
+offset_bottom = 67.0
+theme_override_fonts/font = SubResource("SystemFont_pr1ej")
+theme_override_font_sizes/font_size = 12
 text = "X / Y coins to next sapling"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SponsorButton" type="Button" parent="CanvasLayer/ImpactPanel" unique_id=1598461346]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 100.0
-offset_right = 155.0
-offset_bottom = 131.0
-text = "Sponsor a Sapling"
+offset_left = 189.0
+offset_right = 250.0
+offset_bottom = 62.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0sl42")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_458eo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h3rex")
+icon_alignment = 1
+expand_icon = true
 
-[node name="CloseButton" type="Button" parent="CanvasLayer/ImpactPanel" unique_id=1791963924]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ImpactPanel/SponsorButton" unique_id=1874839961]
 layout_mode = 0
-offset_left = 148.0
+offset_left = 4.0
 offset_top = 4.0
-offset_right = 156.0
-offset_bottom = 12.0
+offset_right = 57.0
+offset_bottom = 58.0
+texture = ExtResource("36_02fa5")
+expand_mode = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1073829763]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -331.0
+offset_bottom = 322.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=222931019]
 position = Vector2(1159, 774)
@@ -1280,4 +1383,3 @@ position = Vector2(1650, 360)
 [connection signal="pressed" from="CanvasLayer/PlantPanel/PlantButton" to="Player" method="_on_plant_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu_Button" to="CanvasLayer/TouchScreenJoystick" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/ImpactPanel/SponsorButton" to="CanvasLayer/ImpactPanel" method="_on_sponsor_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/ImpactPanel/CloseButton" to="CanvasLayer/TouchScreenJoystick" method="_on_close_button_pressed"]
