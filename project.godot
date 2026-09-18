@@ -30,7 +30,6 @@ Toast="*uid://d2k7lw5hyqgri"
 [display]
 
 window/stretch/mode="canvas_items"
-window/handheld/orientation=0
 
 [global_group]
 

@@ -18,15 +18,16 @@
 [ext_resource type="Texture2D" uid="uid://bckq7c7rtavvb" path="res://assets/icons/water.png" id="15_ca42v"]
 [ext_resource type="Texture2D" uid="uid://csvqt3dlpicly" path="res://assets/icons/sapling.png" id="16_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dk73aqa1lhrtv" path="res://scenes/npc.tscn" id="16_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/Inventory_Image.png" id="17_264po"]
+[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/icons/Inventory_Image.png" id="17_264po"]
 [ext_resource type="Texture2D" uid="uid://dht842k33vcfs" path="res://assets/sell_seed.png" id="17_gxtfn"]
-[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/menu_image.png" id="18_1kice"]
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="18_1kice"]
 [ext_resource type="Texture2D" uid="uid://cxutjcux6jgak" path="res://assets/sell-seed (button).png" id="18_twgab"]
 [ext_resource type="Texture2D" uid="uid://ib5r7x4rahtn" path="res://assets/icons/BuyCoins.png" id="20_pl11u"]
-[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/weekly_task.png" id="21_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/icons/weekly_task.png" id="21_bt5mj"]
 [ext_resource type="Script" uid="uid://bk38ausf7bhqn" path="res://scripts/NotificationUI.gd" id="22_notifui"]
 [ext_resource type="Script" uid="uid://bm8k5rypuw0jt" path="res://scripts/WeeklyTaskPanelTrigger.gd" id="23_bhx41"]
 [ext_resource type="Script" uid="uid://b1hhqgu6jxijh" path="res://scripts/ShopPanelTrigger.gd" id="23_shoptrigger"]
+[ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="26_nepv3"]
 [ext_resource type="PackedScene" uid="uid://bv6qr8y1g7ec8" path="res://scenes/WeeklyTaskUI.tscn" id="26_qnb83"]
 [ext_resource type="Script" uid="uid://bc5ve1x7p3qb6" path="res://scripts/Adbuttontrigger.gd" id="27_sww3w"]
 [ext_resource type="Script" uid="uid://clov4vo88tuy" path="res://scripts/ImpactPanel.gd" id="28_suyxu"]
@@ -495,7 +496,7 @@ sources/4 = SubResource("TileSetAtlasSource_kvuet")
 sources/8 = SubResource("TileSetAtlasSource_ir15t")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
-bg_color = Color(1, 0.955, 0.45999998, 0.22352941)
+bg_color = Color(0.23529412, 0.21960784, 0, 0.2784314)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -584,6 +585,15 @@ font_weight = 675
 font_stretch = 50
 subpixel_positioning = 0
 msdf_pixel_range = 67
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rm0al"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4re6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pf7vy"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnb83"]
 bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0)
@@ -887,14 +897,14 @@ offset_bottom = 30.24
 
 [node name="TouchScreenJoystick" type="Control" parent="CanvasLayer" unique_id=1462887925]
 layout_mode = 3
-anchor_left = 0.053000003
-anchor_top = 0.767
-anchor_right = 0.132
-anchor_bottom = 0.92100006
-offset_left = -18.056004
-offset_top = -18.016022
-offset_right = 24.628036
-offset_bottom = 16.271973
+anchor_left = 0.054
+anchor_top = 0.69600004
+anchor_right = 0.17
+anchor_bottom = 0.90300006
+offset_left = -0.20800018
+offset_top = -0.008026123
+offset_right = -0.14796448
+offset_bottom = -0.06402588
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_iywne")
@@ -1072,9 +1082,9 @@ offset_bottom = 0.037994385
 flat = true
 
 [node name="LeafPanel" type="Panel" parent="CanvasLayer" unique_id=1013747015]
-offset_left = 457.0
+offset_left = 447.0
 offset_top = 572.0
-offset_right = 772.0
+offset_right = 702.0
 offset_bottom = 623.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
 
@@ -1082,9 +1092,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
 layout_mode = 0
 offset_left = 6.0
 offset_top = 6.0
-offset_right = 309.0
+offset_right = 249.0
 offset_bottom = 45.0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 35
 
 [node name="ShopPanel" type="Panel" parent="CanvasLayer" unique_id=1884694199]
 offset_left = 11.0
@@ -1125,13 +1135,30 @@ offset_bottom = 60.0
 texture = ExtResource("21_bt5mj")
 expand_mode = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/WeeklyTask_Panel" unique_id=754476139]
+[node name="Label" type="Label" parent="CanvasLayer/WeeklyTask_Panel" unique_id=1332609684]
 layout_mode = 0
-offset_top = 9.0
+offset_top = 10.0
+offset_right = 451.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.97800535, 0.92834806, 0.818072, 1)
+theme_override_constants/paragraph_spacing = 1
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("26_nepv3")
+theme_override_font_sizes/font_size = 24
+text = "W E E K L Y    T A S K"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close Button" type="Button" parent="CanvasLayer/WeeklyTask_Panel" unique_id=754476139]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 10.0
 offset_right = 455.0
 offset_bottom = 48.0
 theme_override_fonts/font = SubResource("SystemFont_bt5mj")
-text = "Weekly Task"
+theme_override_styles/normal = SubResource("StyleBoxFlat_rm0al")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i4re6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pf7vy")
 script = ExtResource("23_bhx41")
 
 [node name="Menu_Button" type="Button" parent="CanvasLayer" unique_id=2062489928]

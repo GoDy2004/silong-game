@@ -70,10 +70,10 @@ animations = [{
 script = ExtResource("1_66v30")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=487658327]
-position = Vector2(2.3841858e-07, -19.000002)
+position = Vector2(2.3841858e-07, -17)
 scale = Vector2(0.25157666, 0.21894278)
 sprite_frames = SubResource("SpriteFrames_ake3r")
-animation = &"stage_3"
+animation = &"stage_2"
 
 [node name="LeafTimer" type="Timer" parent="." unique_id=1232854483]
 wait_time = 3.0
