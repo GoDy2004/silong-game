@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://l5yelvseq4sr"]
+
+[ext_resource type="Texture2D" uid="uid://p8julnrcq57x" path="res://assets/Proof_of_Gallery.png" id="1_nfoo3"]
+
+[sub_resource type="SystemFont" id="SystemFont_m2g58"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="SystemFont" id="SystemFont_8ykry"]
+font_names = PackedStringArray("Arial Rounded MT")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
+bg_color = Color(0.6901961, 0.4745098, 0.23921569, 0.9372549)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Proof_of_Gallery" type="Control" unique_id=1190060633]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="TextureRect" parent="." unique_id=596884126]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -389.0
+offset_top = -259.0
+offset_right = 393.5
+offset_bottom = 303.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nfoo3")
+
+[node name="label" type="Label" parent="background" unique_id=483155016]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.43800002
+anchor_right = 0.5
+anchor_bottom = 0.43800002
+offset_left = -294.5
+offset_top = -52.156006
+offset_right = 294.5
+offset_bottom = 51.843994
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 25
+text = "This link contains gallery images as evidence 
+and supporting information about the project."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="background" unique_id=1127119646]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = 37.5
+offset_right = 205.0
+offset_bottom = 98.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_8ykry")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_m2g58")
+text = "CONTINUE TO WEBSITE"
