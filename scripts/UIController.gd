@@ -114,18 +114,32 @@ func _show_plants_tab() -> void:
 	
 func _on_buy_pressed(seed_type_key: String) -> void:
 	if not Api.is_logged_in():
-		print("Log in to buy seeds.")
-		return
-
-	var res = await Api.buy_seed(seed_type_key)
-	if not res.get("ok", false):
-		print("Purchase failed: ", res.get("error", "unknown error"))
+		Toast.warn("Log in to buy seeds.")
 		return
 
 	var players = get_tree().get_nodes_in_group("player")
 	if players.is_empty():
+		Toast.error("Something went wrong. Try reopening the shop.")
 		return
 	var player = players[0]
+
+	# Friendly name for the messages, e.g. "Apple Seed".
+	var seed_name : String = player.SEED_CATALOG.get(seed_type_key, {}).get("name", seed_type_key)
+
+	# Check affordability locally first so the player gets an instant,
+	# specific answer instead of waiting on a round trip to be told no.
+	var price_info : Dictionary = player.seed_prices.get(seed_type_key, {})
+	var cost := int(price_info.get("cost_coins", 0))
+	if cost > 0 and player.coins < cost:
+		Toast.warn("Not enough coins — %s costs %s, you have %s." % [
+			seed_name, _commas(cost), _commas(player.coins)
+		])
+		return
+
+	var res = await Api.buy_seed(seed_type_key)
+	if not res.get("ok", false):
+		Toast.error(String(res.get("error", "Purchase failed. Check your connection.")))
+		return
 
 	var granted = int(res.get("granted", 0))
 	player.seeds[seed_type_key] = int(player.seeds.get(seed_type_key, 0)) + granted
@@ -133,8 +147,13 @@ func _on_buy_pressed(seed_type_key: String) -> void:
 	player.seeds_updated.emit()
 	player._autosave()
 	_update_shop_coin_labels()
-	print("Bought ", granted, "x ", seed_type_key, "! New balance: ", res.get("new_balance", 0))
-	
+
+	Toast.success("Bought %d %s! You now have %d." % [
+		granted,
+		seed_name if granted == 1 else seed_name + "s",
+		int(player.seeds.get(seed_type_key, 0))
+	])
+
 	
 func _update_shop_coin_labels() -> void:
 	var players = get_tree().get_nodes_in_group("player")
@@ -143,3 +162,16 @@ func _update_shop_coin_labels() -> void:
 	var coin_text = str(players[0].coins)
 	shop_coin_label_plants.text = coin_text
 	shop_coin_label_fruits.text = coin_text
+
+
+## 1,200 rather than 1200 — easier to read at a glance.
+func _commas(n: int) -> String:
+	var s := str(absi(n))
+	var out := ""
+	var count := 0
+	for i in range(s.length() - 1, -1, -1):
+		out = s[i] + out
+		count += 1
+		if count % 3 == 0 and i > 0:
+			out = "," + out
+	return out

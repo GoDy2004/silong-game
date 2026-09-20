@@ -380,6 +380,29 @@ func use_water() -> void:
 		Api.water_tree_event()  # fire and forget
 
 # =====================================================
+# TREE REMOVAL (shovel)
+# =====================================================
+
+## Removes the tree on a tile and frees the plot for replanting. Called by
+## the Shovel tool. Returns true if something was actually removed.
+##
+## The tile is LEFT AS SOIL rather than reverted to grass, so the player
+## can plant a higher-tier seed straight away without hoeing again.
+func remove_tree_at(tile: Vector2i) -> bool:
+	if not planted_trees.has(tile):
+		return false
+
+	var data : Dictionary = planted_trees[tile]
+	var node = data.get("node")
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+
+	planted_trees.erase(tile)
+	_update_ui()
+	_autosave()
+	return true
+
+# =====================================================
 # REWARDED ADS
 # =====================================================
 
@@ -537,6 +560,10 @@ func _update_ui() -> void:
 	if sell_panel.visible and near_npc and leaf_count > 0:
 		var total = _compute_sell_total()
 		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+
+	# Keep the My Impact bar in step with the coin counter. This is a local
+	# calculation — no network call — so it's cheap to run on every UI update.
+	ImpactManager.update_from_coins(coins)
 
 	_update_leaf_panel()
 

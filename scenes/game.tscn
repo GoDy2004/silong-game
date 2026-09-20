@@ -18,12 +18,12 @@
 [ext_resource type="Texture2D" uid="uid://bckq7c7rtavvb" path="res://assets/icons/water.png" id="15_ca42v"]
 [ext_resource type="Texture2D" uid="uid://csvqt3dlpicly" path="res://assets/icons/sapling.png" id="16_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dk73aqa1lhrtv" path="res://scenes/npc.tscn" id="16_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/icons/Inventory_Image.png" id="17_264po"]
+[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/Inventory_Image.png" id="17_264po"]
 [ext_resource type="Texture2D" uid="uid://dht842k33vcfs" path="res://assets/sell_seed.png" id="17_gxtfn"]
-[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="18_1kice"]
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/menu_image.png" id="18_1kice"]
 [ext_resource type="Texture2D" uid="uid://cxutjcux6jgak" path="res://assets/sell-seed (button).png" id="18_twgab"]
 [ext_resource type="Texture2D" uid="uid://ib5r7x4rahtn" path="res://assets/icons/BuyCoins.png" id="20_pl11u"]
-[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/icons/weekly_task.png" id="21_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/weekly_task.png" id="21_bt5mj"]
 [ext_resource type="Script" uid="uid://bk38ausf7bhqn" path="res://scripts/NotificationUI.gd" id="22_notifui"]
 [ext_resource type="Script" uid="uid://bm8k5rypuw0jt" path="res://scripts/WeeklyTaskPanelTrigger.gd" id="23_bhx41"]
 [ext_resource type="Script" uid="uid://b1hhqgu6jxijh" path="res://scripts/ShopPanelTrigger.gd" id="23_shoptrigger"]
@@ -38,6 +38,9 @@
 [ext_resource type="Script" uid="uid://dppvxp7snx38y" path="res://scripts/UIController.gd" id="34_uicontroller"]
 [ext_resource type="Texture2D" uid="uid://b7c6df3xf6vqk" path="res://assets/sponsor-sapling_icon.png" id="36_02fa5"]
 [ext_resource type="PackedScene" uid="uid://d2i24bqculs15" path="res://scenes/Inventory.tscn" id="36_inventory"]
+[ext_resource type="Texture2D" uid="uid://k8ib4lyxxb32" path="res://scripts/Shovel.png" id="38_m4url"]
+[ext_resource type="Script" uid="uid://d07c88ftwrcyp" path="res://scripts/ShovelButton.gd" id="39_8ool0"]
+[ext_resource type="AudioStream" uid="uid://2dngdfnc4uy0" path="res://assets/SoundsEffects/Game Background Music.mp3" id="41_8ool0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")
@@ -778,6 +781,7 @@ corner_radius_bottom_left = 15
 
 [sub_resource type="SystemFont" id="SystemFont_nepv3"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fedci"]
 bg_color = Color(0.14105165, 0.4145162, 0.49039608, 1)
@@ -795,6 +799,7 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="SystemFont" id="SystemFont_pr1ej"]
 font_names = PackedStringArray("Bahnschrift")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sl42"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -985,7 +990,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.80300003
 anchor_top = 0.91
-anchor_right = 0.82500005
+anchor_right = 1.0
 anchor_bottom = 0.952
 offset_left = -50.028004
 offset_top = -55.340004
@@ -1008,7 +1013,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.851
 anchor_top = 0.776
-anchor_right = 0.87200004
+anchor_right = 1.0
 anchor_bottom = 0.823
 offset_left = -51.676003
 offset_top = -44.424004
@@ -1032,7 +1037,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.9250001
 anchor_top = 0.652
-anchor_right = 0.94500005
+anchor_right = 1.0
 anchor_bottom = 0.71900004
 offset_left = -87.3
 offset_top = -62.248
@@ -1278,30 +1283,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="MenuInstance" parent="CanvasLayer" unique_id=96370944 instance=ExtResource("30_menu")]
-visible = false
-offset_left = -1.0
-offset_top = 1.0
-offset_right = -1.0
-offset_bottom = 1.0
-
-[node name="InventoryInstance" parent="CanvasLayer" unique_id=1333149805 instance=ExtResource("36_inventory")]
-visible = false
-
-[node name="SeedShopPlantsInstance" parent="CanvasLayer" unique_id=2082576472 instance=ExtResource("31_seedshop_plants")]
-visible = false
-
-[node name="SeedShopFruitsInstance" parent="CanvasLayer" unique_id=328330189 instance=ExtResource("32_seedshop_fruits")]
-visible = false
-
-[node name="WeeklyTaskUI" parent="CanvasLayer" unique_id=70278808 instance=ExtResource("26_qnb83")]
-visible = false
-offset_left = 445.99997
-offset_top = 173.0
-offset_right = 506.21387
-offset_bottom = 229.0
-scale = Vector2(1.6475831, 2.4626944)
-
 [node name="WatchAdButton" type="Button" parent="CanvasLayer" unique_id=1557162762]
 offset_left = 1040.0001
 offset_top = 101.0
@@ -1382,6 +1363,30 @@ offset_bottom = 58.0
 texture = ExtResource("36_02fa5")
 expand_mode = 1
 
+[node name="MenuInstance" parent="CanvasLayer" unique_id=96370944 instance=ExtResource("30_menu")]
+visible = false
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+
+[node name="InventoryInstance" parent="CanvasLayer" unique_id=1333149805 instance=ExtResource("36_inventory")]
+visible = false
+
+[node name="SeedShopPlantsInstance" parent="CanvasLayer" unique_id=2082576472 instance=ExtResource("31_seedshop_plants")]
+visible = false
+
+[node name="SeedShopFruitsInstance" parent="CanvasLayer" unique_id=328330189 instance=ExtResource("32_seedshop_fruits")]
+visible = false
+
+[node name="WeeklyTaskUI" parent="CanvasLayer" unique_id=70278808 instance=ExtResource("26_qnb83")]
+visible = false
+offset_left = 445.99997
+offset_top = 173.0
+offset_right = 506.21387
+offset_bottom = 229.0
+scale = Vector2(1.6475831, 2.4626944)
+
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1073829763]
 visible = false
 anchors_preset = 8
@@ -1395,6 +1400,16 @@ offset_bottom = 322.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ShovelButton" type="TextureButton" parent="CanvasLayer" unique_id=53367044]
+offset_left = 787.0
+offset_top = 571.0
+offset_right = 1287.0
+offset_bottom = 1071.0
+scale = Vector2(0.11380729, 0.11270348)
+texture_normal = ExtResource("38_m4url")
+stretch_mode = 5
+script = ExtResource("39_8ool0")
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=222931019]
 position = Vector2(1159, 774)
 
@@ -1404,6 +1419,13 @@ shape = SubResource("WorldBoundaryShape2D_lnu2h")
 
 [node name="Player" parent="." unique_id=743468842 instance=ExtResource("1_uwrxv")]
 position = Vector2(1650, 360)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2029455444]
+visible = false
+position = Vector2(1752, 386)
+stream = ExtResource("41_8ool0")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="CanvasLayer/HoePanel/HoeButton" to="Player" method="_on_hoe_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/WaterPanel/WaterButton" to="Player" method="_on_water_button_pressed"]
