@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://claljvtnggqk6"]
 
-[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/menu_image.png" id="1_1abgu"]
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="1_1abgu"]
 [ext_resource type="Texture2D" uid="uid://d4gg211kijhnn" path="res://assets/icons/menu_background.png" id="2_yt8fu"]
 [ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="3_4umqm"]
 [ext_resource type="FontFile" uid="uid://d3qx48hk1autf" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_pp5m5"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bfnpudnt83xce" path="res://assets/icons/leaderboard.png" id="6_thu7x"]
 [ext_resource type="Texture2D" uid="uid://blgbwigr8grev" path="res://assets/icons/settings icon.png" id="7_2af52"]
 [ext_resource type="Texture2D" uid="uid://cywa0h3vbnby1" path="res://assets/icons/logout.png" id="8_7ycwl"]
+[ext_resource type="Texture2D" uid="uid://ylbyuffise1d" path="res://assets/Achievement and Badges/achie and badge.png" id="9_fipr7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtd1e"]
 bg_color = Color(1, 1, 1, 0)
@@ -84,6 +85,26 @@ shadow_color = Color(0.65873575, 0.46025234, 0.2455802, 1)
 shadow_size = 4
 shadow_offset = Vector2(2, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
+bg_color = Color(0.94509804, 0.7176471, 0.3882353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.76862746, 0.44313726, 0.09019608, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
+bg_color = Color(0.8901961, 0.6509804, 0.28235295, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.65882355, 0.45882353, 0.24705882, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
 [node name="Menu" type="Control" unique_id=1001446550]
 layout_mode = 3
 anchors_preset = 15
@@ -137,7 +158,7 @@ grow_horizontal = 0
 [node name="Background" type="TextureRect" parent="MenuPanel" unique_id=968655285]
 layout_mode = 0
 offset_right = 316.0
-offset_bottom = 374.0
+offset_bottom = 400.0
 texture = ExtResource("2_yt8fu")
 expand_mode = 1
 
@@ -206,9 +227,9 @@ expand_mode = 1
 [node name="settingButton" type="Button" parent="MenuPanel" unique_id=573228016]
 layout_mode = 0
 offset_left = 73.0
-offset_top = 195.0
+offset_top = 242.0
 offset_right = 239.0
-offset_bottom = 228.0
+offset_bottom = 275.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_pp5m5")
@@ -229,9 +250,9 @@ expand_mode = 1
 [node name="logoutButton" type="Button" parent="MenuPanel" unique_id=1823631092]
 layout_mode = 0
 offset_left = 73.0
-offset_top = 244.0
+offset_top = 291.0
 offset_right = 239.0
-offset_bottom = 278.0
+offset_bottom = 325.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_pp5m5")
@@ -248,4 +269,29 @@ offset_top = 4.0
 offset_right = 35.0
 offset_bottom = 28.0
 texture = ExtResource("8_7ycwl")
+expand_mode = 1
+
+[node name="achie-and-badges_button" type="Button" parent="MenuPanel" unique_id=2136993257]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 195.0
+offset_right = 239.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pp5m5")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_m2g58")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sq8v1")
+text = "                       Achievement  and   
+                                    Badges"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel/achie-and-badges_button" unique_id=1983829676]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 6.0
+offset_right = 30.0
+offset_bottom = 25.0
+texture = ExtResource("9_fipr7")
 expand_mode = 1
