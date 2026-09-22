@@ -33,6 +33,7 @@ var joystick : TouchScreenJoystick
 var is_hoeing    : bool = false
 var is_planting  : bool = false
 var is_watering  : bool = false
+var _lock_since : float = 0.0   # watchdog for the tool animations
 var last_direction : String = "down"
 
 var leaf_count : int = 0
@@ -87,9 +88,12 @@ const LEAF_VALUE : int = 5
 # map tidy, makes the tutorial teachable, and stops players covering the
 # whole world in trees.
 const PLANTABLE_TILES : Array[Vector2i] = [
-	Vector2i(5, -7), Vector2i(5, -5), Vector2i(5, -3),
-	Vector2i(7, -7), Vector2i(7, -5), Vector2i(7, -3),
+	Vector2i(6, -7), Vector2i(6, -5), Vector2i(6, -3),
 	Vector2i(9, -7), Vector2i(9, -5), Vector2i(9, -3),
+	Vector2i(12, -7), Vector2i(12, -5), Vector2i(12, -3),
+	Vector2i(15, -7), Vector2i(15, -5), Vector2i(15, -3),
+	Vector2i(18, -7), Vector2i(18, -5), Vector2i(18, -3),
+	Vector2i(21, -7), Vector2i(21, -5), Vector2i(21, -3),
 ]
 
 func is_plantable_tile(tile: Vector2i) -> bool:
@@ -171,9 +175,19 @@ func _notification(what: int) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if is_hoeing or is_planting or is_watering:
+		# Watchdog: a tool should never hold the player for more than a
+		# couple of seconds. If it does, something went wrong with the
+		# animation — let go rather than leaving the player frozen.
+		if _lock_since == 0.0:
+			_lock_since = Time.get_ticks_msec() / 1000.0
+		elif Time.get_ticks_msec() / 1000.0 - _lock_since > 3.0:
+			_clear_tool_locks()
+			_lock_since = 0.0
+			Toast.warn("That action timed out — you can move again.")
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
+	_lock_since = 0.0
 
 	var dir : Vector2 = Vector2.ZERO
 	var is_moving : bool = false
@@ -219,6 +233,30 @@ func _physics_process(_delta: float) -> void:
 	#if Input.is_action_just_pressed("sell"):
 		#try_sell()
 
+## Waits for the current tool animation to finish, but never waits longer
+## than max_seconds. Without this the player can get stuck standing still
+## forever: if the animation loops, or another animation replaces it
+## mid-swing, "animation_finished" never fires and the await never returns.
+func _wait_for_tool_anim(max_seconds: float = 1.5) -> void:
+	var done := [false]
+	var finish := func(): done[0] = true
+	anim.animation_finished.connect(finish, CONNECT_ONE_SHOT)
+	var timer := get_tree().create_timer(max_seconds)
+	timer.timeout.connect(finish, CONNECT_ONE_SHOT)
+	while not done[0]:
+		await get_tree().process_frame
+	if anim.animation_finished.is_connected(finish):
+		anim.animation_finished.disconnect(finish)
+
+
+## Safety net: if a tool flag is somehow left on, clear it so the player
+## can always move again.
+func _clear_tool_locks() -> void:
+	is_hoeing = false
+	is_planting = false
+	is_watering = false
+
+
 # =====================================================
 # HOE
 # =====================================================
@@ -243,6 +281,7 @@ func use_hoe() -> void:
 
 	is_hoeing = true
 	velocity = Vector2.ZERO
+	Sfx.play("hoe")
 
 	match last_direction:
 		"left":  anim.play("hoe_animleft")
@@ -250,7 +289,7 @@ func use_hoe() -> void:
 		"up":    anim.play("hoe_animup")
 		"down":  anim.play("hoe_animdown")
 
-	await anim.animation_finished
+	await _wait_for_tool_anim()
 	hoe_tile()
 	is_hoeing = false
 
@@ -302,6 +341,7 @@ func use_plant() -> void:
 
 	is_planting = true
 	velocity = Vector2.ZERO
+	Sfx.play("plant")
 
 	match last_direction:
 		"left":  anim.play("plant_animleft")
@@ -309,7 +349,7 @@ func use_plant() -> void:
 		"up":    anim.play("plant_animup")
 		"down":  anim.play("plant_animdown")
 
-	await anim.animation_finished
+	await _wait_for_tool_anim()
 
 	var tree = _tree_scene_for(selected_seed).instantiate()
 	get_parent().add_child(tree)
@@ -363,6 +403,7 @@ func use_water() -> void:
 
 	is_watering = true
 	velocity = Vector2.ZERO
+	Sfx.play("water")
 
 	match last_direction:
 		"left":  anim.play("watering_leftanim")
@@ -370,7 +411,7 @@ func use_water() -> void:
 		"up":    anim.play("watering_upanim")
 		"down":  anim.play("watering_downanim")
 
-	await anim.animation_finished
+	await _wait_for_tool_anim()
 
 	tree_node.water_tree()
 	is_watering = false
@@ -435,6 +476,8 @@ func watch_ad_for_current_tree() -> void:
 # =====================================================
 
 func collect_leaf(_value: int = 5, leaf_seed_type: String = "narra_seed") -> void:
+	# Apples get their own juicier sound.
+	Sfx.play("fruit" if leaf_seed_type == "apple_seed" else "collect")
 	leaf_count += 1
 	total_leaves_collected += 1
 	leaves_collected_by_type[leaf_seed_type] = int(leaves_collected_by_type.get(leaf_seed_type, 0)) + 1
@@ -506,6 +549,7 @@ func _on_yes_sell() -> void:
 			leaf_count = 0
 			leaves_collected_by_type = {}
 			coins = res.get("coin_balance", coins)
+			Sfx.play("coins")
 			Toast.success("Sold %d leaves for %d coins!" % [sold, int(res.get("coins_earned", 0))])
 			Tutorial.notify_action("sell")
 		else:
@@ -517,6 +561,7 @@ func _on_yes_sell() -> void:
 		coins += earned
 		leaf_count = 0
 		leaves_collected_by_type = {}
+		Sfx.play("coins")
 		Toast.warn("Sold for %d coins locally — log in to save your progress." % earned)
 		Tutorial.notify_action("sell")
 
@@ -781,4 +826,5 @@ func _sync_coins() -> void:
 		# An admin just approved a GCash purchase — tell the player, since
 		# nothing they did caused this and they'd otherwise miss it.
 		if gained > 0:
+			Sfx.play("coins")
 			Toast.success("+%d coins added to your wallet!" % gained)

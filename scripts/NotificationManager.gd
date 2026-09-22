@@ -28,10 +28,18 @@ func fetch_notifications() -> void:
 	if not Api.is_logged_in():
 		return
 
+	var previous_unread := unread_count
+
 	var res = await Api.get_notifications(30)
 	if res.get("ok", false) and res.has("notifications"):
 		notifications = res.notifications
 		unread_count = int(res.get("unread_count", 0))
+		# Something new arrived while the player was playing (an achievement,
+		# an approved payment, a sapling planted) — make a sound so they look.
+		if unread_count > previous_unread:
+			var sfx := get_node_or_null("/root/Sfx")
+			if sfx != null and sfx.has_method("play"):
+				sfx.play("notify")
 		emit_signal("notifications_updated", notifications, unread_count)
 	else:
 		push_warning("NotificationManager: failed to fetch notifications (%s)" % res.get("error", "unknown error"))

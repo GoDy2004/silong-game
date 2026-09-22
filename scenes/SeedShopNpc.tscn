@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bg8iaw0d4r1e8"]
 
 [ext_resource type="Script" uid="uid://dtgmvy32oqai8" path="res://scripts/SeedShopNpc.gd" id="1_sdshp"]
-[ext_resource type="Texture2D" uid="uid://smc84ucje7og" path="res://assets/SeedShopTile.png" id="2_5e7bv"]
+[ext_resource type="Texture2D" uid="uid://dmiyin2l3ua7t" path="res://SeedShop/Seed Shop assets/SeedShop.png" id="2_5e7bv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sdshp"]
 height = 34.0
@@ -13,11 +13,11 @@ script = ExtResource("1_sdshp")
 collision_layer = 3
 collision_mask = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="DetectionZone" unique_id=1144223831]
-position = Vector2(1.7271526, 1.3087384)
-scale = Vector2(0.021869306, 0.039366186)
-texture = ExtResource("2_5e7bv")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=1287176126]
 position = Vector2(1, 4)
 shape = SubResource("CapsuleShape2D_sdshp")
+
+[node name="SeedShop" type="Sprite2D" parent="DetectionZone" unique_id=2063193150]
+position = Vector2(0.99999905, 1)
+scale = Vector2(0.058190815, 0.10391195)
+texture = ExtResource("2_5e7bv")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://smc84ucje7og"
-path="res://.godot/imported/SeedShopTile.png-7f2ba65e4cf456e12b2062219629212b.ctex"
+uid="uid://bntqumkpa3l1c"
+path="res://.godot/imported/main_red.png-6bf94cb39bc50ce0bcc0b440ca56dbfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/SeedShopTile.png"
-dest_files=["res://.godot/imported/SeedShopTile.png-7f2ba65e4cf456e12b2062219629212b.ctex"]
+source_file="res://assets/Character/main_red.png"
+dest_files=["res://.godot/imported/main_red.png-6bf94cb39bc50ce0bcc0b440ca56dbfd.ctex"]
 
 [params]
 

@@ -141,7 +141,7 @@ const STEPS := [
 		"id": "collect",
 		"mode": "do",
 		"title": "Collect the Leaves",
-		"text": "When your tree is dully grown it drops leaves. Walk into them to collect 3.",
+		"text": "When your tree is Fully grown it drops leaves. Walk into them to collect 3.",
 		"icon": "",
 		"target": "",
 		"action": "collect_leaf",

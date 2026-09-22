@@ -116,7 +116,7 @@ func _build_tabs() -> void:
 func _build_headers() -> void:
 	var w := _label_panel.size.x
 	var h := _label_panel.size.y
-	var titles := ["#", "PLAYER", "SAPLINGS", "COINS"]
+	var titles := ["RANK", "PLAYER", "SAPLINGS", "COINS"]
 	var bounds := [
 		Vector2(0.0, w * COL_RANK_END),
 		Vector2(w * COL_RANK_END, w * COL_NAME_END),

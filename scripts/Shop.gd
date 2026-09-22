@@ -156,6 +156,7 @@ func open_shop() -> void:
 	if not Api.is_logged_in():
 		Toast.warn("Log in to buy coins.")
 		return
+	Sfx.play("click")
 	_root_backdrop.visible = true
 	_status_label.text = ""
 	await _load_packages()
@@ -308,6 +309,7 @@ func _on_submit_pressed() -> void:
 	_submit_button.disabled = false
 
 	if res.get("ok", false):
+		Sfx.play("buy")
 		_status_label.text = "Submitted! Awaiting admin verification."
 		_reference_input.text = ""
 		Toast.success("Purchase submitted! Your coins arrive once an admin verifies the payment.")
@@ -325,4 +327,3 @@ func _refresh_player_balance() -> void:
 		var players = get_tree().get_nodes_in_group("player")
 		if not players.is_empty():
 			players[0].refresh_coin_balance(res.get("coin_balance", 0))
-			

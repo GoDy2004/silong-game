@@ -211,6 +211,7 @@ func _do_remove(player, tile: Vector2i) -> void:
 		label = player.SEED_CATALOG.get(node.seed_type, {}).get("name", "Tree")
 
 	if player.remove_tree_at(tile):
+		Sfx.play("shovel")
 		Toast.success("%s removed. The plot is free for a new seed." % label)
 	else:
 		Toast.error("Could not remove that tree.")

@@ -63,6 +63,7 @@ func _on_sponsor_button_pressed() -> void:
 	_sponsoring = false
 
 	if res.get("ok", false):
+		Sfx.play("claim")
 		Toast.success("Sapling sponsored! An NGO partner will plant it for real.")
 	elif res.has("required") and res.has("current"):
 		var missing := int(res["required"]) - int(res["current"])

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k8ib4lyxxb32"
-path="res://.godot/imported/Shovel.png-09b93bc0bdd8aabe84bcfdece66624e1.ctex"
+uid="uid://cmr76svmnerwm"
+path="res://.godot/imported/WaterDroplet.png-5c16c2b97ee51f75bc9d264a6e973008.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scripts/Shovel.png"
-dest_files=["res://.godot/imported/Shovel.png-09b93bc0bdd8aabe84bcfdece66624e1.ctex"]
+source_file="res://assets/icons/WaterDroplet.png"
+dest_files=["res://.godot/imported/WaterDroplet.png-5c16c2b97ee51f75bc9d264a6e973008.ctex"]
 
 [params]
 

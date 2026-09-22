@@ -3,23 +3,23 @@
 [ext_resource type="Script" uid="uid://u16w8xhlxf6m" path="res://scripts/AppleTree.gd" id="1_66v30"]
 [ext_resource type="Texture2D" uid="uid://c3qpdbcnfstqk" path="res://assets/Tree/AppleTree.png" id="2_veaef"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_viusy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_66v30"]
 atlas = ExtResource("2_veaef")
 region = Rect2(0, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qd6xs"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_veaef"]
 atlas = ExtResource("2_veaef")
 region = Rect2(222, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ake3r"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0035"]
 atlas = ExtResource("2_veaef")
 region = Rect2(444, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_18mvg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_273gb"]
 atlas = ExtResource("2_veaef")
 region = Rect2(666, 0, 222, 224)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dmmp0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddunx"]
 atlas = ExtResource("2_veaef")
 region = Rect2(888, 0, 222, 224)
 
@@ -27,7 +27,7 @@ region = Rect2(888, 0, 222, 224)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_viusy")
+"texture": SubResource("AtlasTexture_66v30")
 }],
 "loop": 0,
 "name": &"stage_0",
@@ -35,7 +35,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qd6xs")
+"texture": SubResource("AtlasTexture_veaef")
 }],
 "loop": 0,
 "name": &"stage_1",
@@ -43,7 +43,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ake3r")
+"texture": SubResource("AtlasTexture_y0035")
 }],
 "loop": 0,
 "name": &"stage_2",
@@ -51,7 +51,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_18mvg")
+"texture": SubResource("AtlasTexture_273gb")
 }],
 "loop": 0,
 "name": &"stage_3",
@@ -59,7 +59,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dmmp0")
+"texture": SubResource("AtlasTexture_ddunx")
 }],
 "loop": 0,
 "name": &"stage_4",
@@ -73,7 +73,7 @@ script = ExtResource("1_66v30")
 position = Vector2(2.3841858e-07, -17)
 scale = Vector2(0.25157666, 0.21894278)
 sprite_frames = SubResource("SpriteFrames_ake3r")
-animation = &"stage_2"
+animation = &"stage_4"
 
 [node name="LeafTimer" type="Timer" parent="." unique_id=1232854483]
 wait_time = 3.0

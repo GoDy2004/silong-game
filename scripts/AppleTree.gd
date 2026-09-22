@@ -70,6 +70,17 @@ func _ready() -> void:
 
 	_play_stage()
 
+	# Water-drop bubble that appears above the tree while it's thirsty.
+	add_child(WaterIndicator.new())
+
+
+## True while the tree is waiting for water: still growing and not
+## watered, or picked clean with no fruit left to drop.
+func needs_water() -> bool:
+	if is_fully_grown:
+		return fruits_remaining <= 0 and fruit_timer.is_stopped()
+	return not is_watered
+
 
 # ---------------- Watering / growth ----------------
 

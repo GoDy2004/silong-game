@@ -77,6 +77,16 @@ func _ready() -> void:
 	add_child(water_decay_timer)
 	water_decay_timer.timeout.connect(_on_water_decay_timeout)
 
+	# Water-drop bubble that appears above the tree while it's thirsty.
+	add_child(WaterIndicator.new())
+
+
+## True while the tree is waiting for water: a sapling ready for its next
+## growth stage, or a grown tree that has dried out and stopped dropping
+## leaves. Used by the water bubble and the phone reminder.
+func needs_water() -> bool:
+	return not is_watered
+
 
 ## Counts stage_0, stage_1, ... until one is missing.
 func _detect_max_stage() -> int:

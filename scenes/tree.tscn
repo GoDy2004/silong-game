@@ -73,7 +73,7 @@ script = ExtResource("1_vplca")
 position = Vector2(0, -13)
 scale = Vector2(0.22252284, 0.1838069)
 sprite_frames = SubResource("SpriteFrames_ake3r")
-animation = &"stage_4"
+animation = &"stage_1"
 
 [node name="LeafTimer" type="Timer" parent="." unique_id=1232854483]
 wait_time = 3.0

@@ -53,6 +53,7 @@ func _ready() -> void:
 # ---------------- Menu ----------------
 
 func _toggle_menu() -> void:
+	Sfx.play("click")
 	menu.visible = not menu.visible
 
 func _close_menu() -> void:
@@ -96,6 +97,7 @@ func _on_leaderboard_button_pressed() -> void:
 # ---------------- Seed Shop ----------------
 
 func open_seed_shop() -> void:
+	Sfx.play("click")
 	seed_shop_plants.visible = true
 	seed_shop_fruits.visible = false
 	_update_shop_coin_labels()
@@ -103,14 +105,17 @@ func open_seed_shop() -> void:
 func close_seed_shop() -> void:
 	seed_shop_plants.visible = false
 	seed_shop_fruits.visible = false
+	Sfx.play("click")
 
 func _show_fruits_tab() -> void:
 	seed_shop_plants.visible = false
 	seed_shop_fruits.visible = true
+	Sfx.play("click")
 
 func _show_plants_tab() -> void:
 	seed_shop_fruits.visible = false
 	seed_shop_plants.visible = true
+	Sfx.play("click")
 	
 func _on_buy_pressed(seed_type_key: String) -> void:
 	if not Api.is_logged_in():
@@ -140,6 +145,8 @@ func _on_buy_pressed(seed_type_key: String) -> void:
 	if not res.get("ok", false):
 		Toast.error(String(res.get("error", "Purchase failed. Check your connection.")))
 		return
+
+	Sfx.play("buy")
 
 	var granted = int(res.get("granted", 0))
 	player.seeds[seed_type_key] = int(player.seeds.get(seed_type_key, 0)) + granted

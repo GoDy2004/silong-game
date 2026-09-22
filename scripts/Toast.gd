@@ -96,11 +96,20 @@ func success(text: String) -> void:
 
 
 func warn(text: String) -> void:
+	_play("error")
 	show_message(text, COLOR_WARN)
 
 
 func error(text: String) -> void:
+	_play("error")
 	show_message(text, COLOR_ERROR)
+
+
+## Sounds are optional — the game still runs if the Sfx autoload is missing.
+func _play(sound_name: String) -> void:
+	var sfx := get_node_or_null("/root/Sfx")
+	if sfx != null and sfx.has_method("play"):
+		sfx.play(sound_name)
 
 
 ## Convenience for API replies: shows the server's error message, or the

@@ -270,6 +270,7 @@ func _update_summary(tasks: Array) -> void:
 # ---------------- Claiming ----------------
 
 func _on_claim_pressed(task_id, button: Button, state_label: Label) -> void:
+	Sfx.play("click")
 	button.disabled = true
 	if state_label != null:
 		state_label.text = "..."
@@ -279,6 +280,7 @@ func _on_claim_pressed(task_id, button: Button, state_label: Label) -> void:
 
 
 func _on_claim_result(_success: bool, message: String, _task_id) -> void:
+	Sfx.play("claim" if _success else "error")
 	if _status_label != null:
 		_status_label.text = message
 	else:
