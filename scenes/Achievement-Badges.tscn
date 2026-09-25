@@ -1,0 +1,1012 @@
+[gd_scene format=3 uid="uid://dw2vhta4jxiqr"]
+
+[ext_resource type="Texture2D" uid="uid://c8m3egxywgcod" path="res://assets/Achievement and Badges/achie-and-badge_background.png" id="1_hnbi7"]
+[ext_resource type="Texture2D" uid="uid://dd0o64cqyb4el" path="res://assets/Achievement and Badges/background.png" id="2_ppv27"]
+[ext_resource type="Texture2D" uid="uid://dvxuoaligaale" path="res://assets/Achievement and Badges/achie_dedicated-planter.png" id="3_1gsvm"]
+[ext_resource type="Texture2D" uid="uid://lm4abjmxrcx" path="res://assets/Achievement and Badges/ICONS_for_SILONG__3_-removebg-preview.png" id="4_0jig5"]
+[ext_resource type="Texture2D" uid="uid://b4md4rr037eed" path="res://assets/Achievement and Badges/achie_leaf-merchant.png" id="4_uwfxy"]
+[ext_resource type="Texture2D" uid="uid://dls2ki1km77mk" path="res://assets/Achievement and Badges/achie_leaf-collector.png" id="5_xpa46"]
+[ext_resource type="Texture2D" uid="uid://cbrtrbaj01xck" path="res://assets/Achievement and Badges/achie_first-steps.png" id="6_nmwoy"]
+[ext_resource type="Texture2D" uid="uid://k1u3dvyi1bwi" path="res://assets/Achievement and Badges/achie_forest-protector.png" id="7_u38qn"]
+[ext_resource type="Texture2D" uid="uid://dw70u37q1rk6l" path="res://assets/Achievement and Badges/achie_tree-guardian.png" id="8_uo1mp"]
+[ext_resource type="Texture2D" uid="uid://bew2h21ons7ew" path="res://assets/Achievement and Badges/achie_forest-legend.png" id="9_6gxae"]
+[ext_resource type="Texture2D" uid="uid://bxknqp8indv5i" path="res://assets/Achievement and Badges/achie_big-spender.png" id="10_mekay"]
+[ext_resource type="Texture2D" uid="uid://b0rhcg0ok2180" path="res://assets/Achievement and Badges/achie_ad-supporter.png" id="11_0jig5"]
+[ext_resource type="Texture2D" uid="uid://do72jw6guibpc" path="res://assets/Achievement and Badges/achie_task-master.png" id="12_38qax"]
+[ext_resource type="Texture2D" uid="uid://cistpljfpmd6w" path="res://assets/Achievement and Badges/badge_seedling.png" id="13_4g8i6"]
+[ext_resource type="Texture2D" uid="uid://bnqvhl1cken0s" path="res://assets/Achievement and Badges/badge-tree-guardian_icon.png" id="14_d7b3k"]
+[ext_resource type="Texture2D" uid="uid://sykm3hw7ryco" path="res://assets/Achievement and Badges/badge_nature-lover.png" id="15_fkgxh"]
+[ext_resource type="Texture2D" uid="uid://b1s4myvc7guwy" path="res://assets/Achievement and Badges/achie_task-warrior.png" id="16_kjtfw"]
+[ext_resource type="Texture2D" uid="uid://ccnwc84ikvf3e" path="res://assets/Achievement and Badges/badge_achievement-hunter.png" id="17_lm272"]
+[ext_resource type="Texture2D" uid="uid://4yyn4fn86nxg" path="res://assets/Achievement and Badges/badge_forest-protector.png" id="18_cia0k"]
+[ext_resource type="Texture2D" uid="uid://cx3yfqmhxmvi1" path="res://assets/Achievement and Badges/environmental-hero_icon.png" id="19_2w8og"]
+[ext_resource type="Texture2D" uid="uid://cjiq672yubmny" path="res://SeedShop/Seed Shop assets/LeafCoin.png" id="21_38qax"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jig5"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38qax"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4g8i6"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
+bg_color = Color(0.5921569, 0.40392157, 0.2509804, 0.53333336)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.68235296, 0.52156866, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tvvhu"]
+bg_color = Color(0.5921569, 0.40392157, 0.2509804, 0.53333336)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.68235296, 0.52156866, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gxtw"]
+bg_color = Color(0.5921569, 0.40392157, 0.2509804, 0.53333336)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.68235296, 0.52156866, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vhg5"]
+bg_color = Color(0.5370987, 0.40443814, 0.25030932, 0.93700004)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2dsd"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4ft1"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fvsf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_8ykry"]
+font_names = PackedStringArray("Stencil")
+font_weight = 500
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_sq8v1"]
+font_names = PackedStringArray("Palatino Linotype")
+font_weight = 500
+font_stretch = 150
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hixup"]
+bg_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8u74e"]
+bg_color = Color(0.5176471, 0.22352941, 0.08627451, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="SystemFont" id="SystemFont_sdrft"]
+font_names = PackedStringArray("Sitka Heading")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
+bg_color = Color(0.44297108, 0.32086813, 0.1897483, 0.799)
+
+[sub_resource type="SystemFont" id="SystemFont_m2g58"]
+font_names = PackedStringArray("Microsoft Uighur")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_4kfp2"]
+font_names = PackedStringArray("Sitka Subheading")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="SystemFont" id="SystemFont_4vhg5"]
+font_names = PackedStringArray("Microsoft Uighur")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
+bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="Achievement-Badges" type="Control" unique_id=917323579]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="close-button" type="Button" parent="." unique_id=1306298246]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1150.0
+offset_bottom = 645.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_0jig5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_38qax")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4g8i6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1209195324]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.5
+offset_top = -198.0
+offset_right = 365.5
+offset_bottom = 198.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hnbi7")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TextureRect" unique_id=309712122]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.568
+anchor_right = 0.5
+anchor_bottom = 0.568
+offset_left = -348.5
+offset_top = -150.42801
+offset_right = 348.5
+offset_bottom = 156.07199
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/ScrollContainer" unique_id=552411450]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="first-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1243898953]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="dedicated-planter_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/first-line" unique_id=1072045801]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("3_1gsvm")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/first-line/dedicated-planter_button" unique_id=493210783]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.94900006
+anchor_top = 0.066
+anchor_right = 0.94900006
+anchor_bottom = 0.066
+offset_left = -16.998245
+offset_top = -16.976
+offset_right = 17.001755
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="leaf-merchant_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/first-line" unique_id=1132738468]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("4_uwfxy")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/first-line/leaf-merchant_button" unique_id=1332813871]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.947
+anchor_top = 0.066
+anchor_right = 0.947
+anchor_bottom = 0.066
+offset_left = -16.942749
+offset_top = -16.976
+offset_right = 17.057251
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="leaf-collector_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/first-line" unique_id=1119720813]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83000004
+anchor_top = 0.5
+anchor_right = 0.83000004
+anchor_bottom = 0.5
+offset_left = -86.76001
+offset_top = -68.0
+offset_right = 86.48999
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("5_xpa46")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/first-line/leaf-collector_button" unique_id=1973270126]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.007553
+offset_top = -16.976
+offset_right = 16.992447
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="second-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1324692786]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="first-steps_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1903434947]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("6_nmwoy")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/first-steps_button" unique_id=1355070762]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -17.976
+offset_right = 16.828506
+offset_bottom = 16.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="forest-protector_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1240180565]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("7_u38qn")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/forest-protector_button" unique_id=1720725018]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.46251
+offset_top = -16.976
+offset_right = 16.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="tree-guardian_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1560146987]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83000004
+anchor_top = 0.5
+anchor_right = 0.83000004
+anchor_bottom = 0.5
+offset_left = -86.76001
+offset_top = -68.0
+offset_right = 86.48999
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("8_uo1mp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/tree-guardian_button" unique_id=562122180]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.007553
+offset_top = -16.976
+offset_right = 16.992447
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="third-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=158126193]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="forest-legend_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/third-line" unique_id=668977674]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("9_6gxae")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/third-line/forest-legend_button" unique_id=1161584082]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -16.976
+offset_right = 16.828506
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="big-spender_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/third-line" unique_id=1286902330]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("10_mekay")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/third-line/big-spender_button" unique_id=1015423823]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -16.46251
+offset_top = -16.976
+offset_right = 17.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="ad-supporter_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/third-line" unique_id=2021237422]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83000004
+anchor_top = 0.5
+anchor_right = 0.83000004
+anchor_bottom = 0.5
+offset_left = -86.76001
+offset_top = -68.0
+offset_right = 86.48999
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("11_0jig5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/third-line/ad-supporter_button" unique_id=149914386]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.007553
+offset_top = -16.976
+offset_right = 16.992447
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="fourth-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=403359573]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="task-master_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line" unique_id=1607721007]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("12_38qax")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line/task-master_button" unique_id=427439939]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -16.976
+offset_right = 16.828506
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="seedling_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line" unique_id=1625748918]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("13_4g8i6")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line/seedling_button" unique_id=1806988837]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.46251
+offset_top = -16.976
+offset_right = 16.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="tree-guardian_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line" unique_id=2101451190]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83000004
+anchor_top = 0.5
+anchor_right = 0.83000004
+anchor_bottom = 0.5
+offset_left = -86.76001
+offset_top = -68.0
+offset_right = 86.48999
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("14_d7b3k")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line/tree-guardian_button" unique_id=1886775135]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -16.007553
+offset_top = -16.976
+offset_right = 17.992447
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="fifth-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1721103724]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="nature-lover_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line" unique_id=802765867]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("15_fkgxh")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line/nature-lover_button" unique_id=209602924]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -16.976
+offset_right = 16.828506
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="task-warrior_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line" unique_id=1827393298]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("16_kjtfw")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line/task-warrior_button" unique_id=689634051]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.46251
+offset_top = -16.976
+offset_right = 16.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="achievement-hunter_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line" unique_id=1315445798]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83000004
+anchor_top = 0.5
+anchor_right = 0.83000004
+anchor_bottom = 0.5
+offset_left = -86.76001
+offset_top = -68.0
+offset_right = 86.48999
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("17_lm272")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line/achievement-hunter_button" unique_id=1280123582]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -16.007553
+offset_top = -16.976
+offset_right = 17.992447
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="sixth-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=29158782]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="forest-protector_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line" unique_id=301129871]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("18_cia0k")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line/forest-protector_button" unique_id=2011982040]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -16.976
+offset_right = 16.828506
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="environmental-hero_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line" unique_id=2124234005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("19_2w8og")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line/environmental-hero_button" unique_id=666904451]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -16.46251
+offset_top = -16.976
+offset_right = 17.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="AchievementDetailsPopup" type="Control" parent="." unique_id=688492055]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PopupBackground" type="Panel" parent="AchievementDetailsPopup" unique_id=354606426]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 14.450001
+anchor_top = 8.225
+anchor_right = 14.450001
+anchor_bottom = 8.225
+offset_left = -188.0
+offset_top = -90.0
+offset_right = 188.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4vhg5")
+
+[node name="close-button" type="Button" parent="AchievementDetailsPopup" unique_id=96007999]
+layout_mode = 0
+offset_left = 723.0
+offset_top = 244.0
+offset_right = 761.0
+offset_bottom = 275.0
+theme_override_colors/font_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
+theme_override_colors/font_pressed_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
+theme_override_colors/font_hover_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
+theme_override_colors/font_outline_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
+theme_override_constants/outline_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_c2dsd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w4ft1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fvsf")
+text = "X"
+
+[node name="AchievementBadgesIcon" type="TextureRect" parent="AchievementDetailsPopup" unique_id=1477057997]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 248.0
+offset_right = 529.0
+offset_bottom = 385.0
+texture = ExtResource("19_2w8og")
+expand_mode = 1
+
+[node name="AchievementBadgeName" type="Label" parent="AchievementDetailsPopup" unique_id=1098115659]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 270.0
+offset_right = 754.0
+offset_bottom = 308.0
+theme_override_fonts/font = SubResource("SystemFont_8ykry")
+theme_override_font_sizes/font_size = 20
+text = "Environmental Hero"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="AchievementDetailsPopup" unique_id=1784589362]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 318.0
+offset_right = 756.0
+offset_bottom = 341.0
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 15
+text = "Sponsor your very first sapling."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="AchievementDetailsPopup" unique_id=1285710410]
+layout_mode = 1
+offset_left = 404.0
+offset_top = 386.0
+offset_right = 755.0
+offset_bottom = 394.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hixup")
+
+[node name="Progress" type="Panel" parent="AchievementDetailsPopup" unique_id=2084863430]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 386.0
+offset_right = 414.0
+offset_bottom = 394.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8u74e")
+
+[node name="Reward" type="Label" parent="AchievementDetailsPopup" unique_id=651428800]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 363.0
+offset_right = 755.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.827451, 0.9607843, 0.78431374, 1)
+theme_override_fonts/font = SubResource("SystemFont_sdrft")
+theme_override_font_sizes/font_size = 15
+text = "+ 300 coins"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="AchievementDetailsPopup" unique_id=320062454]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 394.0
+offset_right = 515.0
+offset_bottom = 416.0
+theme_override_font_sizes/font_size = 12
+text = "Sapling Sponsored"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reward" type="Panel" parent="." unique_id=1728011874]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = 204.0
+offset_right = 1155.0
+offset_bottom = 442.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ykry")
+
+[node name="Label" type="Label" parent="Reward" unique_id=1900719175]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.16800001
+anchor_right = 0.5
+anchor_bottom = 0.16800001
+offset_left = -83.0
+offset_top = -17.484001
+offset_right = 83.0
+offset_bottom = 17.515999
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_m2g58")
+theme_override_font_sizes/font_size = 45
+text = "Claim Reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="coin_icon" type="TextureRect" parent="Reward" unique_id=856283014]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -40.0
+offset_right = 41.5
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_38qax")
+expand_mode = 1
+
+[node name="coins(reusable)" type="Label" parent="Reward" unique_id=159479607]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.836
+anchor_right = 0.5
+anchor_bottom = 0.836
+offset_left = -114.0
+offset_top = -26.968002
+offset_right = 114.0
+offset_bottom = 27.031998
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.99215686, 0.81960785, 0.11372549, 1)
+theme_override_colors/font_outline_color = Color(0.99215686, 0.81960785, 0.11372549, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_4kfp2")
+theme_override_font_sizes/font_size = 25
+text = "+ 50 coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="claim-button(reusable)" type="Button" parent="Reward" unique_id=493998365]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.5
+offset_top = 11.0
+offset_right = 75.5
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_4vhg5")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_sq8v1")
+text = "CLAIM"
