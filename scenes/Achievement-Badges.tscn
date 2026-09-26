@@ -133,6 +133,47 @@ corner_radius_top_right = 9
 corner_radius_bottom_right = 9
 corner_radius_bottom_left = 9
 
+[sub_resource type="SystemFont" id="SystemFont_uhqr5"]
+font_names = PackedStringArray("Microsoft Uighur")
+font_weight = 999
+font_stretch = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6ri4"]
+bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2svt4"]
+bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nr7d"]
+bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
 [node name="Achievement-Badges" type="Control" unique_id=917323579]
 layout_mode = 3
 anchors_preset = 15
@@ -923,7 +964,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Reward" type="Panel" parent="." unique_id=1728011874]
-visible = false
 layout_mode = 0
 offset_left = -2.0
 offset_top = 204.0
@@ -1010,3 +1050,21 @@ theme_override_fonts/font = SubResource("SystemFont_4vhg5")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_sq8v1")
 text = "CLAIM"
+
+[node name="claim-all_button" type="Button" parent="." unique_id=1871782157]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 453.0
+offset_right = 652.0
+offset_bottom = 496.0
+theme_override_colors/font_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9529412, 0.60784316, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_uhqr5")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6ri4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2svt4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7nr7d")
+text = "Claim All"
