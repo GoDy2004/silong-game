@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fjctjvnxitnb"
-path="res://.godot/imported/menu_image.png-8eff7ccaa1bf813749b37c2f7772d147.ctex"
+uid="uid://du60huu01eou6"
+path="res://.godot/imported/ic_default_notification.png-01a120b7010de9b1278ccb9c38e04b94.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu_image.png"
-dest_files=["res://.godot/imported/menu_image.png-8eff7ccaa1bf813749b37c2f7772d147.ctex"]
+source_file="res://assets/NotificationSchedulerPlugin/android/drawable-xhdpi/ic_default_notification.png"
+dest_files=["res://.godot/imported/ic_default_notification.png-01a120b7010de9b1278ccb9c38e04b94.ctex"]
 
 [params]
 

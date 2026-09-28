@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceqxvslbexhgh"
-path="res://.godot/imported/Inventory_Image.png-c73c93a586c4556a0e088a2cdf025e32.ctex"
+uid="uid://by0s7ikrkslm8"
+path="res://.godot/imported/icon.png-838f73c17a0e540d021697cea4772ebd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Inventory_Image.png"
-dest_files=["res://.godot/imported/Inventory_Image.png-c73c93a586c4556a0e088a2cdf025e32.ctex"]
+source_file="res://addons/NotificationSchedulerPlugin/icon.png"
+dest_files=["res://.godot/imported/icon.png-838f73c17a0e540d021697cea4772ebd.ctex"]
 
 [params]
 

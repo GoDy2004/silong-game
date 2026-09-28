@@ -24,7 +24,7 @@ extends Node
 # goes through the hotspot. If you turn the hotspot off and test on the
 # desktop, switch this back to 127.0.0.1.
 # ------------------------------------------------------------
-const SERVER_ROOT := "http://127.0.0.1:5000"
+const SERVER_ROOT := "http://192.168.137.1:5000"
 const BASE_URL := SERVER_ROOT + "/api/game"
 const PACKAGES_URL := SERVER_ROOT + "/api/packages"
 

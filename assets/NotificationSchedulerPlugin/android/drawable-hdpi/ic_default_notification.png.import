@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx4gxd1dy5gn5"
-path="res://.godot/imported/SILONG_ICON.jpg-6fbfa6aa96a8481793427cac33b529e0.ctex"
+uid="uid://ojajt1qilcqg"
+path="res://.godot/imported/ic_default_notification.png-691e1aeda1f598c5e1776158988772b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/SILONG_ICON.jpg"
-dest_files=["res://.godot/imported/SILONG_ICON.jpg-6fbfa6aa96a8481793427cac33b529e0.ctex"]
+source_file="res://assets/NotificationSchedulerPlugin/android/drawable-hdpi/ic_default_notification.png"
+dest_files=["res://.godot/imported/ic_default_notification.png-691e1aeda1f598c5e1776158988772b3.ctex"]
 
 [params]
 

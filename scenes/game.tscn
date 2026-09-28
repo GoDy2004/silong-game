@@ -18,18 +18,18 @@
 [ext_resource type="Texture2D" uid="uid://bckq7c7rtavvb" path="res://assets/icons/water.png" id="15_ca42v"]
 [ext_resource type="Texture2D" uid="uid://csvqt3dlpicly" path="res://assets/icons/sapling.png" id="16_rysoc"]
 [ext_resource type="PackedScene" uid="uid://dk73aqa1lhrtv" path="res://scenes/npc.tscn" id="16_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/icons/Inventory_Image.png" id="17_264po"]
 [ext_resource type="Texture2D" uid="uid://dht842k33vcfs" path="res://assets/sell_seed.png" id="17_gxtfn"]
-[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="18_1kice"]
 [ext_resource type="Texture2D" uid="uid://cxutjcux6jgak" path="res://assets/sell-seed (button).png" id="18_twgab"]
 [ext_resource type="Texture2D" uid="uid://ib5r7x4rahtn" path="res://assets/icons/BuyCoins.png" id="20_pl11u"]
-[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/icons/weekly_task.png" id="21_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://ceqxvslbexhgh" path="res://assets/icons/Inventory_Image.png" id="22_8ool0"]
 [ext_resource type="Script" uid="uid://bk38ausf7bhqn" path="res://scripts/NotificationUI.gd" id="22_notifui"]
 [ext_resource type="Script" uid="uid://bm8k5rypuw0jt" path="res://scripts/WeeklyTaskPanelTrigger.gd" id="23_bhx41"]
 [ext_resource type="Script" uid="uid://b1hhqgu6jxijh" path="res://scripts/ShopPanelTrigger.gd" id="23_shoptrigger"]
+[ext_resource type="Texture2D" uid="uid://6uh4r5rkec1f" path="res://assets/icons/weekly_task.png" id="25_8ool0"]
 [ext_resource type="FontFile" uid="uid://cuekbmikfw8d3" path="res://assets/fonts/PixelifySans-Bold.ttf" id="26_nepv3"]
 [ext_resource type="PackedScene" uid="uid://bv6qr8y1g7ec8" path="res://scenes/WeeklyTaskUI.tscn" id="26_qnb83"]
 [ext_resource type="Script" uid="uid://bc5ve1x7p3qb6" path="res://scripts/Adbuttontrigger.gd" id="27_sww3w"]
+[ext_resource type="Texture2D" uid="uid://fjctjvnxitnb" path="res://assets/icons/menu_image.png" id="28_pr1ej"]
 [ext_resource type="Script" uid="uid://clov4vo88tuy" path="res://scripts/ImpactPanel.gd" id="28_suyxu"]
 [ext_resource type="PackedScene" uid="uid://claljvtnggqk6" path="res://Menu/Menu.tscn" id="30_menu"]
 [ext_resource type="PackedScene" uid="uid://cr7hon63kw6gp" path="res://SeedShop/SeedShop.tscn" id="31_seedshop_plants"]
@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://dguveiljheusa" path="res://assets/icons/Shovel.png" id="38_8ool0"]
 [ext_resource type="Script" uid="uid://d07c88ftwrcyp" path="res://scripts/ShovelButton.gd" id="39_8ool0"]
 [ext_resource type="AudioStream" uid="uid://2dngdfnc4uy0" path="res://assets/sfx/Game Background Music.mp3" id="41_8ool0"]
+[ext_resource type="Script" uid="uid://blm8uqkssryha" path="res://scripts/TreeReminder.gd" id="42_pr1ej"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")
@@ -1062,7 +1063,7 @@ offset_left = 19.0
 offset_top = 14.0
 offset_right = 108.0
 offset_bottom = 103.0
-texture = ExtResource("17_264po")
+texture = ExtResource("22_8ool0")
 expand_mode = 2
 
 [node name="SeedLabel" type="Label" parent="CanvasLayer/InventoryPanel" unique_id=1595843025]
@@ -1137,7 +1138,7 @@ layout_mode = 0
 offset_top = -1.0
 offset_right = 455.0
 offset_bottom = 60.0
-texture = ExtResource("21_bt5mj")
+texture = ExtResource("25_8ool0")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="CanvasLayer/WeeklyTask_Panel" unique_id=1332609684]
@@ -1182,7 +1183,7 @@ offset_top = 9.0
 offset_right = 52.0
 offset_bottom = 51.0
 mouse_filter = 2
-texture = ExtResource("18_1kice")
+texture = ExtResource("28_pr1ej")
 expand_mode = 1
 
 [node name="NotificationUI" type="Control" parent="CanvasLayer" unique_id=1460840689]
@@ -1426,6 +1427,11 @@ position = Vector2(1752, 386)
 stream = ExtResource("41_8ool0")
 autoplay = true
 parameters/looping = true
+
+[node name="TreeReminder" type="Node" parent="." unique_id=915857267]
+script = ExtResource("42_pr1ej")
+demo_mode = true
+small_icon_name = "   ic_silong_notification"
 
 [connection signal="pressed" from="CanvasLayer/HoePanel/HoeButton" to="Player" method="_on_hoe_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/WaterPanel/WaterButton" to="Player" method="_on_water_button_pressed"]

@@ -190,6 +190,7 @@ msdf_pixel_range = 12
 
 [sub_resource type="SystemFont" id="SystemFont_f5yqf"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_5m8sp"]
 font_names = PackedStringArray("Sans-Serif")

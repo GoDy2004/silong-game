@@ -1,9 +1,28 @@
 # Godot 4+ specific ignores
 .godot/
-/android/
 
-# Build artifacts (don't version control build output — keep source only)
+# Android build template — ignore everything except the manifest we hand-edited
+# (it holds POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM and xmlns:tools)
+/android/*
+!/android/build/
+/android/build/*
+!/android/build/AndroidManifest.xml
+
+# Exported builds
+*.apk
+*.aab
+*.idsig
 /SAMPLE APK/
+
+# Secrets — never commit
+.env
+*.env
+
+# Dependencies
+node_modules/
+
+# May contain your keystore password
+export_presets.cfg
 
 # Godot temp/backup files
 *.tmp
