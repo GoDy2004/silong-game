@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dw2vhta4jxiqr"]
 
+[ext_resource type="Script" uid="uid://1gfs3uhovh0o" path="res://scripts/Achievementsbadges.gd" id="1_38qax"]
 [ext_resource type="Texture2D" uid="uid://c8m3egxywgcod" path="res://assets/Achievement and Badges/achie-and-badge_background.png" id="1_hnbi7"]
 [ext_resource type="Texture2D" uid="uid://dd0o64cqyb4el" path="res://assets/Achievement and Badges/background.png" id="2_ppv27"]
 [ext_resource type="Texture2D" uid="uid://dvxuoaligaale" path="res://assets/Achievement and Badges/achie_dedicated-planter.png" id="3_1gsvm"]
@@ -80,11 +81,13 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 font_names = PackedStringArray("Stencil")
 font_weight = 500
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_sq8v1"]
 font_names = PackedStringArray("Palatino Linotype")
 font_weight = 500
 font_stretch = 150
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hixup"]
 bg_color = Color(0.9098039, 0.6745098, 0.4627451, 1)
@@ -102,6 +105,7 @@ corner_radius_bottom_left = 25
 
 [sub_resource type="SystemFont" id="SystemFont_sdrft"]
 font_names = PackedStringArray("Sitka Heading")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
 bg_color = Color(0.44297108, 0.32086813, 0.1897483, 0.799)
@@ -110,16 +114,19 @@ bg_color = Color(0.44297108, 0.32086813, 0.1897483, 0.799)
 font_names = PackedStringArray("Microsoft Uighur")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_4kfp2"]
 font_names = PackedStringArray("Sitka Subheading")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_4vhg5"]
 font_names = PackedStringArray("Microsoft Uighur")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
 bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
@@ -137,6 +144,7 @@ corner_radius_bottom_left = 9
 font_names = PackedStringArray("Microsoft Uighur")
 font_weight = 999
 font_stretch = 200
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6ri4"]
 bg_color = Color(0.4392157, 0.32156864, 0.23921569, 1)
@@ -181,6 +189,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_38qax")
 
 [node name="close-button" type="Button" parent="." unique_id=1306298246]
 layout_mode = 0
@@ -378,7 +387,7 @@ offset_bottom = 16.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
 
-[node name="forest-protector_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1240180565]
+[node name="forest-guard_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1240180565]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -398,7 +407,7 @@ icon = ExtResource("7_u38qn")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/forest-protector_button" unique_id=1720725018]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/forest-guard_button" unique_id=1720725018]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -413,7 +422,7 @@ offset_bottom = 17.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
 
-[node name="tree-guardian_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1560146987]
+[node name="sapling-keeper_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/second-line" unique_id=1560146987]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.83000004
@@ -433,7 +442,7 @@ icon = ExtResource("8_uo1mp")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/tree-guardian_button" unique_id=562122180]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/second-line/sapling-keeper_button" unique_id=562122180]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -633,7 +642,7 @@ offset_bottom = 17.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
 
-[node name="tree-guardian_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line" unique_id=2101451190]
+[node name="leaf-legend_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line" unique_id=2101451190]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.83000004
@@ -653,7 +662,7 @@ icon = ExtResource("14_d7b3k")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line/tree-guardian_button" unique_id=1886775135]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fourth-line/leaf-legend_button" unique_id=1886775135]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -673,7 +682,7 @@ self_modulate = Color(0, 0, 0, 0.3372549)
 layout_mode = 2
 texture = ExtResource("2_ppv27")
 
-[node name="nature-lover_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line" unique_id=802765867]
+[node name="tree-guardian_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line" unique_id=802765867]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.16600001
@@ -693,7 +702,7 @@ icon = ExtResource("15_fkgxh")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line/nature-lover_button" unique_id=209602924]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/fifth-line/tree-guardian_button" unique_id=209602924]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -818,7 +827,7 @@ offset_bottom = 17.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
 
-[node name="environmental-hero_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line" unique_id=2124234005]
+[node name="environmental-champion_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line" unique_id=2124234005]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -838,7 +847,82 @@ icon = ExtResource("19_2w8og")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line/environmental-hero_button" unique_id=666904451]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line/environmental-champion_button" unique_id=666904451]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -16.46251
+offset_top = -16.976
+offset_right = 17.53749
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="seventh-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1249258725]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
+
+[node name="completionist_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line" unique_id=1963301777]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.5
+anchor_right = 0.16600001
+anchor_bottom = 0.5
+offset_left = -86.452
+offset_top = -68.0
+offset_right = 86.798
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("18_cia0k")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line/completionist_button" unique_id=496323153]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95000005
+anchor_top = 0.066
+anchor_right = 0.95000005
+anchor_bottom = 0.066
+offset_left = -17.171494
+offset_top = -16.976
+offset_right = 16.828506
+offset_bottom = 17.024
+texture = ExtResource("4_0jig5")
+expand_mode = 1
+
+[node name="campus-champion_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line" unique_id=434055645]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.625
+offset_top = -68.0
+offset_right = 86.625
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
+icon = ExtResource("19_2w8og")
+icon_alignment = 1
+expand_icon = true
+
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line/campus-champion_button" unique_id=138271202]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -854,7 +938,6 @@ texture = ExtResource("4_0jig5")
 expand_mode = 1
 
 [node name="AchievementDetailsPopup" type="Control" parent="." unique_id=688492055]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -964,6 +1047,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Reward" type="Panel" parent="." unique_id=1728011874]
+visible = false
 layout_mode = 0
 offset_left = -2.0
 offset_top = 204.0
@@ -1035,10 +1119,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -76.5
-offset_top = 11.0
-offset_right = 75.5
-offset_bottom = 55.0
+offset_left = -75.5
+offset_top = 14.0
+offset_right = 76.5
+offset_bottom = 58.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.9529412, 0.60784316, 0, 1)
@@ -1052,6 +1136,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sq8v1")
 text = "CLAIM"
 
 [node name="claim-all_button" type="Button" parent="." unique_id=1871782157]
+visible = false
 layout_mode = 0
 offset_left = 500.0
 offset_top = 453.0

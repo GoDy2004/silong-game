@@ -80,8 +80,15 @@ var selected_seed : String = "narra_seed"
 
 var leaves_collected_by_type : Dictionary = {}
 
-# Fallback only — real value always comes from seed_prices once loaded.
-const LEAF_VALUE : int = 5
+# Fallback only — real value always comes from seed_prices once loaded,
+# and the actual coins are credited server-side from seed_types.
+#
+# Set to the LOWEST leaf value in the game (1, narra) on purpose. This
+# number is only ever used when the price list failed to load, and in
+# that case the sack preview should under-promise rather than over: a
+# player who is shown 5 coins a leaf and credited 1 will think they were
+# robbed. Was 5, which is now 5x the real narra value.
+const LEAF_VALUE : int = 1
 
 # ----- Farm plots -----
 # The ONLY tiles where a player may till and plant. A fixed farm keeps the
@@ -699,7 +706,7 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 				bool(info.get("watered", false)),
 				float(info.get("watered_at", 0.0)),
 				seed_key,
-				int(info.get("leaf_value", 5)),
+				int(info.get("leaf_value", 1)),
 				int(info.get("fruits_remaining", -1))
 			)
 		else:
@@ -709,7 +716,7 @@ func _restore_planted_trees(saved: Dictionary) -> void:
 				bool(info.get("watered", false)),
 				float(info.get("watered_at", 0.0)),
 				seed_key,
-				int(info.get("leaf_value", 5))
+				int(info.get("leaf_value", 1))
 			)
 
 		planted_trees[tile] = {"node": tree, "stage": int(info.get("stage", 0))}

@@ -24,10 +24,42 @@ const LEAF_SCENES := {
 	"tropical_almond_seed": preload("res://scenes/tropicalAlmondLeaf.tscn"),
 }
 
-const GROWTH_SECONDS : float = 8.0
-const LEAF_INTERVAL : float = 3.0
+# ---- ECONOMY TUNING -----------------------------------------------
+# These three numbers decide how fast a player earns, and therefore how
+# long a real sapling takes to fund. Changing them changes the whole
+# game's pace, so the reasoning is written down here.
+#
+#   A watered tree produces  WATER_DECAY_SECONDS / LEAF_INTERVAL  leaves
+#   before it dries out:  300 / 10 = 30 leaves per watering.
+#
+# WHY 10 SECONDS AND NOT LESS
+#
+# What a player earns per minute has to stay put — it is what decides how
+# long a real PHP 25 sapling takes to fund. So doubling the drop rate
+# means halving what a leaf is worth, and leaf_value is an integer number
+# of coins in seed_types:
+#
+#     narra earns 6 coins/min.  At 1 coin a leaf that is 6 leaves/min,
+#     which is one leaf every 10 seconds. There is no way to go faster
+#     without either paying out more per minute or paying fractions of a
+#     coin per leaf.
+#
+# So 10s is the floor, not a preference. Going to 5s would double every
+# player's earnings and halve the time to a sapling, which is a funding
+# decision rather than a feel one — see WEEK3_LEAF_RATE.md.
+#
+# (The original 3s / 60s gave 20 leaves in a single minute, which was
+# more than a player could physically walk around and collect. The limit
+# then was running speed, which is invisible and frustrating.)
+#
+# Seconds per growth stage. Five stages = 100 seconds to maturity.
+const GROWTH_SECONDS : float = 20.0
+## Seconds between leaves on a grown, watered tree.
+## Paired with leaf_value in seed_types — halving one means doubling the
+## other, or the economy moves. See the note above.
+const LEAF_INTERVAL : float = 10.0
 ## Seconds a fully grown tree keeps dropping leaves before it dries out.
-const WATER_DECAY_SECONDS : float = 60.0
+const WATER_DECAY_SECONDS : float = 300.0
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 
@@ -45,7 +77,7 @@ var is_watered : bool = false
 var watered_at : float = 0.0   # Unix timestamp of growth-phase watering
 
 var seed_type : String = "starter_seed"
-var leaf_value : int = 5
+var leaf_value : int = 1   # overwritten from seed_types; lowest value as a safe default
 
 
 func _ready() -> void:
@@ -115,7 +147,7 @@ func set_stage(
 	watered: bool,
 	watered_at_value: float = 0.0,
 	seed_type_value: String = "starter_seed",
-	leaf_value_value: int = 5
+	leaf_value_value: int = 1
 ) -> void:
 	current_stage = clampi(stage, 0, max_stage - 1)
 	is_fully_grown = fully_grown

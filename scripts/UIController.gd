@@ -30,6 +30,7 @@ func _ready() -> void:
 	# pending). Wired to a stub for now so tapping them doesn't silently
 	# do nothing with no feedback.
 	menu.get_node("MenuPanel/leaderboardButton").pressed.connect(_on_leaderboard_button_pressed)
+	menu.get_node("MenuPanel/achie-and-badges_button").pressed.connect(_on_achievements_button_pressed)
 	menu.get_node("MenuPanel/settingButton").pressed.connect(_stub.bind("Settings"))
 	menu.get_node("MenuPanel/pogButton").pressed.connect(_stub.bind("POG"))
 
@@ -94,6 +95,32 @@ func _on_leaderboard_button_pressed() -> void:
 	print("Leaderboard visible: ", _leaderboard.visible, " parent: ", _leaderboard.get_parent().name)
 	
 	
+# ---------------- Achievements and Badges ----------------
+
+const ACHIEVEMENTS_SCENE := "res://scenes/Achievement-Badges.tscn"
+var _achievements: Control = null
+
+func _on_achievements_button_pressed() -> void:
+	if _achievements == null or not is_instance_valid(_achievements):
+		# Use an instance already placed in the scene, if there is one.
+		_achievements = find_child("Achievement-Badges", true, false) as Control
+		if _achievements == null:
+			_achievements = get_tree().current_scene.find_child("Achievement-Badges", true, false) as Control
+
+	if _achievements == null:
+		var scene := load(ACHIEVEMENTS_SCENE)
+		if scene == null:
+			push_error("Could not load %s" % ACHIEVEMENTS_SCENE)
+			return
+		_achievements = scene.instantiate()
+		# Same reason as the leaderboard: a Control parented under the
+		# Node2D scene root renders in world space and lands off-screen.
+		add_child(_achievements)
+
+	_close_menu()
+	_achievements.toggle_panel()
+
+
 # ---------------- Seed Shop ----------------
 
 func open_seed_shop() -> void:

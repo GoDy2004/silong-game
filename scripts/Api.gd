@@ -24,7 +24,7 @@ extends Node
 # goes through the hotspot. If you turn the hotspot off and test on the
 # desktop, switch this back to 127.0.0.1.
 # ------------------------------------------------------------
-const SERVER_ROOT := "http://192.168.137.1:5000"
+const SERVER_ROOT := "http://127.0.0.1:5000"
 const BASE_URL := SERVER_ROOT + "/api/game"
 const PACKAGES_URL := SERVER_ROOT + "/api/packages"
 
@@ -164,6 +164,23 @@ func buy_seed(seed_type_key: String) -> Dictionary:
 
 func water_tree_event() -> Dictionary:
 	return await _request("/water-tree", HTTPClient.METHOD_POST)
+
+# ---------------- Achievements and badges ----------------
+
+## The merged collection for the signed-in player: every achievement and
+## badge, with per-item progress and whether its reward is still unclaimed.
+## Returns { ok, items: [ { id, name, description, reward_coins,
+##           target_value, current_value, is_unlocked, is_claimed,
+##           can_claim }, ... ] }
+func get_achievements() -> Dictionary:
+	return await _request("/achievements", HTTPClient.METHOD_GET)
+
+## Pays out one unlocked item's coin reward. The server does this inside a
+## transaction and refuses a second claim, so tapping CLAIM twice or losing
+## the reply and retrying can never double-pay.
+## Returns { ok, coins_awarded, coin_balance }
+func claim_achievement(achievement_id: int) -> Dictionary:
+	return await _request("/achievements/%d/claim" % achievement_id, HTTPClient.METHOD_POST)
 
 # ---------------- GCash coin purchases ----------------
 

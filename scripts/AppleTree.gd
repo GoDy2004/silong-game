@@ -25,11 +25,24 @@ const RIPE_STAGE  : int = MAX_STAGE - 1   # 4 — fully grown, bearing fruit
 const RESET_STAGE : int = MAX_STAGE - 2   # 3 — harvested, needs watering
 
 ## How many apples one watering produces before the tree resets to stage_3.
-const FRUITS_PER_HARVEST : int = 5
+# ---- ECONOMY TUNING -----------------------------------------------
+# Kept in step with Tree.gd so fruit trees and leaf trees run on the
+# same five-minute watering rhythm:
+#   FRUITS_PER_HARVEST * FRUIT_INTERVAL = 30 * 10 = 300 seconds.
+# At leaf_value 3 that is 90 coins per harvest, against 30 for narra and
+# 60 for tropical almond — the tier spread the seed prices assume.
+#
+# Both numbers moved together with Tree.gd's LEAF_INTERVAL (20s -> 10s).
+# FRUITS_PER_HARVEST had to double as well, or the harvest would have
+# finished in 150 seconds instead of 300 and the apple tree would pay out
+# twice as fast as every other tree. That is the trap in this file: the
+# leaf trees stop on a timer, but this one stops on a COUNT, so changing
+# the interval alone silently changes the apple tree's earnings.
+const FRUITS_PER_HARVEST : int = 30
 ## Seconds from watering to reaching the next stage.
-const GROWTH_SECONDS : float = 8.0
+const GROWTH_SECONDS : float = 20.0
 ## Seconds between apples while the player is nearby.
-const FRUIT_INTERVAL : float = 3.0
+const FRUIT_INTERVAL : float = 10.0
 ## How close the player must stand for the tree to release an apple (pixels).
 const PLAYER_RANGE : float = 120.0
 
@@ -42,7 +55,7 @@ var watered_at      : float = 0.0
 var fruits_remaining : int = 0
 
 var seed_type  : String = "apple_seed"
-var leaf_value : int = 5
+var leaf_value : int = 1   # overwritten from seed_types; lowest value as a safe default
 
 var fruit_timer  : Timer
 var growth_timer : Timer
@@ -227,7 +240,7 @@ func set_stage(
 	watered: bool,
 	watered_at_value: float = 0.0,
 	seed_type_value: String = "apple_seed",
-	leaf_value_value: int = 5,
+	leaf_value_value: int = 1,
 	fruits_left: int = -1
 ) -> void:
 	current_stage = clampi(stage, 0, RIPE_STAGE)
