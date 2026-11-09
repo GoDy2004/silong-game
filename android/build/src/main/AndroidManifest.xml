@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SILONG — android/build/src/main/AndroidManifest.xml
+
+  This is the stock Godot 4 template manifest with SILONG's additions put
+  back. Everything that was already there is byte-for-byte unchanged; the
+  only new lines are the <uses-permission> block, usesCleartextTraffic,
+  and the commented AdMob block at the bottom of <application>.
+
+  Godot regenerates this file whenever you run
+  Project -> Install Android Build Template, which is how the previous
+  customisations were lost. After dropping this in, track it:
+
+      git add -f android/build/src/main/AndroidManifest.xml
+
+  NOT RESTORED: the old file also carried a tools:remove attribute that
+  stopped the Honor device killing the notification receiver's process.
+  I do not have the original and will not invent it — a wrong
+  tools:remove silently strips something you need.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:versionCode="1"
+    android:versionName="1.0"
+    android:installLocation="auto" >
+
+    <!-- Talking to the SILONG backend, and to the ad network. Godot also
+         adds INTERNET from the export preset's permission list; declaring
+         it here as well is harmless and makes the requirement explicit. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Tree-watering reminders. POST_NOTIFICATIONS is required from
+         Android 13; the alarm permissions are what let a reminder fire at
+         a set time, and RECEIVE_BOOT_COMPLETED re-registers them after a
+         reboot so reminders survive the phone restarting. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- USE_EXACT_ALARM is deliberately NOT declared.
+
+         It grants exact alarms without asking the user, which is why it
+         is tempting — but stores restrict it to alarm-clock, timer and
+         calendar apps. A tree-watering reminder is not one of those, and
+         declaring it is grounds for a listing to be rejected.
+
+         SCHEDULE_EXACT_ALARM above is the correct permission for this
+         app. On Android 12 and newer the player grants it under
+         Settings > Apps > SILONG > Alarms & reminders. If reminders
+         arrive late rather than not at all, that switch is why.
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    -->
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true" />
+
+    <uses-feature
+        android:glEsVersion="0x00030000"
+        android:required="true" />
+
+    <application
+        android:label="@string/godot_project_name_string"
+        android:allowBackup="false"
+        android:icon="@mipmap/icon"
+        android:appCategory="game"
+        android:isGame="true"
+        android:hasFragileUserData="false"
+        android:requestLegacyExternalStorage="false"
+        android:usesCleartextTraffic="true"
+        tools:ignore="GoogleAppIndexingWarning" >
+        <!-- usesCleartextTraffic: SERVER_ROOT in Api.gd is a plain http://
+             address while the backend runs on your PC, and Android 9 and
+             newer block cleartext by default. Without this every API call
+             fails on the device - login, saving, ad eligibility - which
+             looks like many unrelated bugs at once.
+             Once the backend is on Railway over HTTPS, delete this line. -->
+
+        <profileable
+            android:shell="true"
+            android:enabled="true"
+            tools:targetApi="29" />
+
+        <activity
+            android:name=".GodotApp"
+            android:theme="@style/GodotAppSplashTheme"
+            android:launchMode="singleInstancePerTask"
+            android:excludeFromRecents="false"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="layoutDirection|locale|orientation|keyboardHidden|screenSize|smallestScreenSize|density|keyboard|navigation|screenLayout|uiMode"
+            android:resizeableActivity="false"
+            tools:ignore="UnusedAttribute" />
+        <activity-alias
+            android:name=".GodotAppLauncher"
+            android:targetActivity=".GodotApp"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- ==========================================================
+             ADMOB APP ID — LEAVE THIS COMMENTED OUT FOR NOW.
+
+             The AdMob plugin is supposed to inject this itself, reading
+             Project -> Project Settings -> Admob -> App Id. Check that
+             setting holds ca-app-pub-4486510316829223~2112327829 first.
+
+             If the plugin injects it AND you also declare it here, the
+             Gradle manifest merger fails with "has already been defined",
+             so adding it by hand can replace one broken build with
+             another.
+
+             Only uncomment this if the MERGED manifest turns out to be
+             missing it (see ANDROID_MANIFEST_RECOVERY.md for how to find
+             the merged file). If uncommenting then causes a duplicate
+             error, add  tools:replace="android:value"  to the tag.
+             ========================================================== -->
+        <!--
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-4486510316829223~2112327829" />
+        -->
+
+    </application>
+
+</manifest>

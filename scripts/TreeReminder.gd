@@ -86,7 +86,7 @@ func _ready() -> void:
 		_scheduler.call("initialize")
 
 	_create_channel()
-	_ask_permission()
+	await _ask_permission()
 	_ready_to_use = true
 
 	# The player is in the game right now, so clear anything pending.
@@ -116,6 +116,12 @@ func _exit_tree() -> void:
 
 func _schedule_all() -> void:
 	if not _ready_to_use or _scheduled:
+		return
+	# Scheduling into a denied permission is not harmful, but it makes the
+	# game believe it is reminding people when it is not - and that would
+	# quietly overstate the feature in the evaluation.
+	if permission_state == "denied":
+		_say("skipping reminders - notifications are turned off")
 		return
 	_scheduled = true
 
@@ -195,15 +201,70 @@ func _create_channel() -> void:
 	_scheduler.call("create_notification_channel", channel)
 
 
-## Android 13+ needs the player to allow notifications once.
+const POST_NOTIF := "android.permission.POST_NOTIFICATIONS"
+
+
+## Where the notification permission actually stands. Readable from
+## anywhere, so the game can tell the player why reminders are silent
+## instead of guessing.
+##   "unknown"      - not checked yet
+##   "not required" - Android 12 or lower: the permission does not exist
+##   "granted"      - the player allowed notifications
+##   "denied"       - the player refused, or the system never asked
+var permission_state : String = "unknown"
+
+
+## True when the permission is in place, or not needed on this Android.
+func has_permission() -> bool:
+	# The plugin knows the Android version and answers "true" on versions
+	# below 13, where POST_NOTIFICATIONS does not exist at all. Prefer it.
+	if _scheduler != null and _scheduler.has_method("has_post_notifications_permission"):
+		return bool(_scheduler.call("has_post_notifications_permission"))
+	# Fall back to Godot's own list, which only ever contains runtime
+	# permissions the player has actually granted.
+	return POST_NOTIF in OS.get_granted_permissions()
+
+
+## Android 13 (API 33) made notifications a runtime permission. On
+## Android 12 and lower there is NO such permission and notifications are
+## allowed by default, which is why a clean install can show no prompt at
+## all and still deliver reminders. That is correct behaviour, not a bug,
+## and the state below records which case this device is in.
+##
+## The previous version fired the request and moved on without ever
+## checking the answer, so a refusal looked identical to a grant and the
+## game went on scheduling reminders Android was silently dropping.
 func _ask_permission() -> void:
-	if not _scheduler.has_method("has_post_notifications_permission"):
+	if OS.get_name() != "Android":
+		permission_state = "not required"
 		return
-	if _scheduler.call("has_post_notifications_permission"):
-		_say("permission granted")
-	else:
-		_say("asking for permission")
+
+	if has_permission():
+		# Either granted, or this Android has no such permission.
+		permission_state = "granted" if POST_NOTIF in OS.get_granted_permissions() \
+			else "not required"
+		_say("notifications allowed (%s)" % permission_state)
+		return
+
+	_say("asking for notification permission")
+	if _scheduler != null and _scheduler.has_method("request_post_notifications_permission"):
 		_scheduler.call("request_post_notifications_permission")
+	else:
+		# Godot's own request works without the plugin and shows the same
+		# system dialog.
+		OS.request_permission(POST_NOTIF)
+
+	# The dialog is answered by the player, so the result is not ready on
+	# the next line. Re-check for a few seconds rather than assuming.
+	for _i in range(20):
+		await get_tree().create_timer(0.5).timeout
+		if has_permission():
+			permission_state = "granted"
+			_say("notification permission granted")
+			return
+
+	permission_state = "denied"
+	_say("notifications are OFF - reminders will not appear")
 
 
 ## Turns whatever is in the Inspector into a bare Android drawable name.

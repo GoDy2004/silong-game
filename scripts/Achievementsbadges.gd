@@ -14,7 +14,7 @@ extends Control
 #   The script walks the rows under
 #       TextureRect/ScrollContainer/VBoxContainer
 #   and picks up every Button whose name ends in "_button".
-#   The name becomes a slug:
+	#   The name becomes a slug:
 #       "dedicated-planter_button"  ->  "dedicated-planter"
 #   and that slug is matched against the item's name from the
 #   server ("Dedicated Planter" -> "dedicated-planter").

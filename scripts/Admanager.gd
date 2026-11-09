@@ -53,13 +53,19 @@ const USE_TEST_ADS := true
 # Google's official demo rewarded unit. Safe to leave in the repo.
 const REWARDED_UNIT_TEST := "ca-app-pub-3940256099942544/5224354917"
 
-# Your own unit, from AdMob -> Ad units. Has a SLASH:
-#   ca-app-pub-1234567890123456/1234567890
-# The App ID has a TILDE and belongs in Project Settings -> Admob -> App
-# Id, not here. Mixing up the two is the commonest AdMob setup mistake,
-# so _unit_id() below checks for it rather than letting you find out from
-# a silent no-fill.
-const REWARDED_UNIT_REAL := ""
+# SILONG's own rewarded unit, from AdMob -> Ad units. Note the SLASH.
+# The matching App ID is ca-app-pub-4486510316829223~2112327829 — note the
+# TILDE — and it belongs in Project Settings -> Admob -> App Id, NOT here.
+# Mixing up the two is the commonest AdMob setup mistake, so _unit_id()
+# below checks for it rather than letting you find out from a silent
+# no-fill. The publisher number is the same in both, which is what you
+# want: an ad unit created under a different AdMob app never fills.
+#
+# THIS IS NOT LIVE YET. USE_TEST_ADS above is still true, so the game
+# still serves Google's demo unit. Filling this in changes nothing today;
+# it just means going live later is the one-line change it should be,
+# once steps 1-3 above are actually done.
+const REWARDED_UNIT_REAL := "ca-app-pub-4486510316829223/7655464391"
 
 const MOCK_AD_SECONDS := 5
 
@@ -81,16 +87,92 @@ var _loading := false
 ## would otherwise show the player the same wrong message.
 var _last_ad_error := ""
 
+## Why the last LOAD failed, kept separately from _last_ad_error. Without
+## this, "the SDK is still warming up" and "AdMob refused the request"
+## both come out as "no ad is ready", and you cannot tell a slow network
+## from a broken setup.
+var _last_load_error := ""
+
 ## Safety net for the wait loop below. If the SDK shows an ad but never
 ## fires a dismiss callback, the loop would otherwise spin forever and
 ## the player could never request another ad.
 const AD_WAIT_TIMEOUT_SECONDS := 180.0
+
+# ---- ON-DEVICE DIAGNOSTICS ---------------------------------------
+#
+# Reading logcat means having the Android SDK's platform-tools on PATH,
+# a cable, and USB debugging on. That is a lot of moving parts to get
+# wrong while you are trying to answer one question: did the AdMob plugin
+# actually make it into this APK?
+#
+# So the answer is shown on the phone instead. In a DEBUG export a small
+# panel sits in the top-left corner with the whole ad state in it. It is
+# gated on OS.is_debug_build(), so a release export never shows it and
+# there is nothing to remember to turn off before you submit.
+#
+# Tap the panel to collapse it to one line; tap again to expand.
+const DEBUG_PANEL := true
+
+# ---- SAFE MODE ---------------------------------------------------
+#
+# When true, the ad manager refuses to call into the AdMob SDK unless it
+# can see the plugin's native singleton registered. A half-installed
+# plugin is the usual reason an exported APK dies on launch with "app
+# keeps stopping": MobileAds.initialize() throws on the Java side before
+# the first frame is drawn, and the whole game goes down with it. Falling
+# back to the mock overlay keeps SILONG playable.
+#
+# The singleton name is matched loosely (see _admob_singletons) because
+# the plugin has used different names across versions. If you are certain
+# the plugin is installed and the debug panel still says it cannot find
+# it, set this to false — ads will then be attempted regardless, and a
+# crash on launch tells you the plugin really is the problem.
+const SAFE_MODE := true
+
+# ---- SDK WARM-UP -------------------------------------------------
+#
+# How long to wait after MobileAds.initialize() before touching the SDK
+# at all. initialize() is asynchronous, and calling RewardedAd.load
+# before it finishes throws a Java IllegalStateException that GDScript
+# cannot catch — it takes the whole app down.
+#
+# This is a STOPGAP, and worth replacing. The plugin emits a signal when
+# initialization actually completes; waiting for that signal is correct,
+# where a timer is only very probably long enough. The signal name is not
+# in the plugin's published docs, so it needs reading out of
+# addons/admob/ before this can be done properly.
+const SDK_WARMUP_MS := 5000
+
+## When MobileAds.initialize() was called. -1 means never. Kept only so
+## the debug panel can show how long the warm-up has left to run.
+var _init_msec := -1
+
+## The single source of truth for "may I touch the SDK". Set by the
+## warm-up timer and by nothing else.
+##
+## This used to be derived by comparing Time.get_ticks_msec() against
+## _init_msec, which is a different clock from the one the Timer counts
+## on. When the timer fired a fraction early the readiness check said no,
+## the first load was skipped, and nothing ever retried it — ads would
+## have silently never loaded. One flag, one writer.
+var _sdk_warm := false
+
+var _dbg_panel: PanelContainer
+var _dbg_label: Label
+var _dbg_collapsed := false
+
+## Notes collected while setting ads up, shown in the panel. These are the
+## sentences that tell you WHICH of the setup steps was missed, rather
+## than leaving you to infer it from a silent no-fill.
+var _setup_notes: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
 	layer = 30
 	_build_overlay()
 	_init_ads()
+	if DEBUG_PANEL and OS.is_debug_build():
+		_build_debug_panel()
 
 
 ## Decides between a real ad and the mock, and warms up the first ad.
@@ -106,9 +188,36 @@ func _ready() -> void:
 ## first; the order is not optional.
 func _init_ads() -> void:
 	_real_ads = OS.get_name() == "Android"
+	print("Ads: platform=%s  real_ads=%s  test_ads=%s" % [OS.get_name(), _real_ads, USE_TEST_ADS])
 	if not _real_ads:
+		_note("Not Android (%s) — mock overlay." % OS.get_name())
 		print("Ads: not on Android — using the mock overlay.")
 		return
+
+	# The single most useful fact on a device, and the one that is hardest
+	# to get any other way: did the native AdMob plugin get compiled into
+	# this APK at all? If "Use Gradle Build" is unticked in the Android
+	# export preset, or the plugin is not enabled for that preset, the
+	# addon's GDScript still parses — so the game runs perfectly happily —
+	# but there is no native SDK behind it and no ad will ever load.
+	#
+	var singles := _admob_singletons()
+	if singles.is_empty():
+		_note("No AdMob singleton registered. Check Export > Android: 'Use Gradle Build' ticked AND the AdMob plugin enabled for that preset.")
+		push_warning("Ads: no AdMob-looking singleton found. Plugin probably not in this build.")
+		if SAFE_MODE:
+			# Calling into a native plugin that is only half-present is what
+			# kills the app on launch — the Google Mobile Ads SDK throws
+			# from initialize() and Android shows the "app keeps stopping"
+			# dialog before the game has drawn a single frame. Falling back
+			# to the mock keeps SILONG playable while the export is sorted
+			# out, which matters more than ads working today.
+			_note("SAFE_MODE: skipping MobileAds.initialize() — using the mock.")
+			push_warning("Ads: SAFE_MODE fallback to mock — see Admanager.gd SAFE_MODE if this is wrong.")
+			_real_ads = false
+			return
+	else:
+		_note("AdMob plugin present: %s" % ", ".join(singles))
 
 	var unit := _unit_id()
 	if unit == "":
@@ -118,9 +227,135 @@ func _init_ads() -> void:
 		_real_ads = false
 		return
 
+	# MobileAds.initialize() is ASYNCHRONOUS. It starts the SDK and returns
+	# immediately; the SDK is not usable until it finishes, some time later
+	# and on a different thread.
+	#
+	# The previous version printed "AdMob initialised" here and called
+	# _load_rewarded() on the next line. On a real device that put one
+	# millisecond between the two, the SDK was not ready, and
+	# RewardedAd.load threw IllegalStateException on the Android main
+	# thread — which is not catchable from GDScript and killed the whole
+	# app before the game had drawn a frame:
+	#
+	#   00:51:24.442  Ads: AdMob initialised, unit ca-app-pub-...
+	#   00:51:24.443  poing-godot-admob: loading rewarded ad
+	#   00:51:24.462  FATAL EXCEPTION: MobileAds.initialize must be called
+	#                 before using the Google Mobile Ads SDK.
+	#
+	# So nothing touches the SDK until the warm-up window has passed.
 	MobileAds.initialize()
-	print("Ads: AdMob initialised, unit %s" % unit)
-	_load_rewarded()
+	_init_msec = Time.get_ticks_msec()
+	_note("MobileAds.initialize() called (async), unit %s" % unit)
+	print("Ads: MobileAds.initialize() called — SDK not ready yet, warming up.")
+
+	# First load is deferred rather than skipped, so an ad is still warm by
+	# the time a player can reach the ad button.
+	var warm := Timer.new()
+	warm.one_shot = true
+	warm.wait_time = SDK_WARMUP_MS / 1000.0
+	add_child(warm)
+	warm.timeout.connect(func():
+		_sdk_warm = true
+		_note("Warm-up elapsed — SDK considered ready.")
+		print("Ads: warm-up elapsed, loading first rewarded ad.")
+		_load_rewarded())
+	warm.start()
+
+
+func _note(line: String) -> void:
+	_setup_notes.append(line)
+
+
+## Any registered singleton whose name looks like the AdMob plugin's.
+## Matching is loose on purpose — the plugin has used more than one name
+## across versions, and a near miss here is only a wrong diagnostic line,
+## never a change in behaviour.
+func _admob_singletons() -> PackedStringArray:
+	var found := PackedStringArray()
+	for n in Engine.get_singleton_list():
+		var low := String(n).to_lower()
+		if low.contains("admob") or low.contains("poing") or low.contains("mobileads"):
+			found.append(String(n))
+	return found
+
+
+## Everything worth knowing about the ad setup, in one block of text.
+## Shown on the phone by the debug panel, and safe to print anywhere.
+func get_debug_report() -> String:
+	var lines := PackedStringArray()
+	lines.append("SILONG ads — debug")
+	lines.append("platform: %s   debug build: %s" % [OS.get_name(), OS.is_debug_build()])
+	lines.append("real ads: %s   test unit: %s" % [_real_ads, USE_TEST_ADS])
+	lines.append("unit: %s" % (_unit_id() if _unit_id() != "" else "(none)"))
+
+	# Looked up through the scene tree rather than written as Api.SERVER_ROOT.
+	# A direct reference would be resolved when this script is PARSED, so if
+	# the autoload were ever renamed or failed to load, this whole file would
+	# fail to parse and ads would stop working altogether — a diagnostic
+	# that breaks the thing it is diagnosing is worse than no diagnostic.
+	var api := get_node_or_null("/root/Api")
+	if api == null:
+		lines.append("server: Api autoload MISSING")
+	else:
+		var consts: Dictionary = api.get_script().get_script_constant_map()
+		lines.append("server: %s" % str(consts.get("SERVER_ROOT", "?")))
+		# get() returns null for a property that does not exist, and
+		# str(null) is "<null>" — which is not "", so the naive check
+		# reports "logged in" for a player who has never logged in.
+		var tok = api.get("token")
+		lines.append("logged in: %s" % (tok != null and str(tok) != ""))
+
+	if _real_ads:
+		var age := -1 if _init_msec < 0 else Time.get_ticks_msec() - _init_msec
+		lines.append("sdk ready: %s   (%d ms since initialize, need %d)"
+			% [_sdk_ready(), age, SDK_WARMUP_MS])
+	lines.append("ad loaded: %s   loading: %s" % [_rewarded_ad != null, _loading])
+	if _last_load_error != "":
+		lines.append("last load error: %s" % _last_load_error)
+	if _last_ad_error != "":
+		lines.append("last show error: %s" % _last_ad_error)
+	for n in _setup_notes:
+		lines.append("- %s" % n)
+	return "\n".join(lines)
+
+
+func _build_debug_panel() -> void:
+	_dbg_panel = PanelContainer.new()
+	_dbg_panel.position = Vector2(8, 8)
+	_dbg_panel.modulate = Color(1, 1, 1, 0.92)
+	add_child(_dbg_panel)
+
+	var btn := Button.new()
+	btn.flat = true
+	btn.focus_mode = Control.FOCUS_NONE
+	_dbg_panel.add_child(btn)
+
+	_dbg_label = Label.new()
+	_dbg_label.add_theme_font_size_override("font_size", 13)
+	_dbg_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+	_dbg_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(_dbg_label)
+
+	btn.pressed.connect(func():
+		_dbg_collapsed = not _dbg_collapsed
+		_refresh_debug_panel())
+
+	_refresh_debug_panel()
+	# The interesting values arrive over the first few seconds (the ad load
+	# is asynchronous), so this keeps refreshing rather than snapshotting
+	# a state that is always "still loading".
+	var t := Timer.new()
+	t.wait_time = 1.0
+	t.autostart = true
+	add_child(t)
+	t.timeout.connect(_refresh_debug_panel)
+
+
+func _refresh_debug_panel() -> void:
+	if _dbg_label == null:
+		return
+	_dbg_label.text = "ADS ▸ tap to expand" if _dbg_collapsed else get_debug_report()
 
 
 func _unit_id() -> String:
@@ -137,8 +372,18 @@ func _unit_id() -> String:
 ## Rewarded ads are single-use: once shown, the object is spent and a new
 ## one has to be loaded. So this is called at startup and again after
 ## every show, to keep one ready for the next request.
+## True once it is safe to call into the AdMob SDK at all.
+func _sdk_ready() -> bool:
+	return _sdk_warm
+
+
 func _load_rewarded() -> void:
 	if not _real_ads or _loading or _rewarded_ad != null:
+		return
+	# The guard that stops the crash. Every path into the SDK goes through
+	# here, so a request arriving during warm-up waits instead of killing
+	# the app.
+	if not _sdk_ready():
 		return
 	_loading = true
 
@@ -146,13 +391,16 @@ func _load_rewarded() -> void:
 	cb.on_ad_loaded = func(ad):
 		_rewarded_ad = ad
 		_loading = false
+		_last_load_error = ""
 		print("Ads: rewarded ad ready.")
 	cb.on_ad_failed_to_load = func(error):
 		_rewarded_ad = null
 		_loading = false
-		# Not shown to the player here. request_ad() decides what to do
-		# when no ad is ready, so the message stays in one place.
-		push_warning("Ads: rewarded ad failed to load — %s" % str(error.message))
+		# Kept, not just logged. A player staring at "no ad is ready" has no
+		# way to know AdMob said "no fill" vs "wrong ad unit", and neither
+		# do you without the device plugged in.
+		_last_load_error = str(error.message)
+		push_warning("Ads: rewarded ad failed to load — %s" % _last_load_error)
 
 	RewardedAdLoader.new().load(_unit_id(), AdRequest.new(), cb)
 
@@ -199,6 +447,16 @@ func request_ad() -> Dictionary:
 		return {"ok": false, "error": "An ad is already playing."}
 
 	var elig = await Api.check_ad_eligibility()
+
+	# A failed request has no "can_watch_ad" key at all, so the old code
+	# fell through to _build_ineligible_reason() and told the player "Ads
+	# aren't available right now" — the same words it uses for a genuine
+	# cooldown. An unreachable backend then looks exactly like a rate
+	# limit, which is the worst possible thing to debug. Separate them.
+	if not elig.get("ok", false):
+		return {"ok": false, "error": "Can't reach the SILONG server, so ads are paused. (%s)"
+			% str(elig.get("error", "Unknown error"))}
+
 	if not elig.get("can_watch_ad", false):
 		return {"ok": false, "error": _build_ineligible_reason(elig)}
 
@@ -247,11 +505,15 @@ func _play_ad_creative() -> bool:
 ## callback, which fires first.
 func _play_real_ad() -> bool:
 	if _rewarded_ad == null:
-		# Nothing loaded — either the first load is still in flight or it
-		# failed. Say so plainly; telling the player to "watch the whole
-		# ad" when there was no ad is the kind of message people retry
-		# forever.
-		_last_ad_error = "No ad is ready just yet. Give it a few seconds and try again."
+		# Nothing loaded. Three different reasons, and the player (and you)
+		# need to be able to tell them apart.
+		if not _sdk_ready():
+			_last_ad_error = "Ads are still starting up. Try again in a few seconds."
+			return false
+		if _last_load_error != "":
+			_last_ad_error = "Ads are unavailable right now. (%s)" % _last_load_error
+		else:
+			_last_ad_error = "No ad is ready just yet. Give it a few seconds and try again."
 		_load_rewarded()
 		return false
 

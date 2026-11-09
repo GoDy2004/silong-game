@@ -8,20 +8,22 @@
 [ext_resource type="Texture2D" uid="uid://b4md4rr037eed" path="res://assets/Achievement and Badges/achie_leaf-merchant.png" id="4_uwfxy"]
 [ext_resource type="Texture2D" uid="uid://dls2ki1km77mk" path="res://assets/Achievement and Badges/achie_leaf-collector.png" id="5_xpa46"]
 [ext_resource type="Texture2D" uid="uid://cbrtrbaj01xck" path="res://assets/Achievement and Badges/achie_first-steps.png" id="6_nmwoy"]
-[ext_resource type="Texture2D" uid="uid://k1u3dvyi1bwi" path="res://assets/Achievement and Badges/achie_forest-protector.png" id="7_u38qn"]
-[ext_resource type="Texture2D" uid="uid://dw70u37q1rk6l" path="res://assets/Achievement and Badges/achie_tree-guardian.png" id="8_uo1mp"]
+[ext_resource type="Texture2D" uid="uid://p1nrncr4pxai" path="res://assets/Achievement and Badges/badge_forest-guard.png" id="9_4g8i6"]
 [ext_resource type="Texture2D" uid="uid://bew2h21ons7ew" path="res://assets/Achievement and Badges/achie_forest-legend.png" id="9_6gxae"]
+[ext_resource type="Texture2D" uid="uid://dyh2mprlo30u0" path="res://assets/Achievement and Badges/badge_sapling-keeper.png" id="10_d7b3k"]
 [ext_resource type="Texture2D" uid="uid://bxknqp8indv5i" path="res://assets/Achievement and Badges/achie_big-spender.png" id="10_mekay"]
 [ext_resource type="Texture2D" uid="uid://b0rhcg0ok2180" path="res://assets/Achievement and Badges/achie_ad-supporter.png" id="11_0jig5"]
 [ext_resource type="Texture2D" uid="uid://do72jw6guibpc" path="res://assets/Achievement and Badges/achie_task-master.png" id="12_38qax"]
 [ext_resource type="Texture2D" uid="uid://cistpljfpmd6w" path="res://assets/Achievement and Badges/badge_seedling.png" id="13_4g8i6"]
 [ext_resource type="Texture2D" uid="uid://bnqvhl1cken0s" path="res://assets/Achievement and Badges/badge-tree-guardian_icon.png" id="14_d7b3k"]
-[ext_resource type="Texture2D" uid="uid://sykm3hw7ryco" path="res://assets/Achievement and Badges/badge_nature-lover.png" id="15_fkgxh"]
+[ext_resource type="Texture2D" uid="uid://644q4djaysvj" path="res://assets/Achievement and Badges/badge_leaf-legend.png" id="16_d7b3k"]
 [ext_resource type="Texture2D" uid="uid://b1s4myvc7guwy" path="res://assets/Achievement and Badges/achie_task-warrior.png" id="16_kjtfw"]
 [ext_resource type="Texture2D" uid="uid://ccnwc84ikvf3e" path="res://assets/Achievement and Badges/badge_achievement-hunter.png" id="17_lm272"]
 [ext_resource type="Texture2D" uid="uid://4yyn4fn86nxg" path="res://assets/Achievement and Badges/badge_forest-protector.png" id="18_cia0k"]
-[ext_resource type="Texture2D" uid="uid://cx3yfqmhxmvi1" path="res://assets/Achievement and Badges/environmental-hero_icon.png" id="19_2w8og"]
+[ext_resource type="Texture2D" uid="uid://ysh6hvlnun4f" path="res://assets/Achievement and Badges/badge_completionist.png" id="20_fkgxh"]
 [ext_resource type="Texture2D" uid="uid://cjiq672yubmny" path="res://SeedShop/Seed Shop assets/LeafCoin.png" id="21_38qax"]
+[ext_resource type="Texture2D" uid="uid://3tddcbo7oerh" path="res://assets/Achievement and Badges/badge_campus-champion.png" id="21_kjtfw"]
+[ext_resource type="Texture2D" uid="uid://bplx057fs6fys" path="res://assets/Achievement and Badges/badge_environmental-champion.png" id="22_lm272"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jig5"]
 bg_color = Color(0, 0, 0, 0.10980392)
@@ -403,7 +405,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("7_u38qn")
+icon = ExtResource("9_4g8i6")
 icon_alignment = 1
 expand_icon = true
 
@@ -438,7 +440,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("8_uo1mp")
+icon = ExtResource("10_d7b3k")
 icon_alignment = 1
 expand_icon = true
 
@@ -658,7 +660,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("14_d7b3k")
+icon = ExtResource("16_d7b3k")
 icon_alignment = 1
 expand_icon = true
 
@@ -698,7 +700,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("15_fkgxh")
+icon = ExtResource("14_d7b3k")
 icon_alignment = 1
 expand_icon = true
 
@@ -843,7 +845,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("19_2w8og")
+icon = ExtResource("22_lm272")
 icon_alignment = 1
 expand_icon = true
 
@@ -862,32 +864,27 @@ offset_bottom = 17.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
 
-[node name="seventh-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1249258725]
-self_modulate = Color(0, 0, 0, 0.3372549)
-layout_mode = 2
-texture = ExtResource("2_ppv27")
-
-[node name="completionist_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line" unique_id=1963301777]
+[node name="completionist_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line" unique_id=1963301777]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.16600001
-anchor_top = 0.5
-anchor_right = 0.16600001
-anchor_bottom = 0.5
-offset_left = -86.452
-offset_top = -68.0
-offset_right = 86.798
-offset_bottom = 68.0
+anchor_left = 1.9840001
+anchor_top = 0.559
+anchor_right = 1.9840001
+anchor_bottom = 0.559
+offset_left = -889.78
+offset_top = -77.027
+offset_right = -716.53
+offset_bottom = 58.973
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("18_cia0k")
+icon = ExtResource("20_fkgxh")
 icon_alignment = 1
 expand_icon = true
 
-[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line/completionist_button" unique_id=496323153]
+[node name="gift-icon" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer/sixth-line/completionist_button" unique_id=496323153]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -901,6 +898,11 @@ offset_right = 16.828506
 offset_bottom = 17.024
 texture = ExtResource("4_0jig5")
 expand_mode = 1
+
+[node name="seventh-line" type="TextureRect" parent="TextureRect/ScrollContainer/VBoxContainer" unique_id=1249258725]
+self_modulate = Color(0, 0, 0, 0.3372549)
+layout_mode = 2
+texture = ExtResource("2_ppv27")
 
 [node name="campus-champion_button" type="Button" parent="TextureRect/ScrollContainer/VBoxContainer/seventh-line" unique_id=434055645]
 layout_mode = 1
@@ -918,7 +920,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sdrft")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tvvhu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8gxtw")
-icon = ExtResource("19_2w8og")
+icon = ExtResource("21_kjtfw")
 icon_alignment = 1
 expand_icon = true
 
@@ -951,7 +953,7 @@ anchor_right = 14.450001
 anchor_bottom = 8.225
 offset_left = -188.0
 offset_top = -90.0
-offset_right = 188.0
+offset_right = 202.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -959,10 +961,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4vhg5")
 
 [node name="close-button" type="Button" parent="AchievementDetailsPopup" unique_id=96007999]
 layout_mode = 0
-offset_left = 723.0
-offset_top = 244.0
-offset_right = 761.0
-offset_bottom = 275.0
+offset_left = 738.0
+offset_top = 243.0
+offset_right = 776.0
+offset_bottom = 274.0
 theme_override_colors/font_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
 theme_override_colors/font_pressed_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
 theme_override_colors/font_hover_color = Color(0.9647059, 0.8666667, 0.75686276, 1)
@@ -979,32 +981,32 @@ offset_left = 399.0
 offset_top = 248.0
 offset_right = 529.0
 offset_bottom = 385.0
-texture = ExtResource("19_2w8og")
+texture = ExtResource("22_lm272")
 expand_mode = 1
 
 [node name="AchievementBadgeName" type="Label" parent="AchievementDetailsPopup" unique_id=1098115659]
 layout_mode = 0
 offset_left = 534.0
-offset_top = 270.0
-offset_right = 754.0
-offset_bottom = 308.0
+offset_top = 268.0
+offset_right = 776.0
+offset_bottom = 306.0
 theme_override_fonts/font = SubResource("SystemFont_8ykry")
-theme_override_font_sizes/font_size = 20
-text = "Environmental Hero"
+theme_override_font_sizes/font_size = 18
+text = "Environmental Champion"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Description" type="Label" parent="AchievementDetailsPopup" unique_id=1784589362]
 layout_mode = 0
 offset_left = 536.0
-offset_top = 318.0
-offset_right = 756.0
-offset_bottom = 341.0
+offset_top = 310.0
+offset_right = 775.0
+offset_bottom = 351.0
+theme_override_constants/line_spacing = -6
 theme_override_fonts/font = SubResource("SystemFont_sq8v1")
 theme_override_font_sizes/font_size = 15
 text = "Sponsor your very first sapling."
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="AchievementDetailsPopup" unique_id=1285710410]
 layout_mode = 1
@@ -1024,9 +1026,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8u74e")
 
 [node name="Reward" type="Label" parent="AchievementDetailsPopup" unique_id=651428800]
 layout_mode = 0
-offset_left = 621.0
+offset_left = 617.0
 offset_top = 363.0
-offset_right = 755.0
+offset_right = 751.0
 offset_bottom = 386.0
 theme_override_colors/font_color = Color(0.827451, 0.9607843, 0.78431374, 1)
 theme_override_fonts/font = SubResource("SystemFont_sdrft")
@@ -1037,13 +1039,12 @@ vertical_alignment = 1
 
 [node name="ProgressLabel" type="Label" parent="AchievementDetailsPopup" unique_id=320062454]
 layout_mode = 0
-offset_left = 403.0
+offset_left = 405.0
 offset_top = 394.0
-offset_right = 515.0
+offset_right = 517.0
 offset_bottom = 416.0
 theme_override_font_sizes/font_size = 12
 text = "Sapling Sponsored"
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Reward" type="Panel" parent="." unique_id=1728011874]

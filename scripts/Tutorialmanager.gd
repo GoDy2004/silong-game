@@ -141,7 +141,7 @@ const STEPS := [
 		"id": "collect",
 		"mode": "do",
 		"title": "Collect the Leaves",
-		"text": "When your tree is Fully grown it drops leaves. Walk into them to collect 3.",
+		"text": "When your tree is grown it drops leaves. Walk into them to collect 3.",
 		"icon": "",
 		"target": "",
 		"action": "collect_leaf",
@@ -170,6 +170,28 @@ const STEPS := [
 		"icon": "",
 		"target": "",
 		"world_target": ["SeedShopNpc", "SeedShopNPC"],
+		"button": "Got it"
+	},
+	{
+		# Sits straight after seed_upgrade on purpose: the moment a player
+		# is told about better seeds is the moment they wonder where to
+		# put them. "info" rather than "do" — making someone destroy a
+		# tree to pass the tutorial is a poor trade, and a new player may
+		# not have one to spare.
+		#
+		# TARGET NAME: the shovel is a node you added to game.tscn by hand,
+		# so its name is whatever you called it. The list below covers the
+		# usual spellings and the tutorial uses whichever one it finds on
+		# screen. If none match, the step still shows its text and prints
+		# a warning naming the step — rename the node, or add its real
+		# name to this list.
+		"id": "shovel",
+		"mode": "info",
+		"title": "Need More Space?",
+		"text": "Press and hold the shovel, drag it onto a tree, then let go. The tree is removed, so a better seed can planted but you need to hoe again.",
+		"icon": "",
+		"target": ["ShovelButton", "Shovel", "ShovelBtn", "Shovel_Button",
+			"ShovelTextureButton", "Shovel_Btn"],
 		"button": "Got it"
 	},
 	{
@@ -227,7 +249,7 @@ const STEPS := [
 		"id": "ads",
 		"mode": "info",
 		"title": "Rewarded Ads",
-		"text": "Watching a short ad drops leaves instantly. There are hourly and daily limits, and you must play between ads, so gameplay is always the main way to progress.",
+		"text": "Watching a short ad skip waiting time instantly. There are hourly and daily limits, and you must play between ads, so gameplay is always the main way to progress.",
 		"icon": "",
 		"target": "WatchAdButton",
 		"button": "Got it"

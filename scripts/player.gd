@@ -469,14 +469,38 @@ func watch_ad_for_current_tree() -> void:
 
 	var tree_node = planted_trees[player_tile]["node"]
 
+	# CHECKED BEFORE THE AD, NOT AFTER.
+	#
+	# This used to play the ad first and call apply_ad_boost() afterwards.
+	# On a tree with nothing to skip the boost silently did nothing, but
+	# the ad had already been watched: the server logged it, counted it
+	# against the hourly and daily limits and recorded ad revenue, and the
+	# player was shown "Ad boost applied!". They sat through a full ad for
+	# nothing and were told it worked.
+	if not tree_node.has_method("is_waiting_for_time"):
+		Toast.warn("This tree can't be boosted.")
+		return
+	if not tree_node.is_waiting_for_time():
+		if tree_node.has_method("needs_water") and tree_node.needs_water():
+			Toast.warn("Water this tree first — then an ad can skip the wait.")
+		else:
+			Toast.warn("Nothing to skip here. This tree isn't waiting on anything.")
+		return
+
 	var res = await Ads.request_ad()
-	if res.get("ok", false):
-		tree_node.apply_ad_boost()
-		Toast.success("Ad boost applied!")
-	else:
+	if not res.get("ok", false):
 		# The server's limit messages are already player-friendly
 		# ("Hourly ad limit reached", "Play a bit first…").
 		Toast.warn(String(res.get("error", "Ads aren't available right now.")))
+		return
+
+	# A rewarded ad takes 15-30 seconds, and a short countdown can finish
+	# while it plays. apply_ad_boost() reports whether it actually skipped
+	# anything rather than being assumed to have worked.
+	if tree_node.apply_ad_boost():
+		Toast.success("Wait skipped!")
+	else:
+		Toast.warn("That tree finished waiting while the ad was playing.")
 
 # =====================================================
 # LEAF COLLECTION

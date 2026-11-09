@@ -199,9 +199,9 @@ anchors_preset = -1
 anchor_top = -0.06205674
 anchor_bottom = -0.06205674
 offset_left = 673.0
-offset_top = 321.2748
+offset_top = 324.2748
 offset_right = 785.0
-offset_bottom = 358.2748
+offset_bottom = 361.2748
 theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_6mhia")
@@ -209,14 +209,13 @@ theme_override_font_sizes/font_size = 20
 text = "Password"
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Password" type="LineEdit" parent="Panel" unique_id=1148733267]
 layout_mode = 0
 offset_left = 697.0
-offset_top = 313.0
+offset_top = 316.0
 offset_right = 1066.0
-offset_bottom = 362.0
+offset_bottom = 365.0
 theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_gcjqx")
 secret = true
@@ -224,14 +223,14 @@ secret = true
 [node name="lbl_email" type="Label" parent="Panel" unique_id=621324225]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.021008404
-anchor_top = 0.2570922
-anchor_right = 0.021008404
-anchor_bottom = 0.2570922
+anchor_left = 0.021008385
+anchor_top = 0.24784721
+anchor_right = 0.021008385
+anchor_bottom = 0.24784721
 offset_left = 658.9034
-offset_top = 198.14716
+offset_top = 205.14716
 offset_right = 770.9034
-offset_bottom = 235.14716
+offset_bottom = 242.14716
 theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_colors/font_outline_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_6mhia")
@@ -243,11 +242,12 @@ metadata/_edit_use_anchors_ = true
 [node name="Email" type="LineEdit" parent="Panel" unique_id=143034704]
 layout_mode = 0
 offset_left = 697.0
-offset_top = 401.0
+offset_top = 397.0
 offset_right = 1066.0
-offset_bottom = 450.0
+offset_bottom = 446.0
 theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_gcjqx")
+placeholder_text = "Optional"
 
 [node name="lbl_gender" type="Label" parent="Panel" unique_id=1130171704]
 layout_mode = 1
@@ -268,7 +268,7 @@ text = "Gender"
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Gender" type="LineEdit" parent="Panel" unique_id=1391091163]
+[node name="Gender" type="OptionButton" parent="Panel" unique_id=301372082]
 layout_mode = 0
 offset_left = 697.0
 offset_top = 482.0
@@ -311,9 +311,9 @@ anchors_preset = -1
 anchor_top = 0.18439716
 anchor_bottom = 0.18439716
 offset_left = 806.0
-offset_top = 418.32623
+offset_top = 422.32623
 offset_right = 952.0
-offset_bottom = 459.32623
+offset_bottom = 463.32623
 theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_dkggy")
 theme_override_font_sizes/font_size = 25

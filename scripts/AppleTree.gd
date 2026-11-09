@@ -43,6 +43,12 @@ const FRUITS_PER_HARVEST : int = 30
 const GROWTH_SECONDS : float = 20.0
 ## Seconds between apples while the player is nearby.
 const FRUIT_INTERVAL : float = 10.0
+## Seconds a freshly watered, ripe tree waits before its FIRST apple.
+## Mirrors Tree.gd's WARMUP_SECONDS and is economy-neutral for the same
+## reason: the warm-up ends by dropping a fruit AND starting the timer,
+## so it replaces the first interval instead of adding to it. The harvest
+## is still FRUITS_PER_HARVEST apples.
+const WARMUP_SECONDS : float = FRUIT_INTERVAL
 ## How close the player must stand for the tree to release an apple (pixels).
 const PLAYER_RANGE : float = 120.0
 
@@ -59,6 +65,10 @@ var leaf_value : int = 1   # overwritten from seed_types; lowest value as a safe
 
 var fruit_timer  : Timer
 var growth_timer : Timer
+var warmup_timer : Timer
+
+## True while a watered, ripe tree counts down to its first apple.
+var is_warming_up : bool = false
 
 var _player : Node2D = null
 
@@ -83,8 +93,41 @@ func _ready() -> void:
 
 	_play_stage()
 
+	warmup_timer = Timer.new()
+	warmup_timer.name = "WarmupTimer"
+	warmup_timer.wait_time = WARMUP_SECONDS
+	warmup_timer.one_shot = true
+	add_child(warmup_timer)
+	warmup_timer.timeout.connect(_on_warmup_timeout)
+
 	# Water-drop bubble that appears above the tree while it's thirsty.
-	add_child(WaterIndicator.new())
+	_add_indicator("res://scripts/WaterIndicator.gd")
+	# Countdown badge that appears while the tree is waiting on a timer.
+	_add_indicator("res://scripts/WaitingIndicator.gd")
+
+
+## Adds an optional visual indicator above the tree.
+##
+## Deliberately uses load() with a path instead of the class_name global
+## (WaterIndicator.new()). A class_name is resolved when this script is
+## PARSED, so if the indicator script is missing from the project — or
+## has a parse error of its own, which stops its class_name registering —
+## the tree script fails to parse too and the tree stops working
+## entirely. A decorative bubble must never be able to do that.
+##
+## With load(), a missing indicator means no bubble and a warning in the
+## log. The tree carries on.
+func _add_indicator(path: String) -> void:
+	if not ResourceLoader.exists(path):
+		push_warning("SILONG: indicator script not found, skipping: %s" % path)
+		return
+	var scr := load(path)
+	if scr == null:
+		push_warning("SILONG: indicator script failed to load: %s" % path)
+		return
+	var node = scr.new()
+	if node != null:
+		add_child(node)
 
 
 ## True while the tree is waiting for water: still growing and not
@@ -98,12 +141,16 @@ func needs_water() -> bool:
 # ---------------- Watering / growth ----------------
 
 func water_tree() -> void:
+	# Safety net, as in Tree.water_tree().
+	if current_stage >= RIPE_STAGE:
+		is_fully_grown = true
+
 	if is_fully_grown:
 		# Ripe already — refill the harvest rather than wasting the water.
 		if fruits_remaining <= 0:
 			fruits_remaining = FRUITS_PER_HARVEST
-		_start_producing()
-		print("Apple tree watered — bearing fruit again.")
+		_begin_warmup()
+		print("Apple tree watered — first apple in %d s." % int(WARMUP_SECONDS))
 		return
 
 	if is_watered:
@@ -153,6 +200,30 @@ func _start_producing() -> void:
 		fruit_timer.start()
 
 
+## Starts the wait before the first apple of a newly watered harvest.
+## Skipped when the tree is already dropping fruit.
+func _begin_warmup() -> void:
+	if not fruit_timer.is_stopped():
+		return
+	is_warming_up = true
+	warmup_timer.start(WARMUP_SECONDS)
+
+
+## End of the wait: release the apple the first timer tick would have
+## produced, then hand over to the timer. Keeps the harvest count intact.
+##
+## Unlike leaves, an apple only drops when the player is standing nearby
+## (see _on_fruit_timer_timeout). The same rule applies here, otherwise
+## an ad watched from across the farm would waste one of the harvest.
+func _on_warmup_timeout() -> void:
+	is_warming_up = false
+	if not is_fully_grown or fruits_remaining <= 0:
+		return
+	if _player_in_range():
+		drop_fruit()
+	_start_producing()
+
+
 func _on_fruit_timer_timeout() -> void:
 	if not is_fully_grown or fruits_remaining <= 0:
 		fruit_timer.stop()
@@ -170,7 +241,15 @@ func drop_fruit() -> void:
 		return
 
 	var fruit = FruitScene.instantiate()
-	get_tree().current_scene.add_child(fruit)
+	# See the note in Tree.drop_leaf(): current_scene is briefly null
+	# during a scene change, and a timer firing then would crash.
+	var host: Node = get_tree().current_scene
+	if host == null:
+		host = get_parent()
+	if host == null:
+		fruit.queue_free()
+		return
+	host.add_child(fruit)
 	fruit.global_position = global_position + Vector2(randf_range(-14.0, 14.0), -26.0)
 	fruit.leaf_value = leaf_value
 	fruit.seed_type = seed_type
@@ -185,6 +264,8 @@ func drop_fruit() -> void:
 ## Harvest done: back to stage_3, waiting to be watered again.
 func _finish_harvest() -> void:
 	fruit_timer.stop()
+	warmup_timer.stop()
+	is_warming_up = false
 	fruits_remaining = 0
 	current_stage = RESET_STAGE
 	is_fully_grown = false
@@ -213,21 +294,55 @@ func _player_in_range() -> bool:
 
 # ---------------- Rewarded ad boost ----------------
 
-func apply_ad_boost() -> void:
+# An ad SKIPS A WAIT and never produces fruit on its own. The two waits
+# are the growth countdown and the warm-up before the first apple. The
+# old "instant apple" branch was free income rather than a time skip, and
+# it is gone.
+
+## True when this tree is counting down something an ad could skip.
+func is_waiting_for_time() -> bool:
+	if is_warming_up:
+		return true
+	return not is_fully_grown and is_watered and not growth_timer.is_stopped()
+
+
+## Seconds left on whatever this tree is waiting for, 0.0 when idle.
+func waiting_seconds_left() -> float:
+	if is_warming_up:
+		return warmup_timer.time_left
+	if not is_fully_grown and is_watered and not growth_timer.is_stopped():
+		return growth_timer.time_left
+	return 0.0
+
+
+## Short phrase for the countdown badge above the tree.
+func waiting_label() -> String:
+	if is_warming_up:
+		return "First apple"
+	if not is_fully_grown and is_watered and not growth_timer.is_stopped():
+		return "Growing"
+	return ""
+
+
+## Skips whatever this tree is waiting on. Returns whether anything was
+## actually skipped, so the player is not told "skipped!" when the
+## countdown had already finished while the ad played.
+func apply_ad_boost() -> bool:
 	if not is_fully_grown and is_watered and not growth_timer.is_stopped():
 		growth_timer.stop()
 		grow()
 		is_watered = false
-		print("Ad boost: apple tree ripened instantly!")
-	elif is_fully_grown and fruits_remaining > 0:
-		drop_fruit()
-		# Only restart the interval if the harvest isn't finished.
-		if is_fully_grown and fruits_remaining > 0:
-			fruit_timer.stop()
-			fruit_timer.start()
-		print("Ad boost: instant apple!")
-	else:
-		print("Ad boost: nothing to speed up — water the apple tree first.")
+		print("Ad boost: skipped the growth wait.")
+		return true
+
+	if is_warming_up:
+		warmup_timer.stop()
+		_on_warmup_timeout()
+		print("Ad boost: skipped the wait for the first apple.")
+		return true
+
+	print("Ad boost: nothing was waiting on this apple tree.")
+	return false
 
 
 # ---------------- Save / load ----------------
@@ -244,7 +359,11 @@ func set_stage(
 	fruits_left: int = -1
 ) -> void:
 	current_stage = clampi(stage, 0, RIPE_STAGE)
-	is_fully_grown = fully_grown
+	# The stage is the source of truth — see the note in Tree.set_stage().
+	# A tree saved on RIPE_STAGE is ripe whatever the flag says, and
+	# without this it would show "Growing" above a tree already bearing
+	# fruit. Note RESET_STAGE (picked clean) is deliberately NOT ripe.
+	is_fully_grown = fully_grown or current_stage >= RIPE_STAGE
 	is_watered = watered
 	watered_at = watered_at_value
 	seed_type = seed_type_value

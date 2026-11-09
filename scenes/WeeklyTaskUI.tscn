@@ -105,9 +105,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8ykry")
 
 [node name="achievement-record_2" type="Panel" parent="Background/Weekly-Progress" unique_id=1891530722]
 layout_mode = 0
-offset_left = 235.62009
+offset_left = 228.77393
 offset_top = 68.78482
-offset_right = 306.73447
+offset_right = 299.8883
 offset_bottom = 82.66846
 theme_override_styles/panel = SubResource("StyleBoxFlat_sq8v1")
 
