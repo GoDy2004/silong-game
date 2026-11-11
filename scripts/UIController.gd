@@ -29,6 +29,7 @@ func _ready() -> void:
 	# exist yet (see Phase 2 roadmap — 2.2 leaderboard screen is still
 	# pending). Wired to a stub for now so tapping them doesn't silently
 	# do nothing with no feedback.
+	menu.get_node("MenuPanel/pogButton").pressed.connect(_on_pog_button_pressed)
 	menu.get_node("MenuPanel/leaderboardButton").pressed.connect(_on_leaderboard_button_pressed)
 	menu.get_node("MenuPanel/achie-and-badges_button").pressed.connect(_on_achievements_button_pressed)
 	menu.get_node("MenuPanel/settingButton").pressed.connect(_stub.bind("Settings"))
@@ -209,3 +210,164 @@ func _commas(n: int) -> String:
 		if count % 3 == 0 and i > 0:
 			out = "," + out
 	return out
+	
+# ============================================================
+# PROOF OF GALLERY — ADD-ONLY PATCH for scripts/UIController.gd
+#
+# Paste this at the END of your own UIController.gd. Do not replace the
+# whole file: that is what wiped your Achievements wiring.
+#
+# Then make ONE change up in _ready(). Find this line:
+#
+#     menu.get_node("MenuPanel/pogButton").pressed.connect(_stub.bind("POG"))
+#
+# and change the handler to the new one:
+#
+#     menu.get_node("MenuPanel/pogButton").pressed.connect(_on_pog_button_pressed)
+#
+# Leave every other line in _ready() exactly as it is — including the
+# achievements button, the leaderboard, the settings stub and the seed
+# shop. Nothing else in your file needs touching.
+# ============================================================
+
+
+# ---------------- Proof of Gallery ----------------
+#
+# Proof_of_Gallery.tscn has no script of its own, like Menu.tscn and the
+# seed shop scenes, so everything it does is wired here and the scene
+# file stays untouched.
+#
+# The scene is a sign-post, not a gallery: a card explaining that the
+# planting evidence lives on the SILONG website, with one button to go
+# there. What it does NOT have is any way back out, so a dark backdrop
+# and a close button are added below.
+
+const POG_SCENE := "res://scenes/Proof_of_Gallery.tscn"
+
+# ------------------------------------------------------------
+# WHERE THE PUBLIC PORTAL LIVES — change this ONE line per environment,
+# the same way Api.gd's SERVER_ROOT works.
+#
+#   Editor, website running on the same PC .. "http://127.0.0.1:5173/"
+#   Phone via Wi-Fi / hotspot ............... "http://192.168.137.1:5173/"
+#   Deployed ................................ "https://your-site.up.railway.app/"
+#
+# This is the WEBSITE (Vite, port 5173), not the backend API (port 5000).
+# On a phone 127.0.0.1 means the phone itself, so an exported APK opening
+# that address will always fail — use the laptop's LAN IP while testing.
+#
+# The address lands on the portal's home page, which carries the links to
+# the transparency figures, the approved reports, the NGO directory and
+# the planting gallery. To drop the player straight onto the photographs
+# instead, put "/gallery" on the end.
+# ------------------------------------------------------------
+const PUBLIC_PORTAL_URL := "http://localhost:5173/"
+
+var _pog: Control = null
+
+
+func _on_pog_button_pressed() -> void:
+	Sfx.play("click")
+
+	if _pog == null or not is_instance_valid(_pog):
+		if not ResourceLoader.exists(POG_SCENE):
+			Toast.error("The gallery screen is missing from the project.")
+			push_error("Could not find %s" % POG_SCENE)
+			return
+		var scene := load(POG_SCENE)
+		if scene == null:
+			push_error("Could not load %s" % POG_SCENE)
+			return
+		_pog = scene.instantiate()
+		# Same rule as the leaderboard: a Control added under the Node2D
+		# scene root draws in WORLD space and lands off-screen.
+		add_child(_pog)
+		_prepare_pog(_pog)
+
+	_close_menu()
+	_pog.visible = true
+	_pog.move_to_front()
+
+
+## Adds the two things the scene is missing — a way to dismiss it, and a
+## working destination for its button.
+func _prepare_pog(panel: Control) -> void:
+	var card := panel.get_node_or_null("background") as Control
+
+	# A dark backdrop behind the card. Tapping it closes the screen,
+	# which is the only way out on a phone with no Escape key.
+	var backdrop := ColorRect.new()
+	backdrop.name = "Backdrop"
+	backdrop.color = Color(0, 0, 0, 0.55)
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	backdrop.gui_input.connect(_on_pog_backdrop_input)
+	panel.add_child(backdrop)
+	panel.move_child(backdrop, 0)        # behind the card, not over it
+
+	if card != null:
+		# A TextureRect lets clicks through by default, which would let a
+		# tap on the card reach the backdrop and close it by accident.
+		card.mouse_filter = Control.MOUSE_FILTER_STOP
+		card.add_child(_make_pog_close_button())
+
+	var go := panel.get_node_or_null("background/Button") as Button
+	if go != null:
+		go.pressed.connect(_on_pog_website_pressed)
+	else:
+		push_warning("SILONG: 'CONTINUE TO WEBSITE' button not found in %s" % POG_SCENE)
+
+
+func _make_pog_close_button() -> Button:
+	var btn := Button.new()
+	btn.name = "ClosePogButton"
+	btn.text = "X"
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	btn.offset_left = -58.0
+	btn.offset_top = 14.0
+	btn.offset_right = -14.0
+	btn.offset_bottom = 58.0
+	btn.add_theme_font_size_override("font_size", 20)
+	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+		btn.add_theme_color_override(state, Color(0.35, 0.26, 0.21))
+	btn.add_theme_stylebox_override("normal", _round_white(Color(1, 1, 1)))
+	btn.add_theme_stylebox_override("hover", _round_white(Color(0.92, 0.92, 0.92)))
+	btn.add_theme_stylebox_override("pressed", _round_white(Color(0.85, 0.85, 0.85)))
+	btn.pressed.connect(_close_pog)
+	return btn
+
+
+## The white circular buttons the rest of the HUD uses.
+func _round_white(colour: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = colour
+	sb.corner_radius_top_left = 22
+	sb.corner_radius_top_right = 22
+	sb.corner_radius_bottom_right = 22
+	sb.corner_radius_bottom_left = 22
+	return sb
+
+
+func _on_pog_backdrop_input(event: InputEvent) -> void:
+	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+		_close_pog()
+
+
+func _close_pog() -> void:
+	Sfx.play("click")
+	if _pog != null and is_instance_valid(_pog):
+		_pog.visible = false
+
+
+## Hands the address to the phone's browser. Godot cannot show the site
+## itself, and the evidence belongs on the public portal where anyone can
+## check it without having the game installed.
+func _on_pog_website_pressed() -> void:
+	Sfx.play("click")
+	var err := OS.shell_open(PUBLIC_PORTAL_URL)
+	if err != OK:
+		Toast.error("Could not open the website.")
+		push_error("shell_open(%s) failed with code %d" % [PUBLIC_PORTAL_URL, err])
+	else:
+		Toast.success("Opening the SILONG website in your browser.")

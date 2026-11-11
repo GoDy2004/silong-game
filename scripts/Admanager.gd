@@ -111,7 +111,7 @@ const AD_WAIT_TIMEOUT_SECONDS := 180.0
 # there is nothing to remember to turn off before you submit.
 #
 # Tap the panel to collapse it to one line; tap again to expand.
-const DEBUG_PANEL := true
+const DEBUG_PANEL := false
 
 # ---- SAFE MODE ---------------------------------------------------
 #
