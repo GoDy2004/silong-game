@@ -50,7 +50,7 @@ const FRUIT_INTERVAL : float = 10.0
 ## is still FRUITS_PER_HARVEST apples.
 const WARMUP_SECONDS : float = FRUIT_INTERVAL
 ## How close the player must stand for the tree to release an apple (pixels).
-const PLAYER_RANGE : float = 120.0
+const PLAYER_RANGE : float = 15.0
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 

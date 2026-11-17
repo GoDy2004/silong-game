@@ -74,6 +74,11 @@ var _countdown_label: Label
 var _skip_button: Button
 var _showing := false
 
+## Written from inside the AdMob callbacks. These MUST be script
+## members: as locals they are captured by value and never change.
+var _ad_earned := false
+var _ad_finished := false
+
 ## True only when the AdMob plugin is actually present. Checked once at
 ## startup with ClassDB rather than by OS name, because an Android build
 ## exported without the plugin would still say "Android" and then crash
@@ -516,49 +521,52 @@ func _play_real_ad() -> bool:
 			_last_ad_error = "No ad is ready just yet. Give it a few seconds and try again."
 		_load_rewarded()
 		return false
-
+ 
 	_showing = true
-	var earned := false
-	var finished := false
-
+	# Reset per show. These are MEMBERS, never locals: a local assigned
+	# inside the callbacks below would be captured by value and would
+	# never change out here.
+	_ad_earned = false
+	_ad_finished = false
+ 
 	var content_cb := FullScreenContentCallback.new()
 	content_cb.on_ad_dismissed_full_screen_content = func():
-		finished = true
+		_ad_finished = true
 	content_cb.on_ad_failed_to_show_full_screen_content = func(_error):
 		_last_ad_error = "That ad could not be shown. Please try again."
-		finished = true
+		_ad_finished = true
 	_rewarded_ad.full_screen_content_callback = content_cb
-
+ 
 	var ad = _rewarded_ad
 	# Cleared before showing, not after: a rewarded ad is spent the moment
 	# it is shown, and leaving the reference set would let a second
 	# request show the same spent ad.
 	_rewarded_ad = null
-
+ 
 	# OnUserEarnedRewardListener.new() takes NO arguments — the callback is
 	# assigned as a property afterwards, the same shape as
 	# RewardedAdLoadCallback above. Passing the function to new() is the
 	# obvious-looking version and it does not compile.
 	var reward_listener := OnUserEarnedRewardListener.new()
 	reward_listener.on_user_earned_reward = func(_reward):
-		earned = true
+		_ad_earned = true
 	ad.show(reward_listener)
-
+ 
 	var waited := 0.0
-	while not finished:
+	while not _ad_finished:
 		await get_tree().process_frame
 		waited += get_process_delta_time()
 		if waited > AD_WAIT_TIMEOUT_SECONDS:
 			# The SDK went quiet. Stop waiting rather than leave the
 			# player stuck with _showing true and no way to ask again.
 			push_warning("Ads: no dismiss callback after %d s — giving up on this ad." % int(AD_WAIT_TIMEOUT_SECONDS))
-			if not earned:
+			if not _ad_earned:
 				_last_ad_error = "That ad did not finish properly. Please try again."
 			break
-
+ 
 	_showing = false
 	_load_rewarded()   # warm up the next one
-	return earned
+	return _ad_earned
 
 
 func _play_mock_ad() -> bool:

@@ -1,0 +1,394 @@
+[gd_scene format=3 uid="uid://cj2iw162k2lmm"]
+
+[ext_resource type="Texture2D" uid="uid://by87ka3jp3c8f" path="res://assets/qr-code.jpg" id="1_0i4jb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trivc"]
+bg_color = Color(0.6627451, 0.34117648, 0.20784314, 0.7490196)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.8980392, 0.7490196, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="SystemFont" id="SystemFont_8b1yh"]
+font_names = PackedStringArray("Kristen ITC")
+
+[sub_resource type="SystemFont" id="SystemFont_gu57e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2sis"]
+bg_color = Color(0.9490196, 0.7137255, 0.19607843, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9695434, 0.82249075, 0.8699, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b1yh"]
+bg_color = Color(0.9490196, 0.7137255, 0.19607843, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.96862745, 0.8235294, 0.87058824, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf0ew"]
+bg_color = Color(0.9490196, 0.7137255, 0.19607843, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.96862745, 0.8235294, 0.87058824, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i4jb"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8980392, 0.7490196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="SystemFont" id="SystemFont_xf0ew"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d568i"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8980392, 0.7490196, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_l6wj4"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="SystemFont" id="SystemFont_d568i"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hdwf"]
+bg_color = Color(0.3372549, 0.54509807, 0.27058825, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62425727, 0.89816314, 0.53923935, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6wj4"]
+bg_color = Color(0.22539356, 0.37462756, 0.17796654, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62352943, 0.8980392, 0.5411765, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gu57e"]
+bg_color = Color(0.22352941, 0.3764706, 0.1764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62352943, 0.8980392, 0.5411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nsakt"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8980392, 0.7490196, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_5ayux"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="SystemFont" id="SystemFont_qq27e"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6v572"]
+bg_color = Color(0.18039216, 0.30588236, 0.13725491, 0.23529412)
+border_width_left = 10
+border_color = Color(0.18039216, 0.30588236, 0.13725491, 0.23529412)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_7hdwf"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ayux"]
+bg_color = Color(0.18039216, 0.30588236, 0.13725491, 0.23529412)
+border_width_left = 10
+border_color = Color(0.18039216, 0.30588236, 0.13725491, 0.23529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qq27e"]
+bg_color = Color(0.3372549, 0.54509807, 0.27058825, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62352943, 0.8980392, 0.5411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67csv"]
+bg_color = Color(0.22352941, 0.3764706, 0.1764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62352943, 0.8980392, 0.5411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn6ve"]
+bg_color = Color(0.22352941, 0.3764706, 0.1764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62352943, 0.8980392, 0.5411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_tgvys"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpw7i"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8980392, 0.7490196, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_qc8t3"]
+font_names = PackedStringArray("Arial Rounded MT")
+
+[node name="ShopPanel" type="Control" unique_id=1157427267]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=249081170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="Panel" parent="." unique_id=445901939]
+custom_minimum_size = Vector2(460, 640)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -320.0
+offset_right = 230.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_trivc")
+
+[node name="Scroll" type="ScrollContainer" parent="Panel" unique_id=627128162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = -17.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/Scroll" unique_id=1683653944]
+custom_minimum_size = Vector2(423, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Panel/Scroll/Content" unique_id=386801102]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Scroll/Content/Header" unique_id=1867870022]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("SystemFont_8b1yh")
+theme_override_font_sizes/font_size = 22
+text = "Buy Coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Panel/Scroll/Content/Header" unique_id=473394797]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4392157, 0.30588236, 0.039215688, 1)
+theme_override_colors/font_pressed_color = Color(0.4392157, 0.30588236, 0.039215688, 1)
+theme_override_colors/font_hover_color = Color(0.4392157, 0.30588236, 0.039215688, 1)
+theme_override_colors/font_outline_color = Color(0.4392157, 0.30588236, 0.039215688, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_gu57e")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2sis")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8b1yh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xf0ew")
+text = "X"
+
+[node name="Sep1" type="HSeparator" parent="Panel/Scroll/Content" unique_id=2108305160]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_0i4jb")
+
+[node name="GcashLabel" type="Label" parent="Panel/Scroll/Content" unique_id=7402933]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_xf0ew")
+text = "Loading payment info..."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="QrRect" type="TextureRect" parent="Panel/Scroll/Content" unique_id=1424920595]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("1_0i4jb")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Sep2" type="HSeparator" parent="Panel/Scroll/Content" unique_id=1231530000]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_d568i")
+
+[node name="PackageTitle" type="Label" parent="Panel/Scroll/Content" unique_id=2096411784]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_l6wj4")
+theme_override_font_sizes/font_size = 16
+text = "1. Choose a coin package"
+vertical_alignment = 1
+
+[node name="PackageList" type="VBoxContainer" parent="Panel/Scroll/Content" unique_id=144315568]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PackageRowTemplate" type="Button" parent="Panel/Scroll/Content/PackageList" unique_id=201395669]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_d568i")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7hdwf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l6wj4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gu57e")
+toggle_mode = true
+text = "Starter Pack — 1000 coins — P25"
+
+[node name="Sep3" type="HSeparator" parent="Panel/Scroll/Content" unique_id=1948471420]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_nsakt")
+
+[node name="FormTitle" type="Label" parent="Panel/Scroll/Content" unique_id=1412168357]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_5ayux")
+theme_override_font_sizes/font_size = 16
+text = "2. Submit your payment details"
+vertical_alignment = 1
+
+[node name="AmountLabel" type="Label" parent="Panel/Scroll/Content" unique_id=77051481]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qq27e")
+text = "Amount Paid (₱)"
+vertical_alignment = 1
+
+[node name="AmountInput" type="LineEdit" parent="Panel/Scroll/Content" unique_id=301945777]
+layout_mode = 2
+theme_override_colors/font_placeholder_color = Color(0.95815676, 0.95815676, 0.95815676, 0.6)
+theme_override_styles/normal = SubResource("StyleBoxFlat_6v572")
+placeholder_text = "e.g. 100"
+
+[node name="ReferenceLabel" type="Label" parent="Panel/Scroll/Content" unique_id=579744669]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_7hdwf")
+text = "GCash Reference Number"
+
+[node name="ReferenceInput" type="LineEdit" parent="Panel/Scroll/Content" unique_id=1573066243]
+layout_mode = 2
+theme_override_colors/font_placeholder_color = Color(0.95686275, 0.95686275, 0.95686275, 0.6)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5ayux")
+placeholder_text = "e.g. 1234567890123"
+
+[node name="SubmitButton" type="Button" parent="Panel/Scroll/Content" unique_id=344420714]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_qq27e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_67csv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yn6ve")
+text = "Submit Purchase Request"
+
+[node name="StatusLabel" type="Label" parent="Panel/Scroll/Content" unique_id=112586727]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_tgvys")
+autowrap_mode = 2
+
+[node name="Sep4" type="HSeparator" parent="Panel/Scroll/Content" unique_id=2131797209]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_lpw7i")
+
+[node name="HistoryTitle" type="Label" parent="Panel/Scroll/Content" unique_id=2052017882]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qc8t3")
+theme_override_font_sizes/font_size = 16
+text = "My Purchase Requests"
+
+[node name="HistoryList" type="VBoxContainer" parent="Panel/Scroll/Content" unique_id=2130216999]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HistoryRowTemplate" type="Label" parent="Panel/Scroll/Content/HistoryList" unique_id=756070745]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qc8t3")
+text = "Starter Pack | 1000 coins | P25 | Approved"
+autowrap_mode = 2
