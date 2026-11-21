@@ -3,6 +3,33 @@ extends CharacterBody2D
 signal seeds_updated
 
 const SPEED = 60.0
+
+# ----- Sprint -----
+# Collecting leaves means walking the same 18 plots over and over, which
+# is where the tedium comes from. Sprint takes the edge off without
+# removing the walking entirely.
+#
+# Why 20s on / 60s off rather than something longer: at 25% uptime the
+# button is available often enough to feel like a tool. A one-minute
+# sprint on a five-minute cooldown is 20% uptime but, far more
+# importantly, is greyed out almost every time a player reaches for it,
+# which reads as a tease. Short and frequent beats long and rare.
+#
+# The farm is 15 tiles across, so at 60 px/s a lap takes a few seconds --
+# a full minute of sprint was never needed to cross it. WATER_DECAY_SECONDS
+# is 300, so a 60s cooldown gives about five sprints per watering cycle.
+const SPRINT_MULTIPLIER := 1.75
+const SPRINT_DURATION := 20.0
+const SPRINT_COOLDOWN := 60.0
+
+## Emitted when a sprint starts and when it ends. The HUD button polls the
+## functions below for its countdown, so nothing depends on this firing.
+signal sprint_changed(active: bool, seconds_left: float, cooldown_left: float)
+
+var _sprint_until := 0.0
+var _sprint_ready_at := 0.0
+var _sprint_was_active := false
+
 const TreeScene = preload("res://scenes/tree.tscn")
 
 # Which scene each seed grows into. Anything not listed falls back to
@@ -45,20 +72,28 @@ var coins      : int = 0
 const SEED_CATALOG := {
 	"starter_seed": {
 		"name": "Starter Seed",
-		"icon": preload("res://assets/icons/starter leaf.png")
+		"icon": preload("res://assets/icons/starter leaf.png"),
+		"harvest_noun": "leaf",
+		"harvest_noun_plural": "leaves"
 	},
 	"narra_seed": {
 		"name": "Narra Seed",
-		"icon": preload("res://SeedShop/Seed Shop assets/narra seed.png")
+		"icon": preload("res://SeedShop/Seed Shop assets/narra seed.png"),
+		"harvest_noun": "leaf",
+		"harvest_noun_plural": "leaves"
 	},
 	"tropical_almond_seed": {
 		"name": "Tropical Almond Seed",
-		"icon": preload("res://SeedShop/Seed Shop assets/tropical_almond_seed.png")
+		"icon": preload("res://SeedShop/Seed Shop assets/tropical_almond_seed.png"),
+		"harvest_noun": "leaf",
+		"harvest_noun_plural": "leaves"
 	},
 	"apple_seed": {
 		"name": "Apple Seed",
 		"icon": preload("res://SeedShop/Seed Shop assets/apple seed.png"),
-		"harvest_icon": preload("res://assets/Tree/appleFruit.png")
+		"harvest_icon": preload("res://assets/Tree/appleFruit.png"),
+		"harvest_noun": "apple",
+		"harvest_noun_plural": "apples"
 	}
 }
 
@@ -209,8 +244,9 @@ func _physics_process(_delta: float) -> void:
 		dir = joystick.get_direction()
 		is_moving = true
 
-	velocity.x = dir.x * SPEED if is_moving else 0.0
-	velocity.y = dir.y * SPEED if is_moving else 0.0
+	var move_speed := SPEED * (SPRINT_MULTIPLIER if is_sprinting() else 1.0)
+	velocity.x = dir.x * move_speed if is_moving else 0.0
+	velocity.y = dir.y * move_speed if is_moving else 0.0
 	move_and_slide()
 
 	if is_moving:
@@ -451,6 +487,66 @@ func remove_tree_at(tile: Vector2i) -> bool:
 	return true
 
 # =====================================================
+# SPRINT
+# =====================================================
+
+## Seconds since the game started, matching the clock _lock_since uses.
+func _sprint_now() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+func is_sprinting() -> bool:
+	return _sprint_now() < _sprint_until
+
+
+## True when the button should be usable: not already sprinting, and the
+## cooldown has run out.
+func can_sprint() -> bool:
+	return not is_sprinting() and _sprint_now() >= _sprint_ready_at
+
+
+func sprint_seconds_left() -> float:
+	return max(0.0, _sprint_until - _sprint_now())
+
+
+func sprint_cooldown_remaining() -> float:
+	if is_sprinting():
+		return 0.0
+	return max(0.0, _sprint_ready_at - _sprint_now())
+
+
+## Exposed so a progress bar can work out how full to draw itself.
+func sprint_cooldown_total() -> float:
+	return SPRINT_COOLDOWN
+
+
+## Returns false if the sprint was not available, so the caller can show a
+## message rather than guessing.
+func start_sprint() -> bool:
+	if not can_sprint():
+		return false
+	var now := _sprint_now()
+	_sprint_until = now + SPRINT_DURATION
+	# The cooldown starts when the sprint ENDS, not when it begins --
+	# otherwise 20s of the 60s wait elapses while still running and the
+	# real gap between sprints is only 40s.
+	_sprint_ready_at = _sprint_until + SPRINT_COOLDOWN
+	_sprint_was_active = true
+	sprint_changed.emit(true, SPRINT_DURATION, 0.0)
+	Tutorial.notify_action("sprint")
+	return true
+
+
+## Watches for the sprint running out. This lives in _process rather than
+## _physics_process because the tool animations return early from
+## _physics_process, which would delay the signal while hoeing.
+func _process(_delta: float) -> void:
+	if _sprint_was_active and not is_sprinting():
+		_sprint_was_active = false
+		sprint_changed.emit(false, 0.0, sprint_cooldown_remaining())
+
+
+# =====================================================
 # REWARDED ADS
 # =====================================================
 
@@ -530,6 +626,46 @@ func _compute_sell_total() -> int:
 		total += count * value
 	return total
 
+
+## Describes what the player is carrying, in words: "12 leaves",
+## "5 apples", "8 leaves and 4 apples".
+##
+## Counts are grouped by NOUN, not by seed, so narra and tropical almond
+## leaves read as one "9 leaves" rather than being listed twice. Singular
+## is handled too, so a single apple never shows as "1 apples".
+func _describe_harvest() -> String:
+	var by_noun := {}
+	var order : Array[String] = []
+
+	for seed_key in leaves_collected_by_type.keys():
+		var count := int(leaves_collected_by_type[seed_key])
+		if count <= 0:
+			continue
+		var info : Dictionary = SEED_CATALOG.get(seed_key, {})
+		var singular := String(info.get("harvest_noun", "leaf"))
+		var plural := String(info.get("harvest_noun_plural", "leaves"))
+		if not by_noun.has(singular):
+			by_noun[singular] = {"count": 0, "plural": plural}
+			order.append(singular)
+		by_noun[singular]["count"] = int(by_noun[singular]["count"]) + count
+
+	if order.is_empty():
+		return "nothing"
+
+	var parts : Array[String] = []
+	for singular in order:
+		var count := int(by_noun[singular]["count"])
+		var word := singular if count == 1 else String(by_noun[singular]["plural"])
+		parts.append("%d %s" % [count, word])
+
+	if parts.size() == 1:
+		return parts[0]
+
+	# "8 leaves and 4 apples"; with three or more, "a, b and c".
+	var last : String = parts[parts.size() - 1]
+	parts.remove_at(parts.size() - 1)
+	return "%s and %s" % [", ".join(parts), last]
+
 # Called by the NPC's Area2D when player enters/exits
 func set_near_npc(value: bool) -> void:
 	near_npc = value
@@ -541,7 +677,7 @@ func set_near_npc(value: bool) -> void:
 
 func show_sell_prompt() -> void:
 	if leaf_count <= 0:
-		Toast.show_message("You have no leaves to sell. Collect some from your trees first.")
+		Toast.show_message("You have nothing to sell. Collect leaves or fruit from your trees first.")
 		return
 
 	var total = _compute_sell_total()
@@ -560,7 +696,7 @@ func show_sell_prompt() -> void:
 	sell_text.add_theme_color_override("font_outline_color", Color("#5A3825"))
 
 	# Set the message
-	sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+	sell_text.text = "Sell %s for %d coins?" % [_describe_harvest(), total]
 
 	# Show the panel
 	sell_panel.visible = true
@@ -568,10 +704,13 @@ func show_sell_prompt() -> void:
 func _on_yes_sell() -> void:
 	var sold = leaf_count
 	var sold_by_type = leaves_collected_by_type.duplicate()
+	# Taken BEFORE the sale clears the sack — afterwards there is nothing
+	# left to describe and the toast would read "Sold nothing for 30 coins".
+	var sold_text := _describe_harvest()
 	sell_panel.visible = false
 
 	if sold <= 0:
-		Toast.show_message("You have no leaves to sell.")
+		Toast.show_message("You have nothing to sell.")
 		return
 
 	if Api.is_logged_in():
@@ -581,7 +720,7 @@ func _on_yes_sell() -> void:
 			leaves_collected_by_type = {}
 			coins = res.get("coin_balance", coins)
 			Sfx.play("coins")
-			Toast.success("Sold %d leaves for %d coins!" % [sold, int(res.get("coins_earned", 0))])
+			Toast.success("Sold %s for %d coins!" % [sold_text, int(res.get("coins_earned", 0))])
 			Tutorial.notify_action("sell")
 		else:
 			# Leaves are NOT cleared on failure, so the player can retry.
@@ -593,7 +732,7 @@ func _on_yes_sell() -> void:
 		leaf_count = 0
 		leaves_collected_by_type = {}
 		Sfx.play("coins")
-		Toast.warn("Sold for %d coins locally — log in to save your progress." % earned)
+		Toast.warn("Sold %s for %d coins locally — log in to save your progress." % [sold_text, earned])
 		Tutorial.notify_action("sell")
 
 	_update_ui()
@@ -635,7 +774,7 @@ func _update_ui() -> void:
 
 	if sell_panel.visible and near_npc and leaf_count > 0:
 		var total = _compute_sell_total()
-		sell_text.text = "Sell %d leaves for %d coins?" % [leaf_count, total]
+		sell_text.text = "Sell %s for %d coins?" % [_describe_harvest(), total]
 
 	# Keep the My Impact bar in step with the coin counter. This is a local
 	# calculation — no network call — so it's cheap to run on every UI update.

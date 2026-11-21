@@ -24,10 +24,15 @@ extends Panel
 # Requires the "Toast" autoload for on-screen messages.
 # ============================================================
 
-var _coins_per_sapling := 10000
+var _coins_per_sapling := 12000
 var _progress_to_next := 0
 var _can_afford := 0
 var _sponsoring := false
+
+## How many saplings the platform's recorded revenue can still pay for.
+## -1 means the server did not tell us, in which case the panel behaves
+## exactly as it did before and lets the server decide.
+var _saplings_available := -1
 
 
 func _ready() -> void:
@@ -55,6 +60,14 @@ func _on_sponsor_button_pressed() -> void:
 		Toast.warn("Not enough coins yet — you need %s more to sponsor a sapling." % _commas(short))
 		return
 
+	# The player has the coins, but the platform has no funded tree left to
+	# give. Worth saying plainly: this is not their fault and nothing they
+	# do in the game will change it, so "try again later" is the honest
+	# instruction rather than "earn more coins".
+	if _saplings_available == 0:
+		Toast.warn("Every funded sapling is claimed right now. More open up as SILONG receives support.")
+		return
+
 	_sponsoring = true
 	$SponsorButton.disabled = true
 
@@ -63,8 +76,14 @@ func _on_sponsor_button_pressed() -> void:
 	_sponsoring = false
 
 	if res.get("ok", false):
-		Sfx.play("claim")
 		Toast.success("Sapling sponsored! An NGO partner will plant it for real.")
+	elif String(res.get("code", "")) == "FUNDING_LIMIT":
+		# Another player claimed the last funded tree between our refresh
+		# and this request. The server's message already names how many are
+		# left, so it is shown as written.
+		_saplings_available = int(res.get("saplings_available", 0))
+		Toast.warn(String(res.get("error", "No funded saplings left right now.")))
+		ImpactManager.refresh_progress()
 	elif res.has("required") and res.has("current"):
 		var missing := int(res["required"]) - int(res["current"])
 		Toast.warn("Not enough coins yet — you need %s more to sponsor a sapling." % _commas(missing))
@@ -75,9 +94,10 @@ func _on_sponsor_button_pressed() -> void:
 
 
 func _on_progress_updated(data: Dictionary) -> void:
-	_coins_per_sapling = maxi(1, int(data.get("coins_per_sapling", 10000)))
+	_coins_per_sapling = maxi(1, int(data.get("coins_per_sapling", 12000)))
 	_progress_to_next = int(data.get("progress_to_next_sapling", 0))
 	_can_afford = int(data.get("can_afford_saplings", 0))
+	_saplings_available = int(data.get("saplings_available", -1))
 
 	var bar := get_node_or_null("ProgressBar") as ProgressBar
 	var progress_label := get_node_or_null("ProgressLabel") as Label
@@ -92,7 +112,9 @@ func _on_progress_updated(data: Dictionary) -> void:
 		bar.value = 100 if _can_afford >= 1 else int(data.get("progress_percent", 0))
 
 	if progress_label != null:
-		if _can_afford >= 1:
+		if _can_afford >= 1 and _saplings_available == 0:
+			progress_label.text = "Ready — waiting for funding"
+		elif _can_afford >= 1:
 			progress_label.text = "Ready! %d sapling%s available" % [
 				_can_afford, "" if _can_afford == 1 else "s"
 			]
@@ -105,9 +127,12 @@ func _on_progress_updated(data: Dictionary) -> void:
 		stats_label.text = "Saplings sponsored: %d" % int(data.get("total_saplings_sponsored", 0))
 
 	# Dim the button when it can't do anything, so the UI reads honestly.
+	# Two separate reasons it may be unusable: the player has too few coins,
+	# or the platform has no funded tree left.
 	if sponsor_btn != null and not _sponsoring:
-		sponsor_btn.disabled = _can_afford < 1
-		sponsor_btn.modulate = Color(1, 1, 1, 1) if _can_afford >= 1 else Color(1, 1, 1, 0.55)
+		var usable := _can_afford >= 1 and _saplings_available != 0
+		sponsor_btn.disabled = not usable
+		sponsor_btn.modulate = Color(1, 1, 1, 1) if usable else Color(1, 1, 1, 0.55)
 
 
 ## 9805 -> "9,805"

@@ -28,9 +28,15 @@ signal progress_updated(data: Dictionary)
 var progress_data : Dictionary = {}
 
 ## Cached from the server so local recalculation is possible.
-var coins_per_sapling : int = 10000
+var coins_per_sapling : int = 12000
 var total_saplings_sponsored : int = 0
 var _has_server_data : bool = false
+
+## How many saplings the platform's recorded revenue can still pay for.
+## -1 means the server has not told us yet, and the panel then behaves as
+## it did before and lets the server decide.
+var saplings_available : int = -1
+var funds_available_php : float = 0.0
 
 
 ## Pulls authoritative numbers from the backend. Call on login, and after
@@ -42,8 +48,10 @@ func refresh_progress() -> void:
 	var res = await Api.get_conversion_progress()
 	if res.get("ok", false):
 		progress_data = res
-		coins_per_sapling = int(res.get("coins_per_sapling", 10000))
+		coins_per_sapling = int(res.get("coins_per_sapling", 12000))
 		total_saplings_sponsored = int(res.get("total_saplings_sponsored", 0))
+		saplings_available = int(res.get("saplings_available", -1))
+		funds_available_php = float(res.get("funds_available_php", 0.0))
 		_has_server_data = true
 		progress_updated.emit(progress_data)
 	else:
@@ -55,11 +63,16 @@ func refresh_progress() -> void:
 ## stays in step with what the player can see.
 func update_from_coins(coins: int) -> void:
 	if coins_per_sapling <= 0:
-		coins_per_sapling = 10000
+		coins_per_sapling = 12000
 
 	var progress_to_next : int = coins % coins_per_sapling
 	var can_afford : int = int(floor(float(coins) / float(coins_per_sapling)))
 
+	# saplings_available and funds_available_php are carried through from
+	# the last server refresh. This dictionary used to be built from scratch
+	# without them, so the panel forgot how many trees were funded every
+	# time the coin counter moved -- which is every few seconds while
+	# collecting leaves.
 	progress_data = {
 		"coin_balance": coins,
 		"coins_per_sapling": coins_per_sapling,
@@ -67,6 +80,8 @@ func update_from_coins(coins: int) -> void:
 		"progress_percent": int(round(float(progress_to_next) / float(coins_per_sapling) * 100.0)),
 		"can_afford_saplings": can_afford,
 		"total_saplings_sponsored": total_saplings_sponsored,
+		"saplings_available": saplings_available,
+		"funds_available_php": funds_available_php,
 		"ok": true
 	}
 	progress_updated.emit(progress_data)

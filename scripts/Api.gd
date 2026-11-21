@@ -28,6 +28,11 @@ const SERVER_ROOT := "https://silong-website-production.up.railway.app"
 const BASE_URL := SERVER_ROOT + "/api/game"
 const PACKAGES_URL := SERVER_ROOT + "/api/packages"
 
+## Emitted when the backend reports this device has been signed out
+## because the account was used to sign in somewhere else. UIController
+## listens for it and returns the player to the login screen.
+signal session_replaced(message: String)
+
 var token: String = ""
 var player_id: int = -1
 var username: String = ""
@@ -109,7 +114,37 @@ func _request_full(url: String, method: int, body: Dictionary = {}, auth: bool =
 		var msg = "Request failed (%d)" % response_code
 		if typeof(parsed) == TYPE_DICTIONARY and parsed.has("error"):
 			msg = parsed["error"]
-		return {"ok": false, "error": msg}
+
+		# SIGNED OUT FROM ANOTHER DEVICE.
+		#
+		# The backend allows one active session per account. When someone
+		# signs in elsewhere, every token issued earlier stops working and
+		# the server answers 401 with this code.
+		#
+		# The saved session is cleared here rather than left on disk. A dead
+		# token would otherwise be reloaded on the next launch and fail every
+		# request with no explanation, which looks to the player like the
+		# game is simply broken.
+		#
+		# The token check stops this firing once per in-flight request:
+		# several calls can be waiting at the same moment, and the player
+		# should be told once, not five times.
+		if response_code == 401 and typeof(parsed) == TYPE_DICTIONARY \
+				and String(parsed.get("code", "")) == "SESSION_REPLACED":
+			if token != "":
+				logout()
+				session_replaced.emit(msg)
+
+		# Carry the server's own fields through instead of flattening every
+		# failure to a message. A refusal often says something useful --
+		# FUNDING_LIMIT arrives with how many saplings are actually left --
+		# and a caller cannot act on what it never receives.
+		var out := {"ok": false, "error": msg}
+		if typeof(parsed) == TYPE_DICTIONARY:
+			for k in parsed.keys():
+				if k != "ok" and k != "error":
+					out[k] = parsed[k]
+		return out
 
 func _request(path: String, method: int, body: Dictionary = {}, auth: bool = true) -> Dictionary:
 	return await _request_full(BASE_URL + path, method, body, auth)

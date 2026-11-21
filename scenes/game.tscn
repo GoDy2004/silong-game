@@ -40,6 +40,8 @@
 [ext_resource type="PackedScene" uid="uid://d2i24bqculs15" path="res://scenes/Inventory.tscn" id="36_inventory"]
 [ext_resource type="Texture2D" uid="uid://dguveiljheusa" path="res://assets/icons/Shovel.png" id="38_8ool0"]
 [ext_resource type="Script" uid="uid://d07c88ftwrcyp" path="res://scripts/ShovelButton.gd" id="39_8ool0"]
+[ext_resource type="Script" uid="uid://c2bpf0wa53o3c" path="res://scripts/SprintPanel.gd" id="40_05nbr"]
+[ext_resource type="Texture2D" uid="uid://baqnelqam1vea" path="res://assets/icons/Sprint_icon.png" id="41_0sl42"]
 [ext_resource type="AudioStream" uid="uid://2dngdfnc4uy0" path="res://assets/sfx/Game Background Music.mp3" id="41_8ool0"]
 [ext_resource type="Script" uid="uid://blm8uqkssryha" path="res://scripts/TreeReminder.gd" id="42_pr1ej"]
 
@@ -771,12 +773,12 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
-bg_color = Color(0.24760383, 0.62806904, 0.7333172, 1)
+bg_color = Color(0.6039216, 0.5137255, 0.48235294, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.074841835, 0.25993088, 0.31046635, 1)
+border_color = Color(0.41960785, 0.30588236, 0.1882353, 1)
 corner_radius_top_right = 15
 corner_radius_bottom_left = 15
 
@@ -785,14 +787,14 @@ font_names = PackedStringArray("Arial Rounded MT")
 subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fedci"]
-bg_color = Color(0.14105165, 0.4145162, 0.49039608, 1)
+bg_color = Color(0.41960785, 0.30588236, 0.1882353, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qswn"]
-bg_color = Color(0.051267304, 0.20304522, 0.24500257, 1)
+bg_color = Color(0.6873178, 0.559804, 0.24815688, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -927,16 +929,17 @@ anchor_left = 0.65500003
 anchor_top = 0.49100003
 anchor_right = 0.65500003
 anchor_bottom = 0.49100003
-offset_left = -133.56006
-offset_top = -74.16803
-offset_right = 161.43994
-offset_bottom = 70.83197
+offset_left = -188.56006
+offset_top = -78.16803
+offset_right = 122.43994
+offset_bottom = 66.83197
 
 [node name="SellBackground" type="TextureRect" parent="CanvasLayer/SellPanel" unique_id=1728680897]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = -1
+anchor_right = 1.2090001
 anchor_bottom = 1.0
+offset_right = 0.0009765625
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_gxtfn")
@@ -949,16 +952,16 @@ anchor_left = 0.46800002
 anchor_top = 0.41500002
 anchor_right = 0.46800002
 anchor_bottom = 0.41500002
-offset_left = -109.06004
+offset_left = -118.06004
 offset_top = -29.17501
-offset_right = 126.93996
+offset_right = 117.93997
 offset_bottom = 17.82499
 
 [node name="YesButton" type="Button" parent="CanvasLayer/SellPanel" unique_id=1352103447]
 layout_mode = 0
-offset_left = 32.0
+offset_left = 67.0
 offset_top = 80.0
-offset_right = 132.0
+offset_right = 167.0
 offset_bottom = 130.0
 text = "YES"
 icon = ExtResource("18_twgab")
@@ -968,9 +971,9 @@ expand_icon = true
 
 [node name="NoButton" type="Button" parent="CanvasLayer/SellPanel" unique_id=878953428]
 layout_mode = 0
-offset_left = 164.0
+offset_left = 199.0
 offset_top = 80.0
-offset_right = 264.0
+offset_right = 299.0
 offset_bottom = 130.0
 text = "NO
 "
@@ -1068,9 +1071,9 @@ expand_mode = 2
 
 [node name="SeedLabel" type="Label" parent="CanvasLayer/InventoryPanel" unique_id=1595843025]
 layout_mode = 0
-offset_top = 95.0
+offset_top = 112.0
 offset_right = 125.0
-offset_bottom = 119.0
+offset_bottom = 136.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "Seeds: 5"
@@ -1410,6 +1413,27 @@ scale = Vector2(0.11380729, 0.11270348)
 texture_normal = ExtResource("38_8ool0")
 stretch_mode = 5
 script = ExtResource("39_8ool0")
+
+[node name="SprintPanel" type="Control" parent="CanvasLayer" unique_id=1882960684]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1084.0
+offset_top = 310.0
+offset_right = 1148.0
+offset_bottom = 373.0
+script = ExtResource("40_05nbr")
+
+[node name="Button" type="Button" parent="CanvasLayer/SprintPanel" unique_id=1885247742]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -8.0
+offset_right = 476.672
+offset_bottom = 472.57
+scale = Vector2(0.12056787, 0.12542222)
+icon = ExtResource("41_0sl42")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=222931019]
 position = Vector2(1159, 774)

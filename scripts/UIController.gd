@@ -21,19 +21,24 @@ func _ready() -> void:
 	menu_button.pressed.connect(_toggle_menu)
 	inventory_click_area.pressed.connect(inventory_selector.open_inventory)
 
+	# Someone signing in to this account on another device invalidates this
+	# device's token. Api clears the saved session and emits; the handler at
+	# the end of this file explains it and returns to the login screen.
+	Api.session_replaced.connect(_on_session_replaced)
+
 	# ---- Menu internal buttons ----
 	menu.get_node("CloseMenuButton").pressed.connect(_close_menu)
 	menu.get_node("MenuPanel/logoutButton").pressed.connect(_on_logout_pressed)
 
-	# leaderboardButton / settingButton / pogButton: no destination screens
-	# exist yet (see Phase 2 roadmap — 2.2 leaderboard screen is still
-	# pending). Wired to a stub for now so tapping them doesn't silently
-	# do nothing with no feedback.
+	# Every menu button now has a destination screen.
 	menu.get_node("MenuPanel/pogButton").pressed.connect(_on_pog_button_pressed)
 	menu.get_node("MenuPanel/leaderboardButton").pressed.connect(_on_leaderboard_button_pressed)
 	menu.get_node("MenuPanel/achie-and-badges_button").pressed.connect(_on_achievements_button_pressed)
-	menu.get_node("MenuPanel/settingButton").pressed.connect(_stub.bind("Settings"))
-	menu.get_node("MenuPanel/pogButton").pressed.connect(_stub.bind("POG"))
+	menu.get_node("MenuPanel/settingButton").pressed.connect(_on_settings_button_pressed)
+
+	# The pogButton line that used to sit here connected the stub as WELL as
+	# the real handler two lines above, so every tap opened the gallery and
+	# printed "POG screen isn't built yet." at the same time. Removed.
 
 	# ---- Seed Shop tab switching ----
 	# "Button" / "Button2" are the Plants/Fruits tab toggles built into
@@ -68,8 +73,60 @@ func _on_logout_pressed() -> void:
 	Api.logout()
 	get_tree().change_scene_to_file("res://scenes_intro/LoginPage.tscn")
 
+## Placeholder for any menu button wired up before its screen exists.
+## Nothing uses it at the moment -- kept so a new button can be given
+## visible feedback in one line instead of appearing broken.
 func _stub(label: String) -> void:
 	print(label, " screen isn't built yet.")
+
+
+# ---------------- Settings ----------------
+
+# Loaded by UID rather than by path. The UID is written inside
+# Settings.tscn itself, so moving or renaming the file does not break
+# this; the path list below is the fallback for a rebuilt UID cache.
+const SETTINGS_SCENE_UID := "uid://4waq85xjavoj"
+const SETTINGS_SCENE_PATHS: Array[String] = [
+	"res://scenes/Settings.tscn",
+	"res://Settings/Settings.tscn",
+	"res://Menu/Settings.tscn",
+	"res://scenes_intro/Settings.tscn",
+	"res://Settings.tscn",
+]
+var _settings: Control = null
+
+func _on_settings_button_pressed() -> void:
+	if _settings == null or not is_instance_valid(_settings):
+		# Use an instance already placed in the scene, if there is one.
+		_settings = find_child("Settings", true, false) as Control
+		if _settings == null:
+			_settings = get_tree().current_scene.find_child("Settings", true, false) as Control
+
+	if _settings == null:
+		var scene: PackedScene = null
+		if ResourceLoader.exists(SETTINGS_SCENE_UID):
+			scene = load(SETTINGS_SCENE_UID)
+		if scene == null:
+			for p: String in SETTINGS_SCENE_PATHS:
+				if ResourceLoader.exists(p):
+					scene = load(p)
+					break
+		if scene == null:
+			push_error("Settings.tscn not found. Add its real path to "
+				+ "SETTINGS_SCENE_PATHS in UIController.gd.")
+			return
+		_settings = scene.instantiate()
+		# Must be added to a CanvasLayer. Under the Node2D scene root a
+		# Control renders in WORLD space and ends up off-screen.
+		add_child(_settings)
+
+	_close_menu()
+	if _settings.has_method("toggle_panel"):
+		_settings.toggle_panel()
+	else:
+		push_warning("Settings: Settings.gd is not attached to the root of "
+			+ "Settings.tscn, so the volume bars will not respond.")
+		_settings.visible = not _settings.visible
 
 const LEADERBOARD_SCENE := "res://scenes/Leaderboard.tscn"
 var _leaderboard: Control = null
@@ -211,24 +268,6 @@ func _commas(n: int) -> String:
 			out = "," + out
 	return out
 	
-# ============================================================
-# PROOF OF GALLERY — ADD-ONLY PATCH for scripts/UIController.gd
-#
-# Paste this at the END of your own UIController.gd. Do not replace the
-# whole file: that is what wiped your Achievements wiring.
-#
-# Then make ONE change up in _ready(). Find this line:
-#
-#     menu.get_node("MenuPanel/pogButton").pressed.connect(_stub.bind("POG"))
-#
-# and change the handler to the new one:
-#
-#     menu.get_node("MenuPanel/pogButton").pressed.connect(_on_pog_button_pressed)
-#
-# Leave every other line in _ready() exactly as it is — including the
-# achievements button, the leaderboard, the settings stub and the seed
-# shop. Nothing else in your file needs touching.
-# ============================================================
 
 
 # ---------------- Proof of Gallery ----------------
@@ -261,7 +300,7 @@ const POG_SCENE := "res://scenes/Proof_of_Gallery.tscn"
 # the planting gallery. To drop the player straight onto the photographs
 # instead, put "/gallery" on the end.
 # ------------------------------------------------------------
-const PUBLIC_PORTAL_URL := "http://localhost:5173/"
+const PUBLIC_PORTAL_URL := "https://silong-ten.vercel.app/gallery"
 
 var _pog: Control = null
 
@@ -371,3 +410,27 @@ func _on_pog_website_pressed() -> void:
 		push_error("shell_open(%s) failed with code %d" % [PUBLIC_PORTAL_URL, err])
 	else:
 		Toast.success("Opening the SILONG website in your browser.")
+
+
+# ---------------- Signed out from another device ----------------
+#
+# The backend allows one active session per account, because the game saves
+# the farm to the server every few seconds. With the same account open on
+# two devices each would overwrite the other and whichever wrote last would
+# win, destroying trees, leaves and coins with no error shown to anybody.
+
+func _on_session_replaced(message: String) -> void:
+	# Stop the timers first. The token is already dead, so every autosave
+	# and coin sync from here would fail and spam the log. The player's real
+	# progress is safe on the server under the device that signed in.
+	var players := get_tree().get_nodes_in_group("player")
+	if not players.is_empty():
+		var p = players[0]
+		if "autosave_timer" in p and p.autosave_timer != null:
+			p.autosave_timer.stop()
+		if "coin_sync_timer" in p and p.coin_sync_timer != null:
+			p.coin_sync_timer.stop()
+
+	Toast.error(message)
+	await get_tree().create_timer(2.5).timeout
+	get_tree().change_scene_to_file("res://scenes_intro/LoginPage.tscn")

@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://4waq85xjavoj"]
+
+[ext_resource type="Texture2D" uid="uid://7ayhblgodldp" path="res://assets/Settings/sound.png" id="1_8e7v8"]
+[ext_resource type="Script" uid="uid://c3x6leviveq68" path="res://scripts/Settings.gd" id="1_j1j16"]
+[ext_resource type="Texture2D" uid="uid://bp8n78kgeseql" path="res://assets/Settings/settings-progress.png" id="2_j1j16"]
+[ext_resource type="Texture2D" uid="uid://dvvrrmhbqi5u1" path="res://assets/Settings/no-sound.png" id="3_slqrs"]
+[ext_resource type="Texture2D" uid="uid://epd8ofbbn457" path="res://assets/Settings/music.png" id="4_y661j"]
+[ext_resource type="Texture2D" uid="uid://cd6vab4gg2y0o" path="res://assets/Settings/no-music.png" id="5_3ba70"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2g58"]
+bg_color = Color(0.47843137, 0.7176471, 0.4392157, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+
+[sub_resource type="SystemFont" id="SystemFont_sq8v1"]
+font_names = PackedStringArray("Cooper")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_sdrft"]
+font_names = PackedStringArray("Dubai")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq8v1"]
+bg_color = Color(0.972549, 0.8980392, 0.77254903, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdrft"]
+bg_color = Color(0.45395988, 0.2508379, 0.0629607, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kfp2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Settings" type="Control" unique_id=611622043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j1j16")
+
+[node name="Panel" type="Panel" parent="." unique_id=363539813]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 184.0
+offset_right = 828.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m2g58")
+
+[node name="title-shadow" type="Label" parent="Panel" unique_id=131281431]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 36.0
+offset_right = 343.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.24705882, 0.31764707, 0.29803923, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 35
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="settings-title" type="Label" parent="Panel" unique_id=1154917341]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 34.0
+offset_right = 367.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.9490196, 1, 0.7411765, 1)
+theme_override_fonts/font = SubResource("SystemFont_sq8v1")
+theme_override_font_sizes/font_size = 35
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music-volume" type="Panel" parent="Panel" unique_id=1743374563]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 90.0
+offset_right = 500.0
+offset_bottom = 163.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ykry")
+
+[node name="music-label" type="Label" parent="Panel/Music-volume" unique_id=395765244]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 19.0
+offset_right = 133.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.2901961, 0.21960784, 0.15686275, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.21960784, 0.15686275, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("SystemFont_sdrft")
+theme_override_font_sizes/font_size = 20
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="music-icon" type="TextureRect" parent="Panel/Music-volume" unique_id=146102385]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 21.0
+offset_right = 50.0
+offset_bottom = 51.0
+texture = ExtResource("1_8e7v8")
+expand_mode = 1
+
+[node name="full-volume" type="Panel" parent="Panel/Music-volume" unique_id=1047339283]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 31.0
+offset_right = 429.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq8v1")
+
+[node name="volume-control" type="Panel" parent="Panel/Music-volume" unique_id=848180644]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 31.0
+offset_right = 200.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="volume-control-arrow" type="TextureRect" parent="Panel/Music-volume" unique_id=2039398373]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 23.0
+offset_right = 206.0
+offset_bottom = 49.0
+texture = ExtResource("2_j1j16")
+expand_mode = 1
+
+[node name="no-music_icon" type="TextureRect" parent="Panel/Music-volume" unique_id=864405774]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 54.0
+offset_bottom = 53.0
+texture = ExtResource("3_slqrs")
+expand_mode = 1
+
+[node name="Sound-volume" type="Panel" parent="Panel" unique_id=1693318999]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 161.0
+offset_right = 500.0
+offset_bottom = 234.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4kfp2")
+
+[node name="sound-label" type="Label" parent="Panel/Sound-volume" unique_id=200802542]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 19.0
+offset_right = 133.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.2901961, 0.21960784, 0.15686275, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.21960784, 0.15686275, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("SystemFont_sdrft")
+theme_override_font_sizes/font_size = 20
+text = "Sound"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sound-icon" type="TextureRect" parent="Panel/Sound-volume" unique_id=830321692]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 21.0
+offset_right = 50.0
+offset_bottom = 51.0
+texture = ExtResource("4_y661j")
+expand_mode = 1
+
+[node name="full-volume" type="Panel" parent="Panel/Sound-volume" unique_id=818353901]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 31.0
+offset_right = 429.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq8v1")
+
+[node name="volume-control" type="Panel" parent="Panel/Sound-volume" unique_id=2061005516]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 31.0
+offset_right = 277.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdrft")
+
+[node name="volume-control-arrow" type="TextureRect" parent="Panel/Sound-volume" unique_id=1802133408]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 23.0
+offset_right = 283.0
+offset_bottom = 49.0
+texture = ExtResource("2_j1j16")
+expand_mode = 1
+
+[node name="no-music_icon" type="TextureRect" parent="Panel/Sound-volume" unique_id=1535511548]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 54.0
+offset_bottom = 53.0
+texture = ExtResource("5_3ba70")
+expand_mode = 1

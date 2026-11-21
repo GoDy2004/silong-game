@@ -644,8 +644,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
-radius = 3.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fipr7"]
+radius = 6.0
+height = 18.0
 
 [node name="Player" type="CharacterBody2D" unique_id=743468842 groups=["player"]]
 collision_layer = 3
@@ -654,12 +655,12 @@ script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738401272]
 sprite_frames = SubResource("SpriteFrames_qlg0r")
-animation = &"hoe_animup"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=691566376]
-position = Vector2(0, 4)
-shape = SubResource("CircleShape2D_g2els")
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_fipr7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1575576436]
 zoom = Vector2(3, 3)
