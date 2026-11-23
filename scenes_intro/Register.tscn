@@ -38,6 +38,20 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyqdc"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4di1u"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yq7k6"]
 bg_color = Color(0.5723678, 0.73702615, 0.5488452, 1)
 corner_radius_top_left = 5
@@ -72,6 +86,20 @@ msdf_pixel_range = 19
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myc6b"]
 bg_color = Color(0.57254905, 0.7372549, 0.54901963, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71qmm"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4cn3"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -134,6 +162,8 @@ theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_gcjqx")
 theme_override_font_sizes/font_size = 23
 theme_override_styles/normal = SubResource("StyleBoxFlat_8cnpp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eyqdc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4di1u")
 text = "Sign In"
 
 [node name="Panel2" type="Panel" parent="Panel" unique_id=560268571]
@@ -318,6 +348,8 @@ theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_dkggy")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_myc6b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_71qmm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v4cn3")
 text = "Register"
 
 [node name="StatusLabel" type="Label" parent="Panel" unique_id=1976428145]

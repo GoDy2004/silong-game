@@ -169,18 +169,20 @@ func _new_plugin_object(cls: String) -> Object:
 	var path := _find_class_path(cls)
 	if path == "":
 		return null
-	var script = load(path)
-	return script.new() if script != null else null
+	# loaded, not script: every Object already has a "script" property and
+	# a local of that name shadows it.
+	var loaded = load(path)
+	return loaded.new() if loaded != null else null
 
 
 func _enum_value(cls: String, enum_name: String, key: String):
 	var path := _find_class_path(cls)
 	if path == "":
 		return null
-	var script = load(path)
-	if script == null:
+	var loaded = load(path)
+	if loaded == null:
 		return null
-	var consts: Dictionary = script.get_script_constant_map()
+	var consts: Dictionary = loaded.get_script_constant_map()
 	var e = consts.get(enum_name)
 	if typeof(e) == TYPE_DICTIONARY:
 		return e.get(key)

@@ -293,7 +293,11 @@ func _build_row(entry: Dictionary) -> Control:
 	var row := Panel.new()
 	row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
 
-	var is_me := int(entry.get("player_id", -1)) == Api.player_id
+	# Annotated rather than inferred. Api is an autoload, and GDScript does
+	# not give Api.player_id a static type at parse time, so the comparison
+	# is a Variant and ":=" has nothing to infer from -- which stops this
+	# whole file compiling, taking the Leaderboard screen with it.
+	var is_me: bool = int(entry.get("player_id", -1)) == Api.player_id
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(1, 0.87, 0.55) if is_me else Color(0.93, 0.86, 0.75)
 	style.corner_radius_top_left = 4
@@ -376,11 +380,13 @@ func _show_message(msg: String) -> void:
 	_rows_box.add_child(_status)
 
 
-func _set_user_strip(rank: String, name: String, saplings: String, coins: String) -> void:
+## player_name, not name: every Node already has a "name" property and a
+## parameter of that name shadows it for the whole function.
+func _set_user_strip(rank: String, player_name: String, saplings: String, coins: String) -> void:
 	if _user_labels.size() < 4:
 		return
 	_user_labels[0].text = rank
-	_user_labels[1].text = name
+	_user_labels[1].text = player_name
 	_user_labels[2].text = saplings
 	_user_labels[3].text = coins
 

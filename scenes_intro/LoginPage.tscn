@@ -32,6 +32,20 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ifkc"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dv7ew"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="SystemFont" id="SystemFont_idtie"]
 font_names = PackedStringArray("Monospace")
 font_weight = 999
@@ -81,6 +95,23 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sl42"]
+bg_color = Color(0.39652652, 0.54400903, 0.37713444, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4di1u"]
+bg_color = Color(0.39607844, 0.54509807, 0.3764706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="SystemFont" id="SystemFont_eyqdc"]
+font_names = PackedStringArray("Monospace")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqbt3"]
 bg_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 corner_radius_top_left = 20
@@ -129,6 +160,8 @@ theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_krouy")
 theme_override_font_sizes/font_size = 23
 theme_override_styles/normal = SubResource("StyleBoxFlat_64ncf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ifkc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dv7ew")
 text = "Register"
 
 [node name="SignIn_Label" type="Label" parent="Panel" unique_id=211427289]
@@ -248,18 +281,22 @@ theme_override_colors/font_color = Color(0.14509805, 0.25882354, 0.12941177, 1)
 theme_override_fonts/font = SubResource("SystemFont_oqjbs")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_q1bof")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0sl42")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4di1u")
 text = "Login"
 metadata/_edit_use_anchors_ = true
 
 [node name="StatusLabel" type="Label" parent="Panel" unique_id=1870723027]
 layout_mode = 0
 offset_left = 700.0
-offset_top = 482.0
+offset_top = 498.0
 offset_right = 1058.0
-offset_bottom = 512.0
+offset_bottom = 528.0
 theme_override_colors/font_color = Color(0.85, 0.2, 0.2, 1)
+theme_override_fonts/font = SubResource("SystemFont_eyqdc")
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="or_continue_with" type="Label" parent="Panel" unique_id=946519108]

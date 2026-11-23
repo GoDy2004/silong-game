@@ -30,7 +30,7 @@ extends Control
 @onready var _bar_bg: Panel = get_node_or_null("Background/Weekly-Progress/achievement-record_1")
 @onready var _bar_fill: Panel = get_node_or_null("Background/Weekly-Progress/achievement-record_2")
 
-var _close_button: Button
+var _close_button: BaseButton
 var _status_label: Label
 var _week_label: Label
 var _row_template: PanelContainer
@@ -41,7 +41,7 @@ func _ready() -> void:
 		push_error("WeeklyTaskUI: could not find Background/TaskScroll/TaskList — check the scene layout.")
 		return
 
-	_close_button = find_child("CloseButton", true, false) as Button
+	_close_button = _find_close_button()
 	_status_label = find_child("StatusLabel", true, false) as Label
 	_week_label = find_child("WeekLabel", true, false) as Label
 
@@ -51,8 +51,7 @@ func _ready() -> void:
 	for c in _task_list.get_children():
 		c.queue_free()
 
-	if _close_button != null:
-		_close_button.pressed.connect(close_panel)
+	_wire_close_button()
 
 	hide()
 
@@ -64,6 +63,78 @@ func _exit_tree() -> void:
 	if _row_template != null and not _row_template.is_inside_tree():
 		_row_template.queue_free()
 		_row_template = null
+
+
+# ---------------- The close button ----------------
+
+## Looked for under several names. The scene calls it "close-button"; this
+## script used to look only for "CloseButton", found nothing, and so the
+## button sat there doing nothing at all.
+const CLOSE_BUTTON_NAMES := ["close-button", "CloseButton", "Close", "close"]
+
+func _find_close_button() -> BaseButton:
+	for n: String in CLOSE_BUTTON_NAMES:
+		var found := find_child(n, true, false) as BaseButton
+		if found != null:
+			return found
+	return null
+
+
+## Wires whichever close button the scene has.
+##
+## The one in WeeklyTaskUI.tscn is nearly the size of the screen and lies
+## BEHIND the panel, which makes it a backdrop: it is there so that a tap
+## away from the window dismisses it. Connecting "pressed" straight to
+## close_panel() would be wrong, because Background is a TextureRect and a
+## TextureRect passes clicks through by default -- so tapping the header,
+## the progress bar or any empty part of the panel would reach the backdrop
+## and shut the panel while the player was reading it.
+##
+## A backdrop therefore closes only on taps that land outside the panel.
+## A close button small enough not to enclose the panel is an ordinary
+## button and is wired to "pressed" as usual.
+func _wire_close_button() -> void:
+	if _close_button == null:
+		push_warning("WeeklyTaskUI: no close button found under any of %s."
+			% str(CLOSE_BUTTON_NAMES))
+		return
+
+	var bg := get_node_or_null("Background") as Control
+	if bg != null and _close_button.get_global_rect().encloses(bg.get_global_rect()):
+		_close_button.mouse_filter = Control.MOUSE_FILTER_STOP
+		_close_button.gui_input.connect(_on_backdrop_input)
+	else:
+		_close_button.pressed.connect(_on_close_pressed)
+
+
+func _on_close_pressed() -> void:
+	if has_node("/root/Sfx"):
+		Sfx.play("click")
+	close_panel()
+
+
+func _on_backdrop_input(event: InputEvent) -> void:
+	if _close_button == null:
+		return
+	# Annotated, not inferred: "pressed" is not a property of InputEvent, so
+	# the expression is a Variant and ":=" has nothing to infer from -- which
+	# stops the whole file compiling.
+	var is_press: bool = false
+	if event is InputEventMouseButton:
+		is_press = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	elif event is InputEventScreenTouch:
+		is_press = event.pressed
+	if not is_press:
+		return
+
+	var bg := get_node_or_null("Background") as Control
+	if bg != null:
+		# Where the tap landed, in the panel's own coordinates.
+		var pos: Vector2 = event.position if "position" in event else Vector2.ZERO
+		pos += _close_button.get_global_rect().position
+		if bg.get_global_rect().has_point(pos):
+			return      # on the window itself: leave it open
+	_on_close_pressed()
 
 
 # ---------------- Open / close ----------------
@@ -188,6 +259,32 @@ func _build_task_row(task: Dictionary) -> Control:
 			state_label.text = "%d / %d" % [progress, target]
 
 	if reward_btn != null:
+		# for background sa button and corner radius
+		var state_colors = {
+			"normal": Color("#be8c60"),   # Main button color
+			"hover": Color("#a55539"),    # Slightly lighter on hover
+			"pressed": Color("d7a77dff"),  # Slightly darker when clicked
+			"disabled": Color("a16a35ff")  # Muted color when disabled
+		}
+
+		for state in state_colors.keys():
+			var base_style = reward_btn.get_theme_stylebox(state)
+			var style: StyleBoxFlat
+			
+			if base_style is StyleBoxFlat:
+				style = base_style.duplicate()
+			else:
+				style = StyleBoxFlat.new()
+				# Optional: add padding so text isn't cramped
+				style.content_margin_left = 16
+				style.content_margin_right = 16
+				style.content_margin_top = 8
+				style.content_margin_bottom = 8
+			
+			style.bg_color = state_colors[state]
+			style.set_corner_radius_all(12)
+			reward_btn.add_theme_stylebox_override(state, style)
+				
 		if is_claimed:
 			reward_btn.disabled = true
 			reward_btn.modulate = Color(1, 1, 1, 0.45)

@@ -357,24 +357,65 @@ func _prepare_pog(panel: Control) -> void:
 		push_warning("SILONG: 'CONTINUE TO WEBSITE' button not found in %s" % POG_SCENE)
 
 
+const POG_CLOSE_WIDTH := 34.0
+const POG_CLOSE_HEIGHT := 54.0
+const POG_CLOSE_MARGIN := 14.0
+
+const POG_BROWN := Color(0.592, 0.404, 0.251)          # #976740, sampled
+const POG_BROWN_HOVER := Color(0.671, 0.478, 0.318)    # a shade up
+const POG_BROWN_PRESSED := Color(0.486, 0.325, 0.196)  # a shade down
+const POG_GLYPH := Color(1, 1, 1)
+
+
 func _make_pog_close_button() -> Button:
 	var btn := Button.new()
 	btn.name = "ClosePogButton"
 	btn.text = "X"
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	btn.offset_left = -58.0
-	btn.offset_top = 14.0
-	btn.offset_right = -14.0
-	btn.offset_bottom = 58.0
-	btn.add_theme_font_size_override("font_size", 20)
-	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
-		btn.add_theme_color_override(state, Color(0.35, 0.26, 0.21))
-	btn.add_theme_stylebox_override("normal", _round_white(Color(1, 1, 1)))
-	btn.add_theme_stylebox_override("hover", _round_white(Color(0.92, 0.92, 0.92)))
-	btn.add_theme_stylebox_override("pressed", _round_white(Color(0.85, 0.85, 0.85)))
+	btn.offset_left = -(POG_CLOSE_MARGIN + POG_CLOSE_WIDTH)
+	btn.offset_top = POG_CLOSE_MARGIN
+	btn.offset_right = -POG_CLOSE_MARGIN
+	btn.offset_bottom = POG_CLOSE_MARGIN + POG_CLOSE_HEIGHT
+
+	# The X in the mock-up is heavier than a default-weight font draws, and
+	# it fills 46% of the button's width (12 px across a 26 px button). A
+	# semi-bold system font at 28 pt reproduces both on a 34 px button.
+	# "Arial Rounded MT" is the family the rest of the SILONG panels use,
+	# with the others as fallbacks for Android, which does not ship it.
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray([
+		"Arial Rounded MT", "Arial Rounded MT Bold", "Arial", "Roboto",
+		"Helvetica", "DejaVu Sans"])
+	font.font_weight = 700
+	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	btn.add_theme_font_override("font", font)
+	btn.add_theme_font_size_override("font_size", 28)
+	for state: String in ["font_color", "font_hover_color",
+			"font_pressed_color", "font_focus_color"]:
+		btn.add_theme_color_override(state, POG_GLYPH)
+
+	btn.add_theme_stylebox_override("normal", _pog_close_box(POG_BROWN))
+	btn.add_theme_stylebox_override("hover", _pog_close_box(POG_BROWN_HOVER))
+	btn.add_theme_stylebox_override("pressed", _pog_close_box(POG_BROWN_PRESSED))
+	btn.add_theme_stylebox_override("focus", _pog_close_box(POG_BROWN))
+
 	btn.pressed.connect(_close_pog)
 	return btn
+
+
+## A flat rounded rectangle. The radius is taken from the WIDTH, the
+## shorter side, so the corners keep their shape if the size is changed.
+func _pog_close_box(fill: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fill
+	sb.set_corner_radius_all(int(round(POG_CLOSE_WIDTH * 0.31)))
+	# Keeps the X off the edges at any font size.
+	sb.content_margin_left = 2
+	sb.content_margin_right = 2
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	return sb
 
 
 ## The white circular buttons the rest of the HUD uses.

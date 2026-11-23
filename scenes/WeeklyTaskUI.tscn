@@ -5,6 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://cxsc0cjpl7gla" path="res://assets/Weekly-Task/weekly-achievement.png" id="3_tovm5"]
 [ext_resource type="Texture2D" uid="uid://b1548jf2nw6jv" path="res://assets/Weekly-Task/task-icon.png" id="4_tovm5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hi2kj"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0s4e"]
+bg_color = Color(0, 0, 0, 0.10980392)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ykry"]
 bg_color = Color(0.64705884, 0.33333334, 0.22352941, 1)
 corner_radius_top_left = 100
@@ -49,9 +58,15 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
+[sub_resource type="SystemFont" id="SystemFont_0sl42"]
+font_names = PackedStringArray("Arial Rounded MT")
+
 [sub_resource type="SystemFont" id="SystemFont_sq8v1"]
 font_names = PackedStringArray("Arial Rounded MT")
 subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_oaba0"]
+font_names = PackedStringArray("Arial Rounded MT")
 
 [node name="WeeklyTaskUI" type="Control" unique_id=70278808]
 layout_mode = 3
@@ -62,6 +77,24 @@ offset_right = 2507.2288
 offset_bottom = 974.0781
 scale = Vector2(0.46583018, 0.6479159)
 script = ExtResource("1_c6sxm")
+
+[node name="close-button" type="Button" parent="." unique_id=1735489257]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1299.2222
+offset_top = -496.20636
+offset_right = 1233.2819
+offset_bottom = 496.20636
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_tovm5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hi2kj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q0s4e")
 
 [node name="Background" type="TextureRect" parent="." unique_id=233657326]
 layout_mode = 1
@@ -185,8 +218,10 @@ offset_left = 23.350588
 offset_top = 6.6823683
 offset_right = 152.35059
 offset_bottom = 29.68237
-theme_override_font_sizes/font_size = 12
-text = "ari butang ang reward"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_0sl42")
+theme_override_font_sizes/font_size = 15
+text = "+150 coins"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -196,7 +231,7 @@ offset_left = -0.35425568
 offset_top = 32.906998
 offset_right = 169.88928
 offset_bottom = 55.906998
-theme_override_colors/font_color = Color(0.9490196, 0.78431374, 0.6392157, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = SubResource("SystemFont_sq8v1")
 theme_override_font_sizes/font_size = 15
 text = "REWARD"
@@ -253,8 +288,10 @@ offset_left = 23.350588
 offset_top = 6.6823683
 offset_right = 152.35059
 offset_bottom = 29.68237
-theme_override_font_sizes/font_size = 12
-text = "ari butang ang reward"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_oaba0")
+theme_override_font_sizes/font_size = 15
+text = "+150 coins"
 horizontal_alignment = 1
 vertical_alignment = 1
 

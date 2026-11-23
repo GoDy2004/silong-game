@@ -43,9 +43,10 @@ const PAD_Y := 22.0
 ## to see at a glance that the slider is doing anything.
 const SHOW_PERCENT := true
 
-## Adds an X in the panel's top corner. The scene has no close button of
-## its own; tapping outside the panel also closes it.
-const ADD_CLOSE_BUTTON := true
+## The scene provides its own close button; this script never draws one.
+## An earlier version added an X in the corner, which then appeared on top
+## of the button already in Settings.tscn.
+const CLOSE_BUTTON_NAME := "close-button"
 
 var _rows := {}
 var _dragging := ""
@@ -60,6 +61,9 @@ var _percent_labels := {}
 # instead of a broken scene.
 var _audio: Node = null
 var _sfx: Node = null
+
+## The close button belonging to the scene, if there is one.
+var _close_button: BaseButton = null
 
 ## Remembers where a bar was before it was muted, so tapping the icon
 ## again puts it back rather than guessing.
@@ -77,6 +81,7 @@ func _ready() -> void:
 	_sfx = get_node_or_null("/root/Sfx")
 
 	_collect_rows()
+	_close_button = _find_close_button()
 
 	# Let every press reach this node. See the note at the top of the file.
 	var panel := get_node_or_null("Panel") as Control
@@ -85,22 +90,14 @@ func _ready() -> void:
 
 	if SHOW_PERCENT:
 		_build_percent_labels()
-	if ADD_CLOSE_BUTTON:
-		_build_close_button()
+	_wire_close_button()
 
 	if _audio:
 		_audio.changed.connect(_on_audio_changed)
 		_pre_mute["music"] = maxf(_audio.music_volume, 0.1)
 		_pre_mute["sfx"] = maxf(_audio.sfx_volume, 0.1)
 	else:
-		# An error rather than a warning: a warning is yellow and easy to
-		# scroll past, and this failure looks exactly like a working panel
-		# -- the bars still slide, they just control nothing.
-		push_error("Settings: the AudioSettings autoload is missing, so the "
-			+ "bars will move but no volume will change. Add it under "
-			+ "Project Settings > Globals > Autoload: "
-			+ "Path res://scripts/AudioSettings.gd, Node Name AudioSettings.")
-		_show_missing_autoload_banner()
+		_report_missing_audio()
 
 	_refresh()
 
@@ -146,28 +143,35 @@ func _gui_input(event: InputEvent) -> void:
 	# input_devices/pointing/emulate_touch_from_mouse, so a press arrives as
 	# an InputEventScreenTouch as well as an InputEventMouseButton; handling
 	# only the mouse meant a finger on the phone did nothing at all.
+	_handle_pointer(event, event.position if "position" in event else Vector2.ZERO)
+
+
+## Shared by this node and by a full-screen close button, which has to feed
+## its presses back here rather than swallow them. "pos" is always in THIS
+## control's coordinates, whoever received the event.
+func _handle_pointer(event: InputEvent, pos: Vector2) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index != MOUSE_BUTTON_LEFT:
 			return
 		if event.pressed:
-			_begin_press(event.position)
+			_begin_press(pos)
 		else:
 			_on_release()
 		accept_event()
 
 	elif event is InputEventScreenTouch:
 		if event.pressed:
-			_begin_press(event.position)
+			_begin_press(pos)
 		else:
 			_on_release()
 		accept_event()
 
 	elif event is InputEventMouseMotion and _dragging != "":
-		_apply_at(_dragging, event.position)
+		_apply_at(_dragging, pos)
 		accept_event()
 
 	elif event is InputEventScreenDrag and _dragging != "":
-		_apply_at(_dragging, event.position)
+		_apply_at(_dragging, pos)
 		accept_event()
 
 
@@ -384,6 +388,10 @@ func _first_child(parent: Node, names: Array) -> Control:
 
 
 func _make_transparent_to_input(root: Control) -> void:
+	# The scene's own close button is the one thing inside the panel that
+	# must keep receiving presses.
+	if root == _close_button:
+		return
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in root.get_children():
 		if child is Control:
@@ -412,39 +420,88 @@ func _build_percent_labels() -> void:
 		_percent_labels[key] = label
 
 
-func _build_close_button() -> void:
-	var panel := get_node_or_null("Panel") as Control
-	if panel == null:
+## Finds the close button the scene provides, wherever it sits.
+func _find_close_button() -> BaseButton:
+	var n := find_child(CLOSE_BUTTON_NAME, true, false)
+	return n as BaseButton
+
+
+## Wires whichever close button exists.
+##
+## There are two shapes a close button takes, and they need opposite
+## treatment. A small X is just a button: connect "pressed" and be done.
+## A full-screen one is a BACKDROP -- it sits behind the window so that a
+## tap anywhere outside dismisses it -- and connecting "pressed" to close()
+## would be wrong, because it also lies underneath the window, where it
+## would swallow every drag of a volume bar and close the panel instead.
+##
+## So a backdrop is given gui_input rather than pressed: presses landing on
+## the window are handed back to _handle_pointer, and only those landing
+## outside reach the close. Which of the two it is, is decided by geometry
+## rather than by a setting, so renaming or resizing the node in the editor
+## cannot put the script out of step with the scene.
+func _wire_close_button() -> void:
+	if _close_button == null:
+		push_warning("Settings: no node named \"%s\" in the scene, so the "
+			% CLOSE_BUTTON_NAME + "panel can only be closed by tapping "
+			+ "outside it.")
 		return
 
-	var width: float = panel.offset_right - panel.offset_left
-
-	var btn := Button.new()
-	btn.name = "close-button"
-	btn.text = "X"
-	btn.flat = true
-	btn.offset_left = width - 60.0
-	btn.offset_right = width - 16.0
-	btn.offset_top = 14.0
-	btn.offset_bottom = 58.0
-	# STOP, unlike everything else in the panel, so the press lands on the
-	# button instead of passing through to the root as a tap-outside.
-	btn.mouse_filter = Control.MOUSE_FILTER_STOP
-	btn.add_theme_color_override("font_color",
-		Color(0.9490196, 1, 0.7411765, 1))
-	btn.add_theme_color_override("font_hover_color", Color(1, 1, 1, 1))
-	btn.add_theme_font_size_override("font_size", 26)
-	btn.pressed.connect(func():
-		_click()
-		close()
-	)
-	panel.add_child(btn)
+	var panel := get_node_or_null("Panel") as Control
+	if panel and _is_backdrop(_close_button, panel):
+		_close_button.mouse_filter = Control.MOUSE_FILTER_STOP
+		_close_button.gui_input.connect(_on_backdrop_input)
+		# Its own "pressed" is deliberately left unconnected: it fires
+		# wherever the tap landed, including on the bars.
+	else:
+		_close_button.pressed.connect(func():
+			_click()
+			close()
+		)
 
 
-## Says so on the panel itself when the autoload is absent. Without this
-## the panel looks entirely healthy -- the bars move, the percentages
-## change -- while nothing it does reaches the sound at all.
-func _show_missing_autoload_banner() -> void:
+## True when the button lies under the whole window, which is what makes it
+## a backdrop rather than a control of its own.
+func _is_backdrop(btn: Control, panel: Control) -> bool:
+	return btn.get_global_rect().encloses(panel.get_global_rect())
+
+
+func _on_backdrop_input(event: InputEvent) -> void:
+	if _close_button == null:
+		return
+	var pos: Vector2 = event.position if "position" in event else Vector2.ZERO
+	# Into this control's coordinates, which is what _handle_pointer expects.
+	pos += _close_button.get_global_rect().position - get_global_rect().position
+	_handle_pointer(event, pos)
+
+
+## There are two quite different reasons /root/AudioSettings can be absent,
+## and they need opposite remedies. Telling them apart matters: being sent
+## to add an autoload that is already there wastes a great deal of time.
+func _report_missing_audio() -> void:
+	var key := "autoload/AudioSettings"
+	if ProjectSettings.has_setting(key):
+		var path := str(ProjectSettings.get_setting(key)).trim_prefix("*")
+		push_error("Settings: AudioSettings IS registered as an autoload, so "
+			+ "the autoload list is not the problem. No node exists at "
+			+ "/root/AudioSettings, which means " + path + " FAILED TO "
+			+ "COMPILE and the autoload was never created. Scroll to the TOP "
+			+ "of the Output panel, at 0:00:00, for the parse error in that "
+			+ "file -- that is the real fault.")
+		_show_missing_autoload_banner(
+			"AudioSettings failed to compile.\nSee the parse error at the top of Output.")
+	else:
+		push_error("Settings: AudioSettings is not registered as an autoload. "
+			+ "Add it under Project Settings > Globals > Autoload: "
+			+ "Path res://scripts/AudioSettings.gd, Node Name AudioSettings.")
+		_show_missing_autoload_banner(
+			"AudioSettings autoload is missing \u2014 the bars control nothing.\nProject Settings \u203a Globals \u203a Autoload")
+
+
+## Says so on the panel itself. Without this the panel looks entirely
+## healthy -- the bars move, the percentages change -- while nothing it
+## does reaches the sound at all.
+func _show_missing_autoload_banner(message: String) -> void:
 	var panel := get_node_or_null("Panel") as Control
 	if panel == null:
 		return
@@ -452,7 +509,7 @@ func _show_missing_autoload_banner() -> void:
 	var height: float = panel.offset_bottom - panel.offset_top
 	var l := Label.new()
 	l.name = "missing-autoload-banner"
-	l.text = "AudioSettings autoload is missing \u2014 the bars control nothing.\nProject Settings \u203a Globals \u203a Autoload"
+	l.text = message
 	l.offset_left = 20.0
 	l.offset_right = width - 20.0
 	l.offset_top = height - 62.0

@@ -256,15 +256,43 @@ func _try_load_qr(qr_url: String) -> void:
 		return
 
 	var image := Image.new()
-	var load_err := image.load_png_from_buffer(body)
-	if load_err != OK:
-		load_err = image.load_jpg_from_buffer(body)
-	if load_err != OK:
+	if _decode_image(body, image) != OK:
+		push_warning("Shop: the GCash QR served from %s is not a PNG, JPEG "
+			% full_url + "or WebP image, so it cannot be shown. The number "
+			+ "and name above it are unaffected.")
 		return
 
 	var tex := ImageTexture.create_from_image(image)
 	_qr_rect.texture = tex
 	_qr_rect.visible = true
+
+
+## Chooses the decoder from the file's own first bytes.
+##
+## This used to call load_png_from_buffer() first and fall back to JPEG if
+## it failed. The server sends a JPEG, so every visit to the shop logged
+## four decoder errors -- "Not a PNG file", ERR_FILE_CORRUPT and two more --
+## before the fallback quietly succeeded. The QR appeared correctly, but the
+## Output panel read as though something were badly wrong.
+func _decode_image(body: PackedByteArray, image: Image) -> int:
+	if body.size() < 12:
+		return ERR_FILE_CORRUPT
+
+	# PNG .... 89 50 4E 47
+	if body[0] == 0x89 and body[1] == 0x50 and body[2] == 0x4E and body[3] == 0x47:
+		return image.load_png_from_buffer(body)
+
+	# JPEG ... FF D8 FF
+	if body[0] == 0xFF and body[1] == 0xD8 and body[2] == 0xFF:
+		return image.load_jpg_from_buffer(body)
+
+	# WebP ... "RIFF" then "WEBP" at offset 8
+	if body[0] == 0x52 and body[1] == 0x49 and body[2] == 0x46 and body[3] == 0x46 \
+			and body[8] == 0x57 and body[9] == 0x45 \
+			and body[10] == 0x42 and body[11] == 0x50:
+		return image.load_webp_from_buffer(body)
+
+	return ERR_FILE_UNRECOGNIZED
 
 
 func _load_history() -> void:
