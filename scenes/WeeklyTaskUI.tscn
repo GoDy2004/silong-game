@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cx02crhjxn7up" path="res://scripts/WeeklyTaskUI.gd" id="1_c6sxm"]
 [ext_resource type="Texture2D" uid="uid://cs2h7y6e8rrh8" path="res://assets/Weekly-Task/weekly-task_background.png" id="2_txc57"]
 [ext_resource type="Texture2D" uid="uid://cxsc0cjpl7gla" path="res://assets/Weekly-Task/weekly-achievement.png" id="3_tovm5"]
+[ext_resource type="Script" uid="uid://dtmpb2o7qgkuc" path="res://scripts/task_scroll.gd" id="4_fp4yq"]
 [ext_resource type="Texture2D" uid="uid://b1548jf2nw6jv" path="res://assets/Weekly-Task/task-icon.png" id="4_tovm5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
@@ -163,6 +164,8 @@ offset_left = 144.38376
 offset_top = 302.354
 offset_right = 844.3838
 offset_bottom = 702.354
+scroll_deadzone = 20
+script = ExtResource("4_fp4yq")
 
 [node name="TaskList" type="VBoxContainer" parent="Background/TaskScroll" unique_id=1415269994]
 layout_mode = 2

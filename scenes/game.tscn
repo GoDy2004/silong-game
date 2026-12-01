@@ -563,6 +563,18 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ni1"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 25
+border_width_top = 25
+border_width_right = 25
+border_width_bottom = 25
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 500
+corner_radius_top_right = 500
+corner_radius_bottom_right = 500
+corner_radius_bottom_left = 500
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 bg_color = Color(1, 1, 1, 0)
 border_width_left = 5
@@ -830,6 +842,21 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="SystemFont" id="SystemFont_cexoc"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hbvx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
 bg_color = Color(0.6039216, 0.5137255, 0.48235294, 1)
 border_width_left = 3
@@ -897,18 +924,6 @@ corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ni1"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 40
-border_width_top = 40
-border_width_right = 40
-border_width_bottom = 40
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 500
-corner_radius_top_right = 500
-corner_radius_bottom_right = 500
-corner_radius_bottom_left = 500
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lnu2h"]
 distance = -53.0
@@ -1052,6 +1067,33 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
+[node name="SprintPanel" type="Control" parent="CanvasLayer" unique_id=1882960684]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1072.0
+offset_top = 310.0
+offset_right = 1134.0
+offset_bottom = 365.0
+script = ExtResource("40_05nbr")
+
+[node name="Button" type="Button" parent="CanvasLayer/SprintPanel" unique_id=1885247742]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.125
+anchor_top = -0.14500001
+anchor_right = 1.3920001
+anchor_bottom = 1.1570001
+offset_left = 1.9941406
+offset_top = -1.0249996
+offset_right = 511.2121
+offset_bottom = 506.365
+scale = Vector2(0.12056787, 0.12542222)
+theme_override_styles/normal = SubResource("StyleBoxFlat_o8ni1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_o8ni1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o8ni1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_o8ni1")
+icon = ExtResource("41_0sl42")
+
 [node name="HoePanel" type="Panel" parent="CanvasLayer" unique_id=670432613]
 offset_left = 891.0
 offset_top = 563.0
@@ -1098,6 +1140,16 @@ grow_vertical = 0
 icon = ExtResource("15_ca42v")
 flat = true
 expand_icon = true
+
+[node name="ShovelButton" type="TextureButton" parent="CanvasLayer" unique_id=53367044]
+offset_left = 793.0
+offset_top = 583.0
+offset_right = 1293.0
+offset_bottom = 1083.0
+scale = Vector2(0.11380729, 0.11270348)
+texture_normal = ExtResource("38_8ool0")
+stretch_mode = 5
+script = ExtResource("39_8ool0")
 
 [node name="PlantPanel" type="Panel" parent="CanvasLayer" unique_id=1136229653]
 offset_left = 1066.0
@@ -1359,11 +1411,13 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="WatchAdButton" type="Button" parent="CanvasLayer" unique_id=1557162762]
-offset_left = 1040.0001
-offset_top = 101.0
-offset_right = 1151.0001
+offset_left = 1031.0001
+offset_top = 100.99999
+offset_right = 1142.0001
 offset_bottom = 132.0
 scale = Vector2(0.9894297, 1.0289866)
+theme_override_fonts/font = SubResource("SystemFont_cexoc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3hbvx")
 text = "📺Watch ads"
 script = ExtResource("27_sww3w")
 
@@ -1402,7 +1456,7 @@ offset_left = 58.0
 offset_top = 22.0
 offset_right = 169.0
 offset_bottom = 44.0
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 9
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1475,43 +1529,6 @@ offset_top = -331.0
 offset_bottom = 322.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ShovelButton" type="TextureButton" parent="CanvasLayer" unique_id=53367044]
-offset_left = 793.0
-offset_top = 583.0
-offset_right = 1293.0
-offset_bottom = 1083.0
-scale = Vector2(0.11380729, 0.11270348)
-texture_normal = ExtResource("38_8ool0")
-stretch_mode = 5
-script = ExtResource("39_8ool0")
-
-[node name="SprintPanel" type="Control" parent="CanvasLayer" unique_id=1882960684]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1072.0
-offset_top = 310.0
-offset_right = 1134.0
-offset_bottom = 365.0
-script = ExtResource("40_05nbr")
-
-[node name="Button" type="Button" parent="CanvasLayer/SprintPanel" unique_id=1885247742]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.125
-anchor_top = -0.14500001
-anchor_right = 1.3920001
-anchor_bottom = 1.1570001
-offset_left = 1.9941406
-offset_top = -1.0249996
-offset_right = 511.2121
-offset_bottom = 506.365
-scale = Vector2(0.12056787, 0.12542222)
-theme_override_styles/normal = SubResource("StyleBoxFlat_o8ni1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_o8ni1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_o8ni1")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_o8ni1")
-icon = ExtResource("41_0sl42")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=222931019]
 position = Vector2(1159, 774)

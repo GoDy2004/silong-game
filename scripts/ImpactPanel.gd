@@ -4,7 +4,9 @@ extends Panel
 # SILONG — MY IMPACT PANEL
 #
 # Shows how close the player is to sponsoring a real sapling, and lets
-# them sponsor one once they can afford it.
+# them sponsor one once they can afford it. Pressing Sponsor opens the
+# project picker (ProjectPicker.gd): the player chooses which admin-created
+# reforestation project their coins go to.
 #
 # TWO THINGS WERE BROKEN
 #
@@ -53,13 +55,6 @@ func _on_sponsor_button_pressed() -> void:
 		Toast.warn("Log in to sponsor a sapling.")
 		return
 
-	# Answer instantly instead of making the player wait for a round trip
-	# just to be told no.
-	if _can_afford < 1:
-		var short := _coins_per_sapling - _progress_to_next
-		Toast.warn("Not enough coins yet — you need %s more to sponsor a sapling." % _commas(short))
-		return
-
 	# The player has the coins, but the platform has no funded tree left to
 	# give. Worth saying plainly: this is not their fault and nothing they
 	# do in the game will change it, so "try again later" is the honest
@@ -68,25 +63,72 @@ func _on_sponsor_button_pressed() -> void:
 		Toast.warn("Every funded sapling is claimed right now. More open up as SILONG receives support.")
 		return
 
+	# Ask WHICH project. The admin creates these on the website; the
+	# sponsorship happens in _on_project_chosen once the player confirms.
+	# The list opens even without enough coins, so players can see what
+	# they are saving towards; the picker's button then says how many
+	# coins are still missing.
+	var short := 0 if _can_afford >= 1 else _coins_per_sapling - _progress_to_next
+	_get_picker().open(_max_selectable(), _coins_per_sapling, short)
+
+
+## How many saplings the player may pick: what their coins cover, capped by
+## how many the platform's revenue can still fund (when the server said).
+func _max_selectable() -> int:
+	var n := _can_afford
+	if _saplings_available > 0:
+		n = mini(n, _saplings_available)
+	return maxi(0, n)
+
+
+var _picker: Control
+
+func _get_picker() -> Control:
+	if _picker == null:
+		_picker = preload("res://scenes/ProjectPicker.tscn").instantiate()
+		_picker.on_confirm = _on_project_chosen
+		# Sits on the same CanvasLayer as this panel, covering the screen.
+		get_parent().add_child(_picker)
+	return _picker
+
+
+func _on_project_chosen(project: Dictionary, count: int) -> void:
+	if _sponsoring:
+		return
 	_sponsoring = true
 	$SponsorButton.disabled = true
+	_picker.set_busy(true)
 
-	var res = await ImpactManager.sponsor_sapling(1)
+	var res = await ImpactManager.sponsor_sapling(count, int(project.get("project_id", -1)))
 
 	_sponsoring = false
+	$SponsorButton.disabled = false
+	_picker.set_busy(false)
 
 	if res.get("ok", false):
-		Toast.success("Sapling sponsored! An NGO partner will plant it for real.")
+		_picker.close()
+		var msg := "Thank you! %d sapling%s sponsored for %s." % [
+			count, "" if count == 1 else "s", String(project.get("title", "the project"))
+		]
+		if res.get("project_completed", false):
+			msg += " That completed the project's goal!"
+		Toast.success(msg)
+	elif String(res.get("code", "")) in ["PROJECT_FULL", "PROJECT_UNAVAILABLE"]:
+		# Someone else filled the project, or the admin closed it, since the
+		# list was loaded. Show the fresh list so the player can pick again.
+		Toast.warn(String(res.get("error", "That project is no longer available.")))
+		_picker.reload()
 	elif String(res.get("code", "")) == "FUNDING_LIMIT":
 		# Another player claimed the last funded tree between our refresh
 		# and this request. The server's message already names how many are
 		# left, so it is shown as written.
 		_saplings_available = int(res.get("saplings_available", 0))
 		Toast.warn(String(res.get("error", "No funded saplings left right now.")))
+		_picker.close()
 		ImpactManager.refresh_progress()
 	elif res.has("required") and res.has("current"):
 		var missing := int(res["required"]) - int(res["current"])
-		Toast.warn("Not enough coins yet — you need %s more to sponsor a sapling." % _commas(missing))
+		Toast.warn("Not enough coins — you need %s more." % _commas(missing))
 	else:
 		Toast.error(String(res.get("error", "Could not sponsor right now. Check your connection.")))
 
@@ -129,9 +171,11 @@ func _on_progress_updated(data: Dictionary) -> void:
 	# Dim the button when it can't do anything, so the UI reads honestly.
 	# Two separate reasons it may be unusable: the player has too few coins,
 	# or the platform has no funded tree left.
+	# The button stays pressable (it opens the project list either way), but
+	# is dimmed when a sponsorship could not go through right now.
 	if sponsor_btn != null and not _sponsoring:
 		var usable := _can_afford >= 1 and _saplings_available != 0
-		sponsor_btn.disabled = not usable
+		sponsor_btn.disabled = false
 		sponsor_btn.modulate = Color(1, 1, 1, 1) if usable else Color(1, 1, 1, 0.55)
 
 

@@ -171,6 +171,18 @@ func login(p_username: String, password: String) -> Dictionary:
 		_save_session()
 	return res
 
+## Forgot password, step 1: emails a 6-digit code. identifier is the
+## username or the email on the account. The reply is the same whether or
+## not the account exists.
+func forgot_password(identifier: String) -> Dictionary:
+	return await _request("/forgot-password", HTTPClient.METHOD_POST,
+		{"identifier": identifier}, false)
+
+## Forgot password, step 2: sets the new password using the emailed code.
+func reset_password(identifier: String, code: String, new_password: String) -> Dictionary:
+	return await _request("/reset-password", HTTPClient.METHOD_POST,
+		{"identifier": identifier, "code": code, "new_password": new_password}, false)
+
 # ---------------- Progress (auto-save / load) ----------------
 
 func load_progress() -> Dictionary:
@@ -224,12 +236,23 @@ func claim_achievement(achievement_id: int) -> Dictionary:
 func get_packages() -> Dictionary:
 	return await _request_full(PACKAGES_URL, HTTPClient.METHOD_GET, {}, false)
 
-## Submits a purchase request for admin verification.
-func submit_purchase(package_id: int, amount_paid: float, gcash_reference_number: String) -> Dictionary:
+## Uploads a GCash receipt screenshot. The server stores it and reads it
+## with OCR. Returns { ok, receipt_id, reference_number, reference_display,
+## amount, confidence, warnings: [...] }. A receipt OCR could not read still
+## comes back ok -- reference_number is just null and the player types it.
+func scan_receipt(image_bytes: PackedByteArray) -> Dictionary:
+	return await _request("/receipts/scan", HTTPClient.METHOD_POST, {
+		"image_base64": Marshalls.raw_to_base64(image_bytes)
+	})
+
+## Submits a purchase request for admin verification. receipt_id comes from
+## scan_receipt(); the server refuses a purchase without one.
+func submit_purchase(package_id: int, amount_paid: float, gcash_reference_number: String, receipt_id: int) -> Dictionary:
 	return await _request("/purchase", HTTPClient.METHOD_POST, {
 		"package_id": package_id,
 		"amount_paid": amount_paid,
-		"gcash_reference_number": gcash_reference_number
+		"gcash_reference_number": gcash_reference_number,
+		"receipt_id": receipt_id
 	})
 
 ## Returns the player's last 10 purchase requests with their status.
@@ -286,8 +309,19 @@ func mark_all_notifications_read() -> Dictionary:
 func get_conversion_progress() -> Dictionary:
 	return await _request("/conversion-progress", HTTPClient.METHOD_GET)
 
-func convert_coins_to_saplings(sapling_count: int) -> Dictionary:
-	return await _request("/convert", HTTPClient.METHOD_POST, {"sapling_count": sapling_count})
+## project_id is required: every sapling goes to an admin-created project.
+func convert_coins_to_saplings(sapling_count: int, project_id: int) -> Dictionary:
+	return await _request("/convert", HTTPClient.METHOD_POST, {
+		"sapling_count": sapling_count,
+		"project_id": project_id
+	})
+
+## Reforestation projects the admin opened for sponsorship.
+## Returns { ok, projects: [ { project_id, title, description, ngo_name,
+##   tree_species, location, image_url, target_saplings,
+##   sponsored_saplings, remaining_saplings, progress_percent }, ... ] }
+func get_projects() -> Dictionary:
+	return await _request("/projects", HTTPClient.METHOD_GET)
 
 func get_sponsorships() -> Dictionary:
 	return await _request("/sponsorships", HTTPClient.METHOD_GET)

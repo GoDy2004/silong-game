@@ -43,6 +43,9 @@ const NODES := {
 	"package_template": "Panel/Scroll/Content/PackageList/PackageRowTemplate",
 	"amount_input":     "Panel/Scroll/Content/AmountInput",
 	"reference_input":  "Panel/Scroll/Content/ReferenceInput",
+	"upload_button":    "Panel/Scroll/Content/UploadReceiptButton",
+	"receipt_preview":  "Panel/Scroll/Content/ReceiptPreview",
+	"receipt_status":   "Panel/Scroll/Content/ReceiptStatus",
 	"submit_button":    "Panel/Scroll/Content/SubmitButton",
 	"status_label":     "Panel/Scroll/Content/StatusLabel",
 	"history_list":     "Panel/Scroll/Content/HistoryList",
@@ -64,6 +67,16 @@ var _status_label: Label
 var _qr_rect: TextureRect
 var _gcash_label: Label
 var _submit_button: Button
+var _upload_button: Button
+var _receipt_preview: TextureRect
+var _receipt_status: Label
+
+## Set once the receipt has been uploaded and read. A purchase cannot be
+## submitted without it.
+var _receipt_id := -1
+var _receipt_amount := -1.0
+var _scanning := false
+var _file_dialog: FileDialog
 
 var _ready_to_use := false
 
@@ -96,6 +109,7 @@ func _build_panel() -> void:
 	# move or restyle the buttons without touching any signal wiring.
 	_find("close_button").pressed.connect(close_shop)
 	_submit_button.pressed.connect(_on_submit_pressed)
+	_upload_button.pressed.connect(_on_upload_pressed)
 
 	var backdrop := _find("backdrop") as ColorRect
 	if backdrop != null:
@@ -139,6 +153,10 @@ func _bind_nodes() -> bool:
 	_status_label = _find("status_label")
 	_qr_rect = _find("qr_rect")
 	_gcash_label = _find("gcash_label")
+	_upload_button = _find("upload_button")
+	_receipt_preview = _find("receipt_preview")
+	_receipt_status = _find("receipt_status")
+	_receipt_preview.visible = _receipt_id > 0
 
 	# The stencils never show themselves, whatever the scene says.
 	_package_template.visible = false
@@ -198,7 +216,7 @@ func _load_packages() -> void:
 	_packages = res.get("packages", [])
 	_gcash_info = res.get("gcash", {})
 
-	_gcash_label.text = "Send payment via GCash to:\n%s\n%s\n\nThen fill out the form below with your payment details." % [
+	_gcash_label.text = "1. Choose a package below.\n2. Send the payment via GCash to:\n%s\n%s\n3. Upload a screenshot of your GCash receipt — the reference number fills in by itself." % [
 		_gcash_info.get("name", ""), _gcash_info.get("number", "")
 	]
 
@@ -229,8 +247,12 @@ func _get_package_button_group() -> ButtonGroup:
 
 func _on_package_selected(pkg: Dictionary) -> void:
 	_selected_package = pkg
-	_amount_input.text = str(pkg.get("price", ""))
+	# A receipt already read keeps the amount it shows; otherwise the
+	# package price is the expected amount.
+	if _receipt_amount <= 0.0:
+		_amount_input.text = str(pkg.get("price", ""))
 	_status_label.text = "Selected: %s" % pkg.get("package_name", "")
+	_check_amount_against_package()
 
 
 func _try_load_qr(qr_url: String) -> void:
@@ -340,6 +362,10 @@ func _on_submit_pressed() -> void:
 		_status_label.text = "Enter a valid amount paid."
 		Toast.warn("Enter the amount you paid.")
 		return
+	if _receipt_id <= 0:
+		_status_label.text = "Upload your GCash receipt first."
+		Toast.warn("Upload a screenshot of your GCash receipt first.")
+		return
 	if reference_text == "":
 		_status_label.text = "Enter your GCash reference number."
 		Toast.warn("Enter your GCash reference number.")
@@ -348,13 +374,14 @@ func _on_submit_pressed() -> void:
 	_submit_button.disabled = true
 	_status_label.text = "Submitting..."
 
-	var res = await Api.submit_purchase(int(_selected_package.get("package_id")), float(amount_text), reference_text)
+	var res = await Api.submit_purchase(int(_selected_package.get("package_id")), float(amount_text), reference_text, _receipt_id)
 
 	_submit_button.disabled = false
 
 	if res.get("ok", false):
 		_status_label.text = "Submitted! Awaiting admin verification."
 		_reference_input.text = ""
+		_clear_receipt()
 		Toast.success("Purchase submitted! Your coins arrive once an admin verifies the payment.")
 		await _load_history()
 		await _refresh_player_balance()
@@ -370,3 +397,157 @@ func _refresh_player_balance() -> void:
 		var players = get_tree().get_nodes_in_group("player")
 		if not players.is_empty():
 			players[0].refresh_coin_balance(res.get("coin_balance", 0))
+
+
+
+# ---------------- GCash receipt upload (OCR auto-fill) ----------------
+#
+# The player picks a screenshot of their GCash receipt. It is shrunk and
+# re-encoded here (a phone screenshot can be several MB), sent to the
+# server, and read with OCR. The reference number and amount it finds are
+# filled into the form. Both stay editable in case OCR misread something;
+# the admin is told if the player changed the reference.
+
+const RECEIPT_MAX_WIDTH := 1400   # plenty for OCR, keeps the upload small
+const RECEIPT_MIN_WIDTH := 900    # small screenshots read better enlarged
+
+func _on_upload_pressed() -> void:
+	if _scanning:
+		return
+	if DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
+		# The phone's own picker (Android/iOS) or the desktop file dialog.
+		# Android filters by MIME type; desktops by extension.
+		var filters := PackedStringArray(["image/*"]) if OS.get_name() == "Android" \
+			else PackedStringArray(["*.png, *.jpg, *.jpeg, *.webp ; Images"])
+		DisplayServer.file_dialog_show(
+			"Choose your GCash receipt", OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), "",
+			false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, filters, _on_native_file_chosen)
+	else:
+		_open_fallback_dialog()
+
+
+func _on_native_file_chosen(status: bool, paths: PackedStringArray, _filter_index: int) -> void:
+	if status and not paths.is_empty():
+		# The dialog may answer from outside the main loop; continue there.
+		_upload_receipt.call_deferred(paths[0])
+
+
+func _open_fallback_dialog() -> void:
+	if _file_dialog == null:
+		_file_dialog = FileDialog.new()
+		_file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+		_file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+		_file_dialog.use_native_dialog = false
+		_file_dialog.title = "Choose your GCash receipt"
+		_file_dialog.filters = PackedStringArray(["*.png, *.jpg, *.jpeg, *.webp ; Images"])
+		_file_dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+		_file_dialog.file_selected.connect(_upload_receipt)
+		_ui.add_child(_file_dialog)
+	_file_dialog.popup_centered_ratio(0.8)
+
+
+func _upload_receipt(path: String) -> void:
+	var raw := FileAccess.get_file_as_bytes(path)
+	if raw.is_empty():
+		_set_receipt_status("Could not open that image. Try another screenshot.", Color(0.9, 0.3, 0.3))
+		Toast.error("Could not open that image.")
+		return
+
+	var image := Image.new()
+	if _decode_image(raw, image) != OK:
+		_set_receipt_status("Please choose a PNG or JPG screenshot.", Color(0.9, 0.3, 0.3))
+		Toast.warn("Please choose a PNG or JPG screenshot of the receipt.")
+		return
+
+	# Resize to a width OCR reads well, and re-encode as JPEG.
+	var w := image.get_width()
+	var h := image.get_height()
+	if w > RECEIPT_MAX_WIDTH:
+		image.resize(RECEIPT_MAX_WIDTH, int(h * float(RECEIPT_MAX_WIDTH) / w), Image.INTERPOLATE_LANCZOS)
+	elif w < RECEIPT_MIN_WIDTH:
+		image.resize(RECEIPT_MIN_WIDTH, int(h * float(RECEIPT_MIN_WIDTH) / w), Image.INTERPOLATE_CUBIC)
+	image.convert(Image.FORMAT_RGB8)
+	var upload := image.save_jpg_to_buffer(0.9)
+
+	_receipt_preview.texture = ImageTexture.create_from_image(image)
+	_receipt_preview.visible = true
+	_receipt_id = -1
+	_receipt_amount = -1.0
+
+	_scanning = true
+	_upload_button.disabled = true
+	_submit_button.disabled = true
+	_upload_button.text = "Reading receipt..."
+	_set_receipt_status("Reading your receipt, please wait...", Color(0.9, 0.85, 0.5))
+
+	var res = await Api.scan_receipt(upload)
+
+	_scanning = false
+	_upload_button.disabled = false
+	_submit_button.disabled = false
+	_upload_button.text = "Change Receipt"
+
+	if not res.get("ok", false):
+		_receipt_preview.visible = false
+		_upload_button.text = "Upload GCash Receipt"
+		var msg := String(res.get("error", "Could not upload the receipt."))
+		_set_receipt_status(msg, Color(0.9, 0.3, 0.3))
+		Toast.error(msg)
+		return
+
+	_receipt_id = int(res.get("receipt_id", -1))
+
+	var ref = res.get("reference_display", null)
+	var notes: Array[String] = []
+	if ref != null and String(ref) != "":
+		_reference_input.text = String(ref)
+		notes.append("Reference number filled in from your receipt. Please check it matches.")
+	else:
+		_reference_input.text = ""
+		_reference_input.grab_focus()
+
+	var amount = res.get("amount", null)
+	if amount != null:
+		_receipt_amount = float(amount)
+		_amount_input.text = _money(_receipt_amount)
+
+	for w_text in res.get("warnings", []):
+		notes.append(String(w_text))
+
+	var has_problem := ref == null or not (res.get("warnings", []) as Array).is_empty()
+	_set_receipt_status("\n".join(notes), Color(0.9, 0.75, 0.2) if has_problem else Color(0.4, 0.85, 0.4))
+	_check_amount_against_package()
+
+	if ref != null:
+		Toast.success("Receipt read! Reference number filled in.")
+	else:
+		Toast.warn("Couldn't read the reference — please type it from your receipt.")
+
+
+## Warns, without blocking, when the receipt amount is not the package price.
+func _check_amount_against_package() -> void:
+	if _receipt_amount <= 0.0 or _selected_package.is_empty():
+		return
+	var price := float(_selected_package.get("price", 0))
+	if absf(price - _receipt_amount) > 0.009:
+		_set_receipt_status("Your receipt shows ₱%s but %s costs ₱%s. Check that you picked the right package." % [
+			_money(_receipt_amount), _selected_package.get("package_name", "this package"), _money(price)
+		], Color(0.9, 0.75, 0.2))
+
+
+func _clear_receipt() -> void:
+	_receipt_id = -1
+	_receipt_amount = -1.0
+	_receipt_preview.texture = null
+	_receipt_preview.visible = false
+	_upload_button.text = "Upload GCash Receipt"
+	_set_receipt_status("", Color.WHITE)
+
+
+func _set_receipt_status(text: String, color: Color) -> void:
+	_receipt_status.text = text
+	_receipt_status.add_theme_color_override("font_color", color)
+
+
+func _money(v: float) -> String:
+	return ("%.2f" % v) if absf(v - roundf(v)) > 0.001 else str(int(roundf(v)))

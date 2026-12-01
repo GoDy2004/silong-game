@@ -460,7 +460,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
 theme_override_fonts/font = SubResource("SystemFont_f5yqf")
 theme_override_font_sizes/font_size = 15
-text = "1,200"
+text = "1,800"
 
 [node name="Button" type="Button" parent="Shop Background Panel/Seeds Panel/Apple Seeds Panel" unique_id=1460062708]
 layout_mode = 0

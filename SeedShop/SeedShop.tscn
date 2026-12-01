@@ -191,6 +191,7 @@ msdf_pixel_range = 12
 
 [sub_resource type="SystemFont" id="SystemFont_twgab"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_8u74e"]
 font_names = PackedStringArray("Sans-Serif")
@@ -261,6 +262,7 @@ subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_02fa5"]
 font_names = PackedStringArray("Arial Rounded MT")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_uqyd2"]
 font_names = PackedStringArray("Sans-Serif")
@@ -530,7 +532,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
 theme_override_fonts/font = SubResource("SystemFont_twgab")
 theme_override_font_sizes/font_size = 15
-text = "500"
+text = "300"
 
 [node name="Button" type="Button" parent="Shop Background Panel/Seeds Panel/Narra Seeds Panel" unique_id=1023638986]
 layout_mode = 0
@@ -627,7 +629,7 @@ offset_bottom = 32.0
 theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
 theme_override_fonts/font = SubResource("SystemFont_02fa5")
 theme_override_font_sizes/font_size = 15
-text = "1,000"
+text = "900"
 
 [node name="buy_button" type="Button" parent="Shop Background Panel/Seeds Panel/Tropical_Almond Panel" unique_id=1602792072]
 layout_mode = 0

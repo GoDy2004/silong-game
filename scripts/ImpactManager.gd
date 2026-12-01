@@ -87,10 +87,10 @@ func update_from_coins(coins: int) -> void:
 	progress_updated.emit(progress_data)
 
 
-## Spends coins on real saplings. On success the server totals are
+## Spends coins on real saplings for the chosen project. On success the server totals are
 ## re-pulled, since the sapling count and balance both moved.
-func sponsor_sapling(count: int = 1) -> Dictionary:
-	var res = await Api.convert_coins_to_saplings(count)
+func sponsor_sapling(count: int, project_id: int) -> Dictionary:
+	var res = await Api.convert_coins_to_saplings(count, project_id)
 	if res.get("ok", false):
 		await refresh_progress()
 	return res

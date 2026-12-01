@@ -198,7 +198,7 @@ const STEPS := [
 		"id": "impact",
 		"mode": "info",
 		"title": "Your Real-World Impact",
-		"text": "This is the heart of SILONG. Every 10,000 coins sponsors one REAL sapling, planted by our partner NGOs.",
+		"text": "This is the heart of SILONG. Every 12,000 coins sponsors one REAL sapling. Tap Sponsor to choose which reforestation project it goes to.",
 		"icon": "",
 		"target": "ImpactPanel",
 		"button": "Got it"
@@ -240,7 +240,7 @@ const STEPS := [
 		"id": "shop",
 		"mode": "info",
 		"title": "The Coin Shop",
-		"text": "You can buy coins with GCash here. An administrator checks each payment, so coins arrive once your reference number is approved. This is optional — everything can be earned by playing.",
+		"text": "You can buy coins with GCash here. Upload a screenshot of your GCash receipt and the reference number fills in by itself. An administrator checks each payment before coins arrive. This is optional — everything can be earned by playing.",
 		"icon": "",
 		"target": "ShopPanel",
 		"button": "Got it"

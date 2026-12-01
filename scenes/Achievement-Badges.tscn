@@ -1137,7 +1137,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sq8v1")
 text = "CLAIM"
 
 [node name="claim-all_button" type="Button" parent="." unique_id=1871782157]
-visible = false
 layout_mode = 0
 offset_left = 500.0
 offset_top = 453.0

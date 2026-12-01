@@ -338,6 +338,32 @@ theme_override_font_sizes/font_size = 16
 text = "2. Submit your payment details"
 vertical_alignment = 1
 
+[node name="ReceiptLabel" type="Label" parent="Panel/Scroll/Content" unique_id=1619542088]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qq27e")
+text = "GCash Receipt (screenshot)"
+vertical_alignment = 1
+
+[node name="UploadReceiptButton" type="Button" parent="Panel/Scroll/Content" unique_id=547464034]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_qq27e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_67csv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yn6ve")
+text = "Upload GCash Receipt"
+
+[node name="ReceiptPreview" type="TextureRect" parent="Panel/Scroll/Content" unique_id=1616630080]
+visible = false
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReceiptStatus" type="Label" parent="Panel/Scroll/Content" unique_id=1716460541]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_tgvys")
+autowrap_mode = 2
+
 [node name="AmountLabel" type="Label" parent="Panel/Scroll/Content" unique_id=77051481]
 layout_mode = 2
 theme_override_fonts/font = SubResource("SystemFont_qq27e")

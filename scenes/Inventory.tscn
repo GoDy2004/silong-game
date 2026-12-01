@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cwadjwvgjddqq" path="res://SeedShop/Seed Shop assets/narra seed.png" id="3_brmsw"]
 [ext_resource type="Texture2D" uid="uid://d3sb0klfsk2yu" path="res://SeedShop/Seed Shop assets/tropical_almond_seed.png" id="4_njucy"]
 [ext_resource type="Texture2D" uid="uid://b7kdes1lg6ymp" path="res://SeedShop/Seed Shop assets/apple seed.png" id="5_7uqmy"]
+[ext_resource type="Texture2D" uid="uid://dn4j255helnfy" path="res://assets/Educational guide/Narradescription_Popup.png" id="6_q3t5a"]
+[ext_resource type="Texture2D" uid="uid://bh4d0v01obn66" path="res://assets/tips_icon.png" id="6_yj0ni"]
+[ext_resource type="Texture2D" uid="uid://c1q85dd81dlgc" path="res://assets/Educational guide/Appledescription_Popup.png" id="8_cexoc"]
+[ext_resource type="Texture2D" uid="uid://ckuxlibbtxdn3" path="res://assets/Educational guide/TropicalAlmonddescription_Popup.png" id="9_yj0ni"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c08s"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -134,6 +138,13 @@ subpixel_positioning = 0
 [sub_resource type="SystemFont" id="SystemFont_uhqr5"]
 font_names = PackedStringArray("Arial Rounded MT")
 subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hr1s2"]
+bg_color = Color(0.6, 0.6, 0.6, 0.07450981)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Inventory" type="Control" unique_id=1509026192]
 layout_mode = 3
@@ -307,3 +318,67 @@ theme_override_font_sizes/font_size = 15
 text = "SELECT A SEED TO PLANT"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NarraDescription_Button" type="Button" parent="." unique_id=2057957937]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 224.0
+offset_right = 709.21106
+offset_bottom = 232.29529
+scale = Vector2(2.1713073, 2.29046)
+theme_override_styles/normal = SubResource("StyleBoxFlat_hr1s2")
+icon = ExtResource("6_yj0ni")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="NarraDescription_Button" unique_id=363882309]
+layout_mode = 0
+offset_left = -169.9437
+offset_top = -67.672
+offset_right = 1297.0563
+offset_bottom = 1932.328
+scale = Vector2(0.105721, 0.109137826)
+texture = ExtResource("6_q3t5a")
+
+[node name="AppleDescription_Button" type="Button" parent="." unique_id=370719173]
+layout_mode = 0
+offset_left = 702.0
+offset_top = 351.0
+offset_right = 710.0
+offset_bottom = 359.0
+scale = Vector2(2.1713073, 2.29046)
+icon = ExtResource("6_yj0ni")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="AppleDescription_Button" unique_id=2014114132]
+layout_mode = 0
+offset_left = -169.48315
+offset_top = -122.68276
+offset_right = 1297.5168
+offset_bottom = 1877.3173
+scale = Vector2(0.10541396, 0.10968727)
+texture = ExtResource("8_cexoc")
+
+[node name="TropicalAlmondDescription_Button" type="Button" parent="." unique_id=812785528]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 223.0
+offset_right = 838.0
+offset_bottom = 231.0
+scale = Vector2(2.1713073, 2.29046)
+icon = ExtResource("6_yj0ni")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="TropicalAlmondDescription_Button" unique_id=1126292730]
+layout_mode = 0
+offset_left = -228.89432
+offset_top = -65.05243
+offset_right = 1238.1057
+offset_bottom = 1934.9475
+scale = Vector2(0.10445449, 0.10889969)
+texture = ExtResource("9_yj0ni")

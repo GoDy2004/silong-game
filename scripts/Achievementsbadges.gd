@@ -7,8 +7,16 @@ extends Control
 # Figma layout. The scene is NOT modified: every tile, the popup
 # and the reward panel are the nodes that are already in it.
 #
-# CLAIMING IS ONE AT A TIME. There is no claim-all: the player taps a
-# medallion, reads what it was for, and claims that single reward.
+# TWO WAYS TO CLAIM
+#   One at a time ... tap a medallion, read what it was for, tap CLAIM
+#                     on the details card.
+#   Claim All ....... the "claim-all_button" at the bottom of the board.
+#                     It appears only when at least one reward is waiting,
+#                     carries the count, and pays them out one request at
+#                     a time so the server's per-item transaction and its
+#                     refusal of a second claim both still apply.
+#                     A partial failure is reported honestly: the rewards
+#                     that went through are kept, the rest stay claimable.
 #
 # HOW TILES ARE FILLED
 #   The script walks the rows under
@@ -74,6 +82,7 @@ var _busy := false
 var _popup_claim: Button = null
 var _popup_bg: Panel = null
 var _popup_bg_base_bottom := 0.0
+var _claim_all_base_text := "Claim All"
 
 
 # ============================================================
@@ -97,10 +106,12 @@ func _ready() -> void:
 	if popup_close != null:
 		popup_close.pressed.connect(_close_popup)
 
-	# Claim-all was removed: rewards are claimed one at a time from the
-	# details popup. The button stays in the scene but is never shown, so
-	# deleting that node later won't break anything here.
+	# Claim All. Hidden until the server tells us something is actually
+	# waiting — a button that does nothing when tapped is worse than no
+	# button, and the player cannot tell the difference from the outside.
 	if _claim_all_button != null:
+		_claim_all_base_text = _claim_all_button.text
+		_claim_all_button.pressed.connect(_on_claim_all_pressed)
 		_claim_all_button.visible = false
 
 	# The big "Claim Reward" panel isn't part of the flow any more: its
@@ -219,6 +230,9 @@ func _close_popup() -> void:
 	if _popup != null:
 		_popup.visible = false
 	_open_item = {}
+	# Claim All is hidden while the details card is up, because the card
+	# overlaps it and a tap meant for CLAIM could land on Claim All instead.
+	_update_claim_all()
 
 
 # ============================================================
@@ -283,6 +297,8 @@ func _apply_items() -> void:
 			var gift := button.get_node_or_null("gift-icon") as CanvasItem
 			if gift != null:
 				gift.visible = false
+
+	_update_claim_all()
 
 	if log_match_report:
 		_print_match_report(matched_slugs)
@@ -370,6 +386,10 @@ func _show_popup(item: Dictionary, button: Button) -> void:
 		_popup_claim.visible = claimable
 		_popup_claim.disabled = _busy
 
+	# Out of the way while the card is open — see _close_popup().
+	if _claim_all_button != null:
+		_claim_all_button.visible = false
+
 	_popup.visible = true
 
 	# Park the button against the bottom of the card using the card's real
@@ -435,6 +455,126 @@ func _on_popup_claim_pressed() -> void:
 	await _claim(_open_item)
 
 
+# ------------------------------------------------------------
+# Claim All
+# ------------------------------------------------------------
+
+## Every reward the player has earned and not yet taken.
+##
+## Deliberately read from the SERVER list, not from the tiles. An item
+## the scene has no button for is still money the player earned, and
+## leaving it stranded because nobody drew a medallion for it would be
+## the wrong way round. Duplicates are dropped by id so a reward that
+## appears in both the achievements and badges arrays is claimed once.
+func _claimable_items() -> Array:
+	var out: Array = []
+	var seen := {}
+	for item in _items:
+		if not _can_claim(item):
+			continue
+		var id := int(item.get("id", 0))
+		if id <= 0 or seen.has(id):
+			continue
+		seen[id] = true
+		out.append(item)
+	return out
+
+
+## Shows the button only when there is something to claim, and puts the
+## count on it so the player knows what they are about to collect.
+func _update_claim_all() -> void:
+	if _claim_all_button == null:
+		return
+
+	# Never on top of the details card.
+	if _popup != null and _popup.visible:
+		_claim_all_button.visible = false
+		return
+
+	var pending := _claimable_items().size()
+	_claim_all_button.visible = visible and pending > 0
+	_claim_all_button.disabled = _busy
+	_claim_all_button.text = "%s (%d)" % [_claim_all_base_text, pending] if pending > 0 else _claim_all_base_text
+
+
+func _set_claim_buttons_busy(busy: bool) -> void:
+	if _popup_claim != null:
+		_popup_claim.disabled = busy
+
+	if busy:
+		if _claim_all_button != null:
+			_claim_all_button.disabled = true
+			_claim_all_button.text = "Claiming..."
+	else:
+		# Restored here rather than by the caller, so a claim that FAILS
+		# cannot leave the button reading "Claiming..." forever.
+		_update_claim_all()
+
+
+func _on_claim_all_pressed() -> void:
+	if _busy:
+		return
+	var pending := _claimable_items()
+	if pending.is_empty():
+		# The list went stale between the paint and the tap.
+		_update_claim_all()
+		return
+	Sfx.play("click")
+	await _claim_all(pending)
+
+
+## Pays out every waiting reward, ONE REQUEST AT A TIME.
+##
+## Not batched on purpose. The backend claims a single achievement inside
+## a transaction and refuses a second claim on the same one, and that is
+## what makes a double payout impossible. Firing them in parallel, or
+## inventing a bulk endpoint, would hand that guarantee back.
+##
+## A failure part way through is reported as what it is: the rewards that
+## went through are kept, and the rest stay claimable for another try.
+func _claim_all(pending: Array) -> void:
+	_busy = true
+	_set_claim_buttons_busy(true)
+
+	var total_coins := 0
+	var claimed := 0
+	var failed := 0
+	var last_error := ""
+
+	for item in pending:
+		var id := int(item.get("id", 0))
+		if id <= 0:
+			failed += 1
+			continue
+
+		var res: Dictionary = await Api.claim_achievement(id)
+		if res.get("ok", false):
+			claimed += 1
+			total_coins += int(res.get("coins_awarded", _reward_coins(item)))
+		else:
+			failed += 1
+			last_error = str(res.get("error", ""))
+
+	_busy = false
+	_set_claim_buttons_busy(false)
+
+	if claimed > 0:
+		Sfx.play("claim")
+		Toast.success("+%d coins from %d reward%s!" % [total_coins, claimed, "" if claimed == 1 else "s"])
+
+	if failed > 0:
+		if claimed == 0:
+			Sfx.play("error")
+			Toast.error(last_error if last_error != "" else "Could not claim your rewards")
+		else:
+			# Partial success. Say so rather than letting the happy toast
+			# imply everything was collected.
+			Toast.error("%d reward%s could not be claimed. Try again." % [failed, "" if failed == 1 else "s"])
+
+	_close_popup()
+	await refresh()
+
+
 ## Single payout. One request, one item. The backend does it inside a
 ## transaction and refuses a second claim, so a double-tap or a retry
 ## after a lost reply can never pay twice.
@@ -445,14 +585,12 @@ func _claim(item: Dictionary) -> void:
 		return
 
 	_busy = true
-	if _popup_claim != null:
-		_popup_claim.disabled = true
+	_set_claim_buttons_busy(true)
 
 	var res: Dictionary = await Api.claim_achievement(id)
 
 	_busy = false
-	if _popup_claim != null:
-		_popup_claim.disabled = false
+	_set_claim_buttons_busy(false)
 
 	if res.get("ok", false):
 		Sfx.play("claim")
