@@ -842,20 +842,19 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="SystemFont" id="SystemFont_cexoc"]
-font_names = PackedStringArray("Bahnschrift")
+[sub_resource type="SystemFont" id="SystemFont_hvqwo"]
+font_names = PackedStringArray("Tw Cen MT")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hbvx"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvqwo"]
+bg_color = Color(0.29719427, 0.47111934, 0.31729683, 0.96862745)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tovm5"]
 bg_color = Color(0.6039216, 0.5137255, 0.48235294, 1)
@@ -1411,13 +1410,15 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="WatchAdButton" type="Button" parent="CanvasLayer" unique_id=1557162762]
-offset_left = 1031.0001
-offset_top = 100.99999
-offset_right = 1142.0001
-offset_bottom = 132.0
+offset_left = 1025.0
+offset_top = 101.0
+offset_right = 1134.9895
+offset_bottom = 138.90137
 scale = Vector2(0.9894297, 1.0289866)
-theme_override_fonts/font = SubResource("SystemFont_cexoc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_3hbvx")
+theme_override_fonts/font = SubResource("SystemFont_hvqwo")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hvqwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hvqwo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hvqwo")
 text = "📺Watch ads"
 script = ExtResource("27_sww3w")
 
